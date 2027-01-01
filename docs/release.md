@@ -1,5 +1,17 @@
 # Phát hành Chrome Web Store – Cinema Tools
 
+## Bản 1.6.0 – karaoke AI, tự sang bản nhạc, chọn nguồn lời (01/01/2027, GitHub Release v1.6.0; chưa gửi Chrome Web Store)
+
+**Không thêm quyền mới.** `web_accessible_resources` thêm `src/page/karaoke-worklet.js` và `models/vocals.bin` cho youtube.com.
+Cả hai bản kèm mô hình tách giọng `models/vocals.bin` (~20 MB, Spleeter, MIT): là dữ liệu đóng gói sẵn, không tải mã từ xa.
+Tìm bản chỉ có nhạc hỏi chính youtube.com (không kèm cookie), không có bên thứ ba mới. Chưa rà soát bảo mật độc lập.
+Chưa kiểm được: chọn từng phụ đề YouTube (phiên thử không đăng nhập bị YouTube trả tệp rỗng); nghe thử bằng tai.
+
+- `dist/cinema-tools-store-v1.6.0.zip`: 68 tệp, 16 965 519 byte, SHA-256 `b550e4489c508409bd0f91bef55472fbf94770a89a4388f587997bd81f35d063`
+- `dist/cinema-tools-full-v1.6.0.zip`: 74 tệp, 17 048 681 byte, SHA-256 `2ca23b233184f00ef97a9c2d9e6c02ad189de1c2a8049a4a87f8944993f927ca`
+
+Trước khi gửi duyệt: làm hết các mục của bản 1.5.0 bên dưới (bản đó chưa gửi), và chép lại mô tả + ghi chú cho người duyệt.
+
 ## Bản 1.5.0 – thêm Đĩa than (01/01/2027, GitHub Release v1.5.0; chưa gửi Chrome Web Store)
 
 Chế độ Đĩa than trên YouTube (`src/content/vinyl*.js`, `src/content/glass.js`, `src/content/lyrics.js`, `src/page/vinyl-bridge.js`). **Không thêm quyền
@@ -137,7 +149,7 @@ lượng từng tab, chụp màn hình, lưu ảnh, xem trước chia sẻ.
 **Mô tả chi tiết**:
 
 ```text
-Cinema Tools giúp xem video trong Chrome thoải mái hơn. Không tài khoản, không quảng cáo, không thu thập dữ liệu, mã nguồn mở. Mọi thứ chạy ngay trên máy bạn, trừ tìm lời bài hát: khi bạn mở bảng Lời của Đĩa than, tên video và tên kênh được gửi tới lrclib.net (tắt được ở Cài đặt).
+Cinema Tools giúp xem video trong Chrome thoải mái hơn. Không tài khoản, không quảng cáo, không thu thập dữ liệu, mã nguồn mở. Mọi thứ chạy ngay trên máy bạn, trừ tìm lời bài hát: khi bạn mở bảng Lời của Đĩa than, tên video và tên kênh được gửi tới lrclib.net (tắt được ở Cài đặt); và khi bật Đĩa than, mã video, tên bài và ca sĩ được gửi tới chính YouTube để tìm bản chỉ có nhạc.
 
 TRÊN YOUTUBE
 • Xoay & lật video: lật ngang (soi gương), lật dọc, xoay 90° / 180°. Video tự vừa khung, kể cả ở chế độ rạp và toàn màn hình.
@@ -176,7 +188,7 @@ Picture-in-Picture, per-tab volume, screenshots, share preview.
 **Mô tả chi tiết**:
 
 ```text
-Cinema Tools makes watching video in Chrome more comfortable. No account, no ads, no data collection, open source. Everything runs on your device except lyrics search: when you open the Lyrics panel in vinyl mode, the video title and channel name are sent to lrclib.net (you can turn this off in Settings). Available in 14 languages.
+Cinema Tools makes watching video in Chrome more comfortable. No account, no ads, no data collection, open source. Everything runs on your device except lyrics search: when you open the Lyrics panel in vinyl mode, the video title and channel name are sent to lrclib.net (you can turn this off in Settings); and while vinyl mode is on, the video ID, song title and artist are sent to YouTube itself to find the audio-only version. Available in 14 languages.
 
 ON YOUTUBE
 • Rotate & flip: mirror horizontally, flip vertically, rotate 90° / 180°. The video always fits the frame, including theater mode and full screen.
@@ -222,7 +234,7 @@ hơn khi item đã có lịch sử tốt.
 > ambient light, cinema mode), Picture-in-Picture and per-tab volume for video on any site, and saving still images of
 > what you are viewing (current video frame, page screenshot, images on the page). It also previews how the page you
 > are viewing will look when its link is shared (title, description and image cards on social networks and search).
-> It does not download video or audio. All processing happens locally, except lyrics search, which sends the video title and channel name to lrclib.net when the user opens the Lyrics panel (can be turned off).
+> It does not download video or audio. All processing happens locally, except lyrics search, which sends the video title and channel name to lrclib.net when the user opens the Lyrics panel (can be turned off), and the vinyl mode song lookup, which asks youtube.com itself (video ID, title, artist; no cookies).
 
 (Bản 1.3.0 gửi đoạn trên nhưng không có câu "It also previews…".)
 
@@ -253,7 +265,7 @@ Tích cả 3 cam kết: không bán dữ liệu cho bên thứ ba, không dùng/
 ## Ghi chú cho người duyệt (Test instructions)
 
 ```text
-No account or login is needed. All features are local except lyrics search (YouTube vinyl mode, Lyrics panel), which sends the video title and channel name to https://lrclib.net; it is on by default and can be turned off in Settings. This extension does not download video or audio. The UI follows Chrome's language (English by default; 14 languages included).
+No account or login is needed. All features are local except lyrics search (YouTube vinyl mode, Lyrics panel), which sends the video title and channel name to https://lrclib.net; it is on by default and can be turned off in Settings, and the vinyl mode song lookup, which asks youtube.com itself for the audio-only version. Karaoke runs a bundled model file (models/vocals.bin, data only) on the device with WebGPU; no remote code. This extension does not download video or audio. The UI follows Chrome's language (English by default; 14 languages included).
 1. Open https://www.youtube.com/watch?v=aqz-KE-bpKQ (Big Buck Bunny, CC-BY). New buttons appear in the player's control bar: Picture-in-Picture, Rotate/flip & zoom, Lights off, Cinema mode.
 2. Click the bulb button (or Alt+Shift+L) to dim the page with ambient glow; Esc to undo.
 3. Click the toolbar icon. Tabs: Video (rotate/flip/zoom/crop), Audio (per-tab volume; drag above 100% on the current tab to boost), Images (images on the page + current video frame), Tools (screenshots: full page, visible area, region; share preview). The gear icon opens Settings.

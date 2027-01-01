@@ -2114,8 +2114,29 @@
   "yt_vinyl_src_auto": {
     "message": "YouTube otomatik altyazıları"
   },
-  "yt_vinyl_lyrics_find": {
-    "message": "LRCLIB’de ara"
+  "yt_vinyl_lyrics_from": {
+    "message": "Şarkı sözü kaynağı"
+  },
+  "yt_vinyl_lyrics_auto": {
+    "message": "Otomatik"
+  },
+  "yt_vinyl_to_song": {
+    "message": "Şarkı sürümünü çal"
+  },
+  "yt_vinyl_to_video": {
+    "message": "Videoya dön"
+  },
+  "yt_vinyl_karaoke": {
+    "message": "Karaoke: vokali kıs"
+  },
+  "yt_vinyl_voice": {
+    "message": "Vokal seviyesi"
+  },
+  "yt_vinyl_karaoke_mono": {
+    "message": "Bu kayıt mono olduğu için vokal kısılamıyor"
+  },
+  "yt_vinyl_karaoke_fail": {
+    "message": "Bu videoda vokal kısılamıyor"
   },
   "yt_vinyl_lyrics_find_title": {
     "message": "Video başlığını ve kanal adını lrclib.net’e gönderir."

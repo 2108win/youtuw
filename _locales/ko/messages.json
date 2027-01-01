@@ -2114,8 +2114,29 @@
   "yt_vinyl_src_auto": {
     "message": "YouTube 자동 자막"
   },
-  "yt_vinyl_lyrics_find": {
-    "message": "LRCLIB에서 검색"
+  "yt_vinyl_lyrics_from": {
+    "message": "가사 출처"
+  },
+  "yt_vinyl_lyrics_auto": {
+    "message": "자동"
+  },
+  "yt_vinyl_to_song": {
+    "message": "음원으로 듣기"
+  },
+  "yt_vinyl_to_video": {
+    "message": "원본 동영상으로"
+  },
+  "yt_vinyl_karaoke": {
+    "message": "노래방: 보컬 줄이기"
+  },
+  "yt_vinyl_voice": {
+    "message": "보컬 크기"
+  },
+  "yt_vinyl_karaoke_mono": {
+    "message": "모노 음원이라 보컬을 줄일 수 없습니다"
+  },
+  "yt_vinyl_karaoke_fail": {
+    "message": "이 동영상에서는 보컬을 줄일 수 없습니다"
   },
   "yt_vinyl_lyrics_find_title": {
     "message": "동영상 제목과 채널 이름을 lrclib.net으로 보냅니다."

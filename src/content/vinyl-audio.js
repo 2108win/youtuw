@@ -1,6 +1,6 @@
 /*
  * Nghe mức nhạc của video đang phát để ánh sáng của cảnh đĩa than thở theo. Dùng captureStream() nên không đụng tới đường
- * tiếng của YouTube; dữ liệu chỉ là con số to / nhỏ trong bộ nhớ, không ghi, không gửi đi.
+ * tiếng của YouTube (phần đó chỉ karaoke.js chạm vào); dữ liệu chỉ là con số to / nhỏ trong bộ nhớ, không ghi, không gửi đi.
  */
 (() => {
   'use strict';

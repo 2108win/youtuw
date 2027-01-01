@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_ext_name__",
   "short_name": "Cinema Tools",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "minimum_chrome_version": "116",
   "description": "__MSG_ext_desc__",
   "default_locale": "en",
@@ -61,6 +61,8 @@
         "src/content/ui.js",
         "src/content/lyrics.js",
         "src/content/vinyl-audio.js",
+        "src/content/separator.js",
+        "src/content/karaoke.js",
         "src/content/glass.js",
         "src/content/vinyl.js",
         "src/content/smooth.js",
@@ -69,6 +71,12 @@
       ],
       "css": ["src/content/content.css"],
       "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/page/karaoke-worklet.js", "models/vocals.bin"],
+      "matches": ["https://www.youtube.com/*"]
     }
   ]
 }

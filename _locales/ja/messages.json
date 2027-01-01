@@ -2114,8 +2114,29 @@
   "yt_vinyl_src_auto": {
     "message": "YouTube 自動字幕"
   },
-  "yt_vinyl_lyrics_find": {
-    "message": "LRCLIB で検索"
+  "yt_vinyl_lyrics_from": {
+    "message": "歌詞の取得元"
+  },
+  "yt_vinyl_lyrics_auto": {
+    "message": "自動"
+  },
+  "yt_vinyl_to_song": {
+    "message": "曲だけの音源で聴く"
+  },
+  "yt_vinyl_to_video": {
+    "message": "元の動画に戻る"
+  },
+  "yt_vinyl_karaoke": {
+    "message": "カラオケ：ボーカルを下げる"
+  },
+  "yt_vinyl_voice": {
+    "message": "ボーカルの音量"
+  },
+  "yt_vinyl_karaoke_mono": {
+    "message": "モノラル音源のためボーカルを下げられません"
+  },
+  "yt_vinyl_karaoke_fail": {
+    "message": "この動画ではボーカルを下げられません"
   },
   "yt_vinyl_lyrics_find_title": {
     "message": "動画のタイトルとチャンネル名を lrclib.net に送信します。"

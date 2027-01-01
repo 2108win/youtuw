@@ -32,7 +32,7 @@ const ZIP = flags.includes('--zip');
 
 // Bản Store: chỉ các phần của extension. Bản đầy đủ: thêm bộ tải trên máy (không gồm các tệp riêng tư
 // config.json, host.bat, com.cinematools.downloader.json, host.log mà install.bat tự tạo) và tài liệu.
-const EXTENSION_FILES = ['manifest.json', '_locales', 'icons', 'popup', 'src', 'LICENSE'];
+const EXTENSION_FILES = ['manifest.json', '_locales', 'icons', 'popup', 'src', 'models', 'LICENSE'];
 const INCLUDE = {
   store: EXTENSION_FILES,
   full: [
@@ -164,6 +164,7 @@ const referenced = [
   ...Object.values(manifest.icons || {}),
   ...Object.values((manifest.action && manifest.action.default_icon) || {}),
   ...(manifest.content_scripts || []).flatMap((c) => [...(c.js || []), ...(c.css || [])]),
+  ...(manifest.web_accessible_resources || []).flatMap((w) => w.resources),
 ].filter(Boolean);
 for (const ref of referenced) if (!existsSync(join(out, ref))) problems.push(`thiếu tệp ${ref}`);
 

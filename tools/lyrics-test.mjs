@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 
 globalThis.YTX = {};
 await import('../src/content/lyrics.js');
-const { progress, parseJson3, parseLrc, parseLyricsfile, searchQueries, align, pickLrc, load } = globalThis.YTX.lyrics;
+const { progress, parseJson3, parseLrc, parseLyricsfile, searchQueries, align, pickLrc, pickSong, load } = globalThis.YTX.lyrics;
 
 assert.deepEqual(parseLrc('[ar:X]\n[00:12.50]Một\n[00:05.00][01:05.00]Điệp khúc\n[00:20.00]'), [
   { t: 5, text: 'Điệp khúc' }, { t: 12.5, text: 'Một' }, { t: 65, text: 'Điệp khúc' }]);
@@ -61,6 +61,14 @@ await load({ id: 'x', duration: 200, bridge: async (_, { track }) => { asked.pus
   info: { title: 'Có Chắc Yêu Là Đây', author: '', tracks: [{ lang: 'es', kind: 'asr' }, { lang: 'ar', kind: '' }, { lang: 'vi', kind: '' }] } });
 assert.deepEqual(asked, ['vi']);
 
+// Người dùng chọn hẳn một phụ đề: chỉ lấy đúng phụ đề đó, rỗng thì không tự đổi sang nguồn khác.
+const chosen = (from, body) => load({ id: 'x', duration: 200, from, bridge: async (_, { track }) => { asked.push(track.id); return body; },
+  info: { title: 'Bài', author: '', tracks: [{ lang: 'vi', kind: '', id: '.vi' }, { lang: 'vi', kind: 'asr', id: 'a.vi' }] } });
+asked.length = 0;
+assert.equal((await chosen('a.vi', '{"events":[{"tStartMs":1,"segs":[{"utf8":"a"}]}]}')).source, 'auto');
+assert.equal(await chosen('.vi', ''), null);
+assert.deepEqual(asked, ['a.vi', '.vi']);
+
 const [auto] = parseJson3(JSON.stringify({ events: [{ tStartMs: 1000, dDurationMs: 9000, segs: [{ utf8: 'ab' }, { utf8: ' cd', tOffsetMs: 2000 }] }] }));
 assert.deepEqual(auto, { t: 1, text: 'ab cd', words: [[1, 0], [3, 2]] });
 assert.equal(progress(auto, { t: 4 }, 0.9), 0);
@@ -69,4 +77,16 @@ assert.equal(progress(auto, { t: 4 }, 3.5), 0.7);
 assert.equal(progress({ t: 0, end: 4, text: 'abcd' }, { t: 10 }, 2), 0.5);
 assert.equal(progress({ t: 0, text: 'abcde' }, { t: 60 }, 2), 1); // không chờ hết đoạn nhạc dạo
 assert.equal(progress({ t: 5, text: 'a' }, { t: 5 }, 5), 1);
+
+// Bản chỉ có nhạc: đúng tên, đúng ca sĩ, không lẫn bản remix / cover / bài khác của cùng ca sĩ.
+const one = (id, title, artist, time = '4:21') => ({ id, title, artist, time });
+const songs = [one('remix', 'Nơi Này Có Anh (Remix)', 'Sơn Tùng M-TP'), one('khac', 'Nơi Này Có Anh', 'Ai Đó'), one('dung', 'Nơi Này Có Anh', 'Sơn Tùng M-TP')];
+const match = (title, artist, duration = 279, list = songs) => pickSong({ title, artist, songs: list }, duration)?.id;
+assert.equal(match('Nơi này có anh', 'Sơn Tùng M-TP'), 'dung');
+assert.equal(match('SƠN TÙNG M-TP | NƠI NÀY CÓ ANH | OFFICIAL MUSIC VIDEO', 'Kênh Nhạc'), 'dung');
+assert.equal(match('Nơi này có anh - Sơn Tùng M-TP (cover)', 'Bạn Hát'), undefined);
+assert.equal(match('Nơi này có em', 'Sơn Tùng M-TP'), undefined);
+assert.equal(match('Nơi này có anh', 'Sơn Tùng M-TP', 3600), undefined); // tuyển tập
+assert.equal(match('Hãy Trao Cho Anh (feat. Snoop Dogg)', 'Sơn Tùng M-TP', 263, [one('a', 'Hãy Trao Cho Anh (feat. Snoop Dogg)', 'Sơn Tùng M-TP & Snoop Dogg')]), 'a');
+assert.equal(pickSong(null, 200), null);
 console.log('OK: lyrics');

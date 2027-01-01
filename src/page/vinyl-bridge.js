@@ -36,14 +36,25 @@
     };
   }
 
-  /** Hình bìa sau đĩa, khác ảnh video đã có trên đĩa: danh sách phát thì ghép ảnh 4 bài khác, không thì ảnh đại diện kênh. */
+  /** Hình bìa sau đĩa. mix: ảnh 4 bài khác trong danh sách phát (nếu đủ); avatar: ảnh đại diện kênh. */
   function sleeveImages(next, id) {
     const page = next.contents?.twoColumnWatchNextResults;
-    const tracks = (page?.playlist?.playlist?.contents || []).map((c) => c.playlistPanelVideoRenderer)
+    const mix = (page?.playlist?.playlist?.contents || []).map((c) => c.playlistPanelVideoRenderer)
       .filter((v) => v && v.videoId !== id).map((v) => v.thumbnail?.thumbnails?.at(-1)?.url).filter(Boolean);
-    if (tracks.length >= 4) return tracks.slice(0, 4);
     const avatar = findAll(page?.results, 'videoOwnerRenderer')[0]?.thumbnail?.thumbnails?.at(-1)?.url;
-    return avatar ? [avatar.replace(/=s\d+/, '=s800')] : []; // địa chỉ gốc chỉ 176px
+    return { mix: mix.length >= 4 ? mix.slice(0, 4) : [], avatar: avatar ? avatar.replace(/=s\d+/, '=s800') : '' }; // địa chỉ gốc chỉ 176px
+  }
+
+  /** Hỏi máy chủ YouTube với tư cách ứng dụng YouTube Music (chỉ bên đó mới phân biệt bài hát với MV). Không kèm cookie. */
+  async function music(path, body) {
+    const day = new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10).replaceAll('-', '');
+    const client = { clientName: 'WEB_REMIX', clientVersion: `1.${day}.01.00`, hl: window.ytcfg?.get('HL') || 'en', gl: window.ytcfg?.get('GL') || 'US' };
+    const res = await fetch(`/youtubei/v1/${path}?prettyPrint=false`, {
+      method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(5000),
+      body: JSON.stringify({ context: { client }, ...body }),
+    });
+    if (!res.ok) throw new Error(`${path} ${res.status}`);
+    return res.json();
   }
 
   let qualityBefore = null; // { chosen, actual } trước khi hạ 144p
@@ -86,8 +97,32 @@
         sleeve: sleeveImages(next, id),
         kind: podcast ? 'podcast' : category === 'Music' ? 'music' : null,
         chapters,
-        tracks: (cap.captionTracks || []).map((t) => ({ lang: t.languageCode, kind: t.kind || '', id: t.vssId })),
+        tracks: (cap.captionTracks || []).map((t) => ({ lang: t.languageCode, kind: t.kind || '', id: t.vssId, name: text(t.name) || t.languageCode })),
       };
+    },
+
+    /** Video này là bài nào trên YouTube Music, và các bản chỉ có nhạc tìm được. null: không phải nhạc, hoặc đã là bản chỉ có nhạc. */
+    async songs({ id }) {
+      const v = findAll(await music('next', { videoId: id }), 'playlistPanelVideoRenderer').find((x) => x.videoId === id);
+      const type = findAll(v, 'musicVideoType')[0];
+      if (!type || type === 'MUSIC_VIDEO_TYPE_ATV') return null;
+      const [title, artist] = [text(v.title), v.longBylineText?.runs?.[0]?.text || ''];
+      const found = await music('search', { query: `${title} ${artist}`, params: 'EgWKAQIIAWoKEAkQBRAKEAMQBA%3D%3D' }); // params: lọc mục Bài hát
+      const songs = findAll(found, 'musicResponsiveListItemRenderer').slice(0, 10).map((x) => {
+        const [name, by] = (x.flexColumns || []).map((c) => c.musicResponsiveListItemFlexColumnRenderer?.text);
+        return { id: x.playlistItemData?.videoId, title: text(name), artist: text(by).split(' • ')[0], time: by?.runs?.at(-1)?.text || '' };
+      }).filter((x) => x.id);
+      return { title, artist, songs };
+    },
+
+    /** Mở video khác mà không tải lại trang, giữ danh sách phát đang mở. */
+    open({ id, list }) {
+      const url = `/watch?v=${id}${list ? `&list=${encodeURIComponent(list)}` : ''}`;
+      document.querySelector('ytd-app').fire('yt-navigate', { endpoint: {
+        commandMetadata: { webCommandMetadata: { url, webPageType: 'WEB_PAGE_TYPE_WATCH', rootVe: 3832 } },
+        watchEndpoint: { videoId: id, ...(list && { playlistId: list }) },
+      } });
+      return true;
     },
 
     /** Nội dung phụ đề (json3) của một track, hoặc '' nếu YouTube không trả về. */

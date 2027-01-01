@@ -63,15 +63,35 @@
   const isVietnamese = (s) => /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(String(s || '').normalize('NFC'));
   const noBrackets = (s) => String(s || '').replace(/[([【「][^)\]】」]*[)\]】」]/g, ' ');
 
+  /** Các phần của tên video ("Ca sĩ - Tên bài | Official MV"), đã bỏ ngoặc và những chữ không thuộc tên bài. */
+  const titleParts = (title) => noBrackets(title.normalize('NFC')).replace(/\bm\/v\b/gi, ' ').split(/\s[-–—l]\s|[|｜/]/)
+    .map((x) => tidy(x
+      .replace(/(?<![\p{L}\p{N}])(ft|feat|prod)(?![\p{L}\p{N}]).*$/iu, ' ')
+      .replace(/(?<![\p{L}\p{N}])(official|lyrics?|music video|video|mv|audio|visuali[sz]er|karaoke|4k|hd)(?![\p{L}\p{N}])/giu, ' ')
+      .replace(/["'“”‘’]/g, ' ')))
+    .filter((x) => fold(x));
+
+  const splitArtists = (s) => String(s).split(/,|&|;|\bx\b|\bfeat\b|\bft\b/i);
+  const VERSION = /\b(live|remix|cover|acoustic|karaoke|instrumental|beat|piano|sped up|speed up|slowed|nightcore|lofi|lo fi|demo|mashup|medley|8d)\b/g;
+  const version = (s) => [...new Set(fold(s).match(VERSION))].sort().join();
+
+  /** Bản chỉ có nhạc của đúng bài này (đúng tên, đúng ca sĩ, đúng kiểu bản thu), hoặc null. found: lệnh "songs" của vinyl-bridge.js. */
+  function pickSong(found, duration) {
+    if (!found) return null;
+    const names = new Set([found.title, ...titleParts(found.title)].map(fold));
+    const page = ` ${fold(`${found.title} ${found.artist}`)} `;
+    return found.songs.find((s) => {
+      const name = fold(noBrackets(s.title));
+      return name && names.has(name) && version(s.title) === version(found.title)
+        && splitArtists(s.artist).some((a) => fold(a) && page.includes(` ${fold(a)} `))
+        && Math.abs(seconds(s.time) - duration) < 240; // MV hay dài hơn vì có đoạn phim; hơn nữa thường là tuyển tập
+    }) || null;
+  }
+
   /** Các câu tìm, chính xác trước, rộng sau: LRCLIB đòi khớp mọi từ nên thừa một chữ "Official" là không ra gì. */
   function searchQueries(title, author) {
     const channel = tidy(author.replace(/\s*-\s*Topic$|VEVO$|\bofficial\b/gi, ' '));
-    const parts = noBrackets(title.normalize('NFC')).replace(/\bm\/v\b/gi, ' ').split(/\s[-–—l]\s|[|｜/]/)
-      .map((x) => tidy(x
-        .replace(/(?<![\p{L}\p{N}])(ft|feat|prod)(?![\p{L}\p{N}]).*$/iu, ' ')
-        .replace(/(?<![\p{L}\p{N}])(official|lyrics?|music video|video|mv|audio|visuali[sz]er|karaoke|4k|hd)(?![\p{L}\p{N}])/giu, ' ')
-        .replace(/["'“”‘’]/g, ' ')))
-      .filter((x) => fold(x)).slice(0, 2);
+    const parts = titleParts(title).slice(0, 2);
     if (!parts.length) return [tidy(title)];
     const names = parts.filter((x) => !`${fold(channel)} `.startsWith(`${fold(x)} `)); // bỏ phần chỉ có tên ca sĩ
     return [...new Set([parts.length > 1 ? parts.join(' ') : `${channel} ${parts[0]}`, ...names])];
@@ -142,7 +162,7 @@
         const lines = words.some((l) => l.words) ? words : parseLrc(x.syncedLyrics);
         return {
           lines, plain: x.plainLyrics, drift: Math.abs(x.duration - duration), ...align(lines, heard),
-          artist: onPage(x.artistName) || String(x.artistName).split(/,|&|;|\bx\b|\bfeat\b|\bft\b/i).some(onPage),
+          artist: onPage(x.artistName) || splitArtists(x.artistName).some(onPage),
           marked: !vietnamese || isVietnamese(x.plainLyrics || x.syncedLyrics) ? 0 : 1, // bản gõ không dấu xếp sau
           perWord: lines.some((l) => l.words) ? 0 : 1,
         };
@@ -218,8 +238,8 @@
     }
   }
 
-  /** Lấy lời theo thứ tự ưu tiên. onlyLrclib: người dùng bấm "Tìm trên LRCLIB". */
-  async function load({ id, info, duration, bridge, lrclib, onlyLrclib }) {
+  /** Lấy lời theo thứ tự ưu tiên, hoặc chỉ từ nguồn người dùng chọn. from: '' tự động, 'lrclib', hoặc id của một phụ đề. */
+  async function load({ id, info, duration, bridge, lrclib, from }) {
     const attempt = (fn) => fn().catch(() => null); // một nguồn lỗi thì thử nguồn kế
     const base = (t) => t.lang.split('-')[0];
     const auto = info.tracks.find((t) => t.kind === 'asr');
@@ -231,7 +251,8 @@
     const hear = () => attempt(async () => spoken && fromCaptions(id, spoken, bridge));
     const search = async (heard) => fromLrclib(info, duration, lang === 'vi', heard?.lines);
 
-    if (onlyLrclib) return search(await hear());
+    if (from === 'lrclib') return search(await hear());
+    if (from) return fromCaptions(id, info.tracks.find((t) => t.id === from), bridge);
     if (own) {
       const res = await attempt(() => fromCaptions(id, own, bridge));
       if (res) return res;
@@ -243,5 +264,5 @@
       || (manual[0] && manual[0] !== own ? attempt(() => fromCaptions(id, manual[0], bridge)) : null); // cùng lắm mới dùng bản dịch
   }
 
-  YTX.lyrics = { load, progress, parseJson3, parseLrc, parseLyricsfile, searchQueries, align, pickLrc };
+  YTX.lyrics = { load, progress, parseJson3, parseLrc, parseLyricsfile, searchQueries, align, pickLrc, pickSong };
 })();

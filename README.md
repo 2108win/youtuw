@@ -35,16 +35,23 @@ và công cụ tải video / âm thanh / ảnh trên mọi trang web:
 - **Đĩa than** (`Alt+Shift+M`, nút trên trình phát hoặc popup): biến trình phát thành máy nghe nhạc: bìa đĩa, đĩa than xoay,
   nền là ảnh bìa làm mờ, hào quang thở theo nhạc. **Kéo cần kim** hoặc thanh thời gian để tua (phím mũi tên khi đang chọn),
   bấm mặt đĩa để dừng / phát (chạm vùng trống không dừng nhạc). Bìa sau đĩa là ảnh đại diện kênh, hoặc ảnh ghép 4 bài khác khi
-  nghe danh sách phát.
+  nghe danh sách phát (riêng bảng Lời luôn dùng ảnh của kênh).
   - Có bộ điều khiển riêng (bài trước / sau, trộn bài, lặp lại, âm lượng, tốc độ, hẹn giờ) nên thanh của YouTube ẩn đi, hiện lại khi có
     quảng cáo. Hai nút góc trên phải: về lại video, **tràn màn hình** (để yên chuột thì các nút mờ đi).
   - Thanh thẻ là **kính lỏng**: mép kính bẻ cong những gì nằm dưới nó.
   - Bốn bảng: **Đang phát**, **Lời** (chữ và thanh dọc chạy theo giọng hát, bấm một câu để tua tới), **Chương**, **Hàng đợi** (danh sách phát, hoặc
     video đề xuất nếu không có).
+    Thẻ Chương và Hàng đợi chỉ hiện khi có nội dung.
   - Lời ưu tiên phụ đề do người đăng làm, đúng tiếng hát (tên bài tiếng Việt thì lấy bản tiếng Việt, không lấy bản dịch). Không có thì tự tìm
-    trên [LRCLIB](https://lrclib.net) (gửi tên video và tên kênh tới lrclib.net; bật sẵn, tắt ở thẻ **Cài đặt**). Nút **Tìm trên
-    LRCLIB** tìm riêng cho bài đang nghe. Lời LRCLIB được đối chiếu với phụ đề tự động để khớp cả MV có đoạn
+    trên [LRCLIB](https://lrclib.net) (gửi tên video và tên kênh tới lrclib.net; bật sẵn, tắt ở thẻ **Cài đặt**). Nút **Nguồn lời**
+    ở góc dưới phải để tự chọn phụ đề nào hoặc LRCLIB cho bài đang nghe. Lời LRCLIB được đối chiếu với phụ đề tự động để khớp cả MV có đoạn
     mở đầu, và chạy theo từng từ nếu nguồn có.
+  - **Nghe bản nhạc**: đang xem MV thì tìm đúng bài đó trên YouTube Music; nếu có bản chỉ có nhạc (không đoạn phim, không tiếng chen)
+    thì tự chuyển sang bản đó. Nút **Về video gốc** dưới tên ca sĩ để quay lại MV.
+  - **Karaoke** (nút micro ở góc dưới phải của bảng Lời): hạ giọng hát, có thanh chỉnh mức giọng còn lại; rời bảng Lời là tự tắt. Giọng được tách bằng mô hình AI
+    [Spleeter](https://github.com/deezer/spleeter) (Deezer, giấy phép MIT) chạy ngay trên card đồ hoạ của máy, tiếng ra trễ khoảng 0,6 giây
+    và chữ đã canh theo. Máy không có WebGPU hoặc chạy không kịp thì chỉ trừ phần tiếng nằm chính giữa: nhạc cụ ở giữa
+    (solo, trống lẫy) cũng nhỏ đi, bản thu mono thì không dùng được. Mỗi lần mở trang phải tự bật.
   - **Hẹn giờ tắt** (hết bài này, hoặc 15–60 phút), **hạ video xuống 144p** khi chỉ nghe (âm thanh giữ nguyên; thoát ra thì trả
     lại chất lượng cũ), **tốc độ riêng** cho Nhạc và Podcast (chọn ở bảng Đang phát). Muốn bỏ 144p thì tắt ở thẻ **Cài đặt**. Cả ba chỉ có tác dụng khi Đĩa than bật.
   - Mặc định bật tay. Bật **Tự bật với Nhạc & Podcast** ở thẻ **Cài đặt** để tự chuyển.
@@ -171,6 +178,8 @@ src/content/             Chạy trong trang YouTube (thứ tự nạp theo manif
   download.js            Nút & bảng "Tải về" trên trình phát
   floating.js            Cửa sổ nổi trên YouTube: nút, phím tắt, tự mở khi chuyển tab
   ui.js                  Nút trên thanh điều khiển, bảng chọn xoay/lật, thông báo nhanh
+  karaoke.js             Karaoke: nối tiếng video qua src/page/karaoke-worklet.js (thử: node tools/karaoke-test.mjs)
+  separator.js           Chạy mô hình tách giọng models/vocals.bin bằng WebGPU (tạo lại: tools/spleeter-convert.py)
   lyrics.js              Lời bài hát: phụ đề YouTube, LRCLIB, bảng Bản chép lời (thử: node tools/lyrics-test.mjs)
   glass.js               Kính lỏng: bản đồ dịch chuyển cho backdrop-filter
   vinyl-audio.js         Đo độ to của nhạc để ánh sáng thở theo (không ghi, không gửi)

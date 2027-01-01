@@ -40,10 +40,13 @@ Khi bạn mở bảng **Lời** ở chế độ Đĩa than mà YouTube không tr
 video và tên kênh** YouTube tới dịch vụ lời bài hát https://lrclib.net để tìm lời. Yêu cầu không kèm cookie hay địa chỉ trang; như mọi
 yêu cầu mạng, máy chủ đó thấy địa chỉ IP của bạn. Việc này áp dụng cho mọi video không phải podcast
 phát trong lúc bảng Lời đang mở; không mở bảng Lời thì không gửi gì. Tính năng **bật sẵn**; tắt bằng công tắc "Tìm lời trên LRCLIB"
-ở thẻ Cài đặt. Khi đã tắt, extension chỉ gửi khi bạn bấm **Tìm trên LRCLIB**, cho video đang phát. Lời tìm được không lưu lại.
+ở thẻ Cài đặt. Khi đã tắt, extension chỉ gửi khi bạn chọn **LRCLIB** ở nút Nguồn lời, cho video đang phát. Lời tìm được không lưu lại.
 
 Khi Đĩa than bật, extension đo độ to của tiếng video đang phát, ngay trên máy, để ánh sáng chạy theo nhạc. Không ghi âm, không lưu,
-không gửi đi, không dùng micro.
+không gửi đi, không dùng micro. Karaoke hạ giọng hát cũng xử lý tiếng ngay trên máy, không ghi, không gửi.
+
+Cũng khi Đĩa than bật, để tìm bản chỉ có nhạc của video đang phát, extension hỏi chính YouTube (youtube.com) bằng mã video, tên bài và tên
+ca sĩ. Yêu cầu không kèm cookie, không tới bên nào khác, không lưu lại.
 
 Việc sử dụng dữ liệu của Cinema Tools tuân thủ Chính sách dữ liệu người dùng của Chrome Web Store, kể cả các yêu cầu Limited
 Use.
@@ -104,11 +107,14 @@ servers, e.g. a CDN). Notes:
 When you open the **Lyrics** panel in vinyl mode and YouTube returns no uploader-made captions in the sung language, the extension sends the YouTube **video title and channel name** to the lyrics service https://lrclib.net. The request carries no cookies or page URL;
 as with any network request, that server sees your IP address. This applies to every non-podcast video played
 while the Lyrics panel is open; nothing is sent if you do not open it. The feature is **on by default**; turn it off with "Find lyrics
-on LRCLIB" in Settings. Once off, data is sent only when you click **Search LRCLIB**, for the current video only.
+on LRCLIB" in Settings. Once off, data is sent only when you pick **LRCLIB** from the Lyrics source button, for the current video only.
 Lyrics are not stored.
 
 While vinyl mode is on, the extension measures the loudness of the playing video's audio on your device so the lighting follows the
-music. Nothing is recorded, stored or sent, and the microphone is not used.
+music. Nothing is recorded, stored or sent, and the microphone is not used. Karaoke lowers the vocals on your device too; audio is never recorded or sent.
+
+Also while vinyl mode is on, to find the audio-only version of the playing video, the extension asks YouTube itself (youtube.com) using the
+video ID, song title and artist. The request carries no cookies, goes to no one else, and is not stored.
 
 The use of information received by Cinema Tools adheres to the Chrome Web Store User Data Policy, including the Limited
 Use requirements.

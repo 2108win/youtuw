@@ -2114,8 +2114,29 @@
   "yt_vinyl_src_auto": {
     "message": "phụ đề tự động YouTube"
   },
-  "yt_vinyl_lyrics_find": {
-    "message": "Tìm trên LRCLIB"
+  "yt_vinyl_lyrics_from": {
+    "message": "Nguồn lời"
+  },
+  "yt_vinyl_lyrics_auto": {
+    "message": "Tự động"
+  },
+  "yt_vinyl_to_song": {
+    "message": "Nghe bản nhạc"
+  },
+  "yt_vinyl_to_video": {
+    "message": "Về video gốc"
+  },
+  "yt_vinyl_karaoke": {
+    "message": "Karaoke: hạ giọng hát"
+  },
+  "yt_vinyl_voice": {
+    "message": "Mức giọng hát"
+  },
+  "yt_vinyl_karaoke_mono": {
+    "message": "Bản thu này là mono nên không hạ giọng hát được"
+  },
+  "yt_vinyl_karaoke_fail": {
+    "message": "Không hạ giọng hát được ở video này"
   },
   "yt_vinyl_lyrics_find_title": {
     "message": "Gửi tên video và tên kênh tới lrclib.net."

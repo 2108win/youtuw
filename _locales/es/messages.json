@@ -2114,8 +2114,29 @@
   "yt_vinyl_src_auto": {
     "message": "subtítulos automáticos de YouTube"
   },
-  "yt_vinyl_lyrics_find": {
-    "message": "Buscar en LRCLIB"
+  "yt_vinyl_lyrics_from": {
+    "message": "Fuente de la letra"
+  },
+  "yt_vinyl_lyrics_auto": {
+    "message": "Automático"
+  },
+  "yt_vinyl_to_song": {
+    "message": "Escuchar la canción"
+  },
+  "yt_vinyl_to_video": {
+    "message": "Volver al vídeo"
+  },
+  "yt_vinyl_karaoke": {
+    "message": "Karaoke: bajar la voz"
+  },
+  "yt_vinyl_voice": {
+    "message": "Nivel de la voz"
+  },
+  "yt_vinyl_karaoke_mono": {
+    "message": "Esta grabación es mono y no se puede bajar la voz"
+  },
+  "yt_vinyl_karaoke_fail": {
+    "message": "No se puede bajar la voz en este vídeo"
   },
   "yt_vinyl_lyrics_find_title": {
     "message": "Envía el título del vídeo y el nombre del canal a lrclib.net."

@@ -2114,8 +2114,29 @@
   "yt_vinyl_src_auto": {
     "message": "teks otomatis YouTube"
   },
-  "yt_vinyl_lyrics_find": {
-    "message": "Cari di LRCLIB"
+  "yt_vinyl_lyrics_from": {
+    "message": "Sumber lirik"
+  },
+  "yt_vinyl_lyrics_auto": {
+    "message": "Otomatis"
+  },
+  "yt_vinyl_to_song": {
+    "message": "Putar versi lagu"
+  },
+  "yt_vinyl_to_video": {
+    "message": "Kembali ke video"
+  },
+  "yt_vinyl_karaoke": {
+    "message": "Karaoke: kecilkan vokal"
+  },
+  "yt_vinyl_voice": {
+    "message": "Tingkat vokal"
+  },
+  "yt_vinyl_karaoke_mono": {
+    "message": "Rekaman ini mono, jadi vokal tidak bisa dikecilkan"
+  },
+  "yt_vinyl_karaoke_fail": {
+    "message": "Vokal tidak bisa dikecilkan di video ini"
   },
   "yt_vinyl_lyrics_find_title": {
     "message": "Mengirim judul video dan nama channel ke lrclib.net."

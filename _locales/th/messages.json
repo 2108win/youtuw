@@ -2114,8 +2114,29 @@
   "yt_vinyl_src_auto": {
     "message": "คำบรรยายอัตโนมัติของ YouTube"
   },
-  "yt_vinyl_lyrics_find": {
-    "message": "ค้นหาใน LRCLIB"
+  "yt_vinyl_lyrics_from": {
+    "message": "แหล่งที่มาของเนื้อเพลง"
+  },
+  "yt_vinyl_lyrics_auto": {
+    "message": "อัตโนมัติ"
+  },
+  "yt_vinyl_to_song": {
+    "message": "ฟังเวอร์ชันเพลง"
+  },
+  "yt_vinyl_to_video": {
+    "message": "กลับไปที่วิดีโอ"
+  },
+  "yt_vinyl_karaoke": {
+    "message": "คาราโอเกะ: ลดเสียงร้อง"
+  },
+  "yt_vinyl_voice": {
+    "message": "ระดับเสียงร้อง"
+  },
+  "yt_vinyl_karaoke_mono": {
+    "message": "เพลงนี้บันทึกแบบโมโน จึงลดเสียงร้องไม่ได้"
+  },
+  "yt_vinyl_karaoke_fail": {
+    "message": "ลดเสียงร้องในวิดีโอนี้ไม่ได้"
   },
   "yt_vinyl_lyrics_find_title": {
     "message": "ส่งชื่อวิดีโอและชื่อช่องไปยัง lrclib.net"

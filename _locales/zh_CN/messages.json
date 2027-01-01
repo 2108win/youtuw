@@ -2114,8 +2114,29 @@
   "yt_vinyl_src_auto": {
     "message": "YouTube 自动字幕"
   },
-  "yt_vinyl_lyrics_find": {
-    "message": "在 LRCLIB 中搜索"
+  "yt_vinyl_lyrics_from": {
+    "message": "歌词来源"
+  },
+  "yt_vinyl_lyrics_auto": {
+    "message": "自动"
+  },
+  "yt_vinyl_to_song": {
+    "message": "听歌曲版"
+  },
+  "yt_vinyl_to_video": {
+    "message": "返回原视频"
+  },
+  "yt_vinyl_karaoke": {
+    "message": "卡拉 OK：降低人声"
+  },
+  "yt_vinyl_voice": {
+    "message": "人声音量"
+  },
+  "yt_vinyl_karaoke_mono": {
+    "message": "此录音为单声道，无法降低人声"
+  },
+  "yt_vinyl_karaoke_fail": {
+    "message": "无法降低此视频的人声"
   },
   "yt_vinyl_lyrics_find_title": {
     "message": "将视频标题和频道名称发送到 lrclib.net。"

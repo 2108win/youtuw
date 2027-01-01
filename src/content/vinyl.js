@@ -40,6 +40,14 @@
   let activeRow = -1;
   let userScrollAt = 0;
   let ui = null;
+  let from = '';           // nguồn lời người dùng chọn cho video này: '' tự động, 'lrclib' hoặc id phụ đề
+  let asked = 0;           // lần tải lời mới nhất; lần cũ về muộn thì bỏ
+  let song;                // bản chỉ có nhạc của MV này (YouTube Music); undefined: chưa tìm, null: không có
+  const cameFrom = new Map(); // bản nhạc -> video gốc đã mở ra nó
+  let previous = null;     // video ngay trước video này
+  let standIn = false;     // bản nhạc đang đứng thay video gốc trong danh sách phát: ta tự chuyển bài, YouTube không biết chỗ
+  let singing = false;     // karaoke: đang hạ giọng hát
+  let voice = 0.1;         // mức giọng hát còn lại
   let queue = [];
   let queueKey = null;
   let shuffle = false;     // trộn bài: tự chọn ngẫu nhiên trong hàng đợi, YouTube vẫn giữ thứ tự cũ
@@ -140,6 +148,7 @@
     ui.title = h('strong', { class: 'ytx-v-title' });
     ui.artist = h('span', { class: 'ytx-v-artist' });
     ui.chapter = h('button', { type: 'button', class: 'ytx-v-chapter', onclick: () => showTab('chapters') }, [YTX.icon('list'), h('span')]);
+    ui.version = h('button', { type: 'button', class: 'ytx-v-chapter', onclick: switchVersion });
     ui.bar = h('div', { class: 'ytx-v-bar' });
     ui.range = h('input', { type: 'range', min: 0, step: 1, 'aria-label': t('yt_vinyl_position') });
     ui.now = h('span');
@@ -161,11 +170,16 @@
     ui.shuffle.setAttribute('aria-pressed', String(shuffle));
     const jump = (cls) => YTX.getPlayer()?.querySelector(cls)?.click();
     const prev = () => {
-      if (!shuffle || !hops) { jump('.ytp-prev-button'); return; }
+      if (!shuffle || !hops) {
+        const before = standIn && queue[queue.findIndex((q) => q.current) - 1];
+        if (before) before.open();
+        else jump('.ytp-prev-button');
+        return;
+      }
       hops -= 1;
-      history.back();
+      history.go(cameFrom.has(id) ? -2 : -1); // bản nhạc được mở từ video gốc nên lùi qua cả hai
     };
-    const next = () => (shuffle && nextUp() ? openNext() : jump('.ytp-next-button'));
+    const next = () => ((shuffle || standIn) && nextUp() ? openNext() : jump('.ytp-next-button'));
     ui.mute = iconButton('volume', t('yt_vinyl_volume'), () => volume({ mute: ui.mute.getAttribute('aria-pressed') !== 'true' }));
     ui.volume = h('input', { type: 'range', min: 0, max: 100, 'aria-label': t('yt_vinyl_volume'), oninput: () => volume({ value: +ui.volume.value }) });
     ui.rate = chip(t('yt_vinyl_speed'), RATES.map((r) => [r, `${num(r)}×`]), (value) => setRate(+value));
@@ -179,7 +193,7 @@
       h('small', { text: t('yt_vinyl_next_up') }), h('span'), YTX.icon('chevron'),
     ]);
     ui.info = h('div', { class: 'ytx-v-info' }, [
-      ui.title, ui.artist, ui.chapter,
+      ui.title, ui.artist, ui.version, ui.chapter,
       h('div', { class: 'ytx-v-seek' }, [ui.bar, ui.range]),
       h('div', { class: 'ytx-v-time' }, [ui.now, ui.total]),
       h('div', { class: 'ytx-v-keys' }, [
@@ -193,7 +207,7 @@
 
     ui.panels = { now: ui.info, lyrics: h('div'), chapters: h('div'), queue: h('div') };
     ui.tabs = Object.fromEntries(TABS.map((name) => [name, h('button', {
-      type: 'button', role: 'tab', id: `ytx-v-tab-${name}`, 'aria-controls': `ytx-v-${name}`, onclick: () => showTab(name),
+      type: 'button', role: 'tab', hidden: name === 'chapters' || name === 'queue', id: `ytx-v-tab-${name}`, 'aria-controls': `ytx-v-${name}`, onclick: () => showTab(name),
     }, [h('span', { text: TAB_LABELS[name] }), h('small')])]));
     for (const name of TABS) {
       const p = ui.panels[name];
@@ -209,15 +223,24 @@
     // Dùng toàn màn hình của YouTube: giữ nguyên quảng cáo và phím Esc.
     ui.fill = iconButton('expand', t('yt_vinyl_fill'), () => YTX.getPlayer()?.querySelector('.ytp-fullscreen-button')?.click());
     const exit = iconButton('screen', t('yt_vinyl_exit'), () => V.set(false));
+    ui.source = chip(t('yt_vinyl_lyrics_from'), [], (value) => { from = value; lyrics = null; loadLyrics(); });
+    ui.source.face.append(YTX.icon('captions'));
+    ui.mic = iconButton('mic', t('yt_vinyl_karaoke'), () => karaoke(!singing));
+    ui.voice = h('input', {
+      type: 'range', min: 0, max: 100, value: voice * 100, 'aria-label': t('yt_vinyl_voice'), title: t('yt_vinyl_voice'), oninput: () => setVoice(ui.voice.value / 100),
+    });
+    ui.voice.style.setProperty('--p', `${voice * 100}%`);
+    const sing = h('span', { class: 'ytx-v-sing' }, [ui.voice, ui.mic]);
     ui.top = h('div', { class: 'ytx-v-top' }, [exit, ui.fill]);
+    ui.corner = h('div', { class: 'ytx-v-corner' }, [sing, ui.source.box]);
+    paintKaraoke();
     const defs = YTX.glass.defs();
     ui.root = h('div', { class: 'ytx-vinyl' }, [
-      defs, halo, h('div', { class: 'ytx-v-stage' }, [ui.art, ui.info, ui.panels.lyrics, ui.panels.chapters, ui.panels.queue]), ui.tablist, ui.top,
+      defs, halo, h('div', { class: 'ytx-v-stage' }, [ui.art, ui.info, ui.panels.lyrics, ui.panels.chapters, ui.panels.queue]), ui.tablist, ui.top, ui.corner,
     ]);
     YTX.glass.apply(ui.tablist, defs);
     YTX.glass.apply(ui.lens, defs, { scale: 14, blur: 0, edge: 8 });
-    YTX.glass.apply(exit, defs);
-    YTX.glass.apply(ui.fill, defs);
+    for (const el of [...ui.top.children, ...ui.corner.children]) YTX.glass.apply(el, defs);
     new ResizeObserver(moveLens).observe(ui.tablist);
 
     bindArm();
@@ -225,7 +248,8 @@
     ui.tablist.addEventListener('keydown', (e) => {
       const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (!step) return;
-      showTab(TABS[(TABS.indexOf(tab) + step + TABS.length) % TABS.length]);
+      const shown = TABS.filter((n) => !ui.tabs[n].hidden);
+      showTab(shown[(shown.indexOf(tab) + step + shown.length) % shown.length]);
       ui.tabs[tab].focus();
     });
     YTX.ui.shield(ui.root); // kể cả vùng trống: lỡ chạm thì YouTube không dừng nhạc
@@ -242,6 +266,7 @@
     const moved = [ui.art, ui.info];
     const before = tab !== name && !calm.matches && ui.root.isConnected ? moved.map((el) => el.getBoundingClientRect()) : null;
     tab = name;
+    if (singing && name !== 'lyrics') karaoke(false); // nút micro chỉ có ở bảng Lời
     ui.root.dataset.tab = name;
     for (const n of TABS) {
       ui.tabs[n].setAttribute('aria-selected', String(n === name));
@@ -249,6 +274,7 @@
       if (n !== 'now') ui.panels[n].hidden = n !== name;
     }
     moveLens();
+    renderSleeve();
     // Bìa đĩa và bộ điều khiển trượt từ chỗ cũ sang chỗ mới thay vì nhảy.
     before?.forEach((a, i) => {
       const b = moved[i].getBoundingClientRect();
@@ -273,6 +299,31 @@
     ui.volume.style.setProperty('--p', `${ui.volume.value}%`);
     ui.mute.setAttribute('aria-pressed', String(off));
     ui.mute.replaceChildren(YTX.icon(off ? 'muted' : 'volume'));
+  }
+
+  // ---- Karaoke ----------------------------------------------------------------------------
+  function paintKaraoke() {
+    ui.mic.setAttribute('aria-pressed', String(singing));
+    ui.voice.hidden = !singing;
+  }
+
+  function setVoice(value) {
+    voice = value;
+    ui.voice.style.setProperty('--p', `${voice * 100}%`);
+    YTX.karaoke.level(voice);
+  }
+
+  /** Bật / tắt hạ giọng hát. tick() gọi lại để theo thẻ video mới và để quảng cáo phát tiếng bình thường. */
+  async function karaoke(on, why) {
+    singing = on;
+    paintKaraoke();
+    if (why) YTX.ui.toast(why);
+    if (!on || adPlaying()) { YTX.karaoke.off(); return; }
+    try {
+      await YTX.karaoke.on(YTX.getVideo(), () => karaoke(false, t('yt_vinyl_karaoke_mono')));
+      if (singing) YTX.karaoke.level(voice);
+      else YTX.karaoke.off(); // đã tắt trong lúc chờ
+    } catch (_) { karaoke(false, t('yt_vinyl_karaoke_fail')); }
   }
 
   // ---- Hào quang thở theo nhạc --------------------------------------------------------------
@@ -384,8 +435,9 @@
   }
 
   /** Chữ chạy theo giọng hát: content.css dùng --p để tô dần câu đang hát và thanh dọc bên cạnh. */
-  function sing(time) {
+  function sing(at) {
     if (tab !== 'lyrics' || !lyrics?.synced) return;
+    const time = at - (drag ? 0 : YTX.karaoke.delay() * YTX.getVideo().playbackRate); // karaoke: tiếng ra trễ hơn video
     highlight(lyrics.lines, time);
     const line = lyrics.lines[activeRow];
     if (line) ui.panels.lyrics.style.setProperty('--p', `${(YTX.lyrics.progress(line, lyrics.lines[activeRow + 1], time) * 100).toFixed(1)}%`);
@@ -397,7 +449,8 @@
     if (i === activeRow) return;
     const panel = ui.panels[tab];
     const rows = panel.querySelectorAll('.ytx-v-line');
-    rows[activeRow]?.removeAttribute('aria-current');
+    // Bỏ mọi dòng đang tô, không chỉ dòng activeRow: đổi bảng làm activeRow về -1 mà dòng cũ vẫn còn tô, thành hai dòng cùng chạy.
+    for (const r of panel.querySelectorAll('[aria-current]')) r.removeAttribute('aria-current');
     activeRow = i;
     if (tab === 'lyrics') rows.forEach((r, k) => r.style.setProperty('--far', Math.min(5, Math.abs(k - i)))); // xa dần thì mờ dần
     const row = rows[i];
@@ -415,21 +468,64 @@
     type: 'button', class: 'ytx-v-line', onclick: () => { userScrollAt = 0; seek(at); },
   }, [number && h('i', { text: String(number) }), h('span', {}, [h('span', { text })]), number && h('time', { text: clock(at) })]);
 
+  /** Bảng Lời: bìa là ảnh của riêng kênh. Chỗ khác: ảnh ghép từ danh sách phát nếu có. */
+  function renderSleeve() {
+    const { mix = [], avatar } = info?.sleeve || {};
+    const images = (tab !== 'lyrics' && mix.length ? mix : [avatar || info?.cover]).filter((src) => /^https:/.test(src || ''));
+    if (images.join() === [...ui.sleeve.children].map((el) => el.src).join()) return;
+    ui.sleeve.replaceChildren(...images.map((src) => h('img', { src, alt: '', draggable: 'false' })));
+  }
+
+  // ---- Bản chỉ có nhạc ------------------------------------------------------------------------
+  async function findSong() {
+    const forId = id;
+    song = null;
+    const found = YTX.lyrics.pickSong(await bridge('songs', { id }), length());
+    if (forId !== id) return;
+    song = found;
+    renderVersion();
+    // Vừa từ chính bản nhạc đó quay về (nút Về video gốc hoặc nút Back) là muốn xem video: không kéo đi lần nữa.
+    if (song && V.on && previous !== song.id) switchVersion();
+  }
+
+  function renderVersion() {
+    const back = cameFrom.has(id);
+    ui.version.hidden = !back && !song;
+    ui.version.title = back ? '' : song ? `${song.title} · ${song.artist}` : '';
+    ui.version.replaceChildren(YTX.icon(back ? 'screen' : 'vinyl'), h('span', { text: back ? t('yt_vinyl_to_video') : t('yt_vinyl_to_song') }));
+  }
+
+  function switchVersion() {
+    const back = cameFrom.get(id);
+    const to = back || song?.id;
+    if (!to) return;
+    if (back) hops = 0; // lịch sử không còn xen kẽ video gốc / bản nhạc
+    else cameFrom.set(to, id);
+    bridge('open', { id: to, list: new URLSearchParams(location.search).get('list') });
+  }
+
   function renderInfo() {
+    renderVersion();
+    ui.source.el.replaceChildren(...[['', t('yt_vinyl_lyrics_auto')], ...(info?.tracks || []).map((x) => [x.id, x.name]),
+      ...(info && info.kind !== 'podcast' ? [['lrclib', 'LRCLIB']] : [])].map(([value, text]) => h('option', { value, text })));
+    ui.source.el.value = from;
     ui.title.textContent = info?.title || '';
     ui.artist.textContent = info?.author || '';
     for (const img of ui.covers) {
       if (/^https:/.test(info?.cover || '')) img.src = info.cover;
       else img.removeAttribute('src');
     }
-    const sleeve = info?.sleeve.length ? info.sleeve : [info?.cover];
-    ui.sleeve.replaceChildren(...sleeve.filter((src) => /^https:/.test(src || '')).map((src) => h('img', { src, alt: '', draggable: 'false' })));
+    renderSleeve();
     // Khe hở trên thanh thời gian ở đầu mỗi chương.
     const total = length();
     const cuts = total ? (info?.chapters || []).slice(1).map((c) => (c.t / total) * 100) : [];
     ui.bar.style.maskImage = cuts.length ? `linear-gradient(90deg, #000 ${cuts.map((c) => (
       `calc(${c}% - 1px), transparent calc(${c}% - 1px) calc(${c}% + 1px), #000 calc(${c}% + 1px)`)).join(' ')} 100%)` : '';
     ui.tabs.chapters.lastChild.textContent = info?.chapters.length || '';
+    if (info) { // đang chuyển bài thì chờ biết chắc, tránh thẻ chớp tắt
+      ui.tabs.chapters.hidden = !info.chapters.length;
+      if (tab === 'chapters' && !info.chapters.length) showTab('now');
+    }
     ui.panels.chapters.replaceChildren(...(info?.chapters.length
       ? info.chapters.map((c, i) => timedRow(c, i + 1)) : [note(t('yt_vinyl_chapters_none'))]));
   }
@@ -445,37 +541,30 @@
       rows.push(note(t('yt_vinyl_lyrics_source', SOURCES[lyrics.source])));
       if (lyrics.source === 'lrclib') rows.push(note(t('yt_vinyl_lyrics_find_title'))); // nói rõ đã gửi gì
     }
-    if (lyrics && lyrics.state !== 'loading' && lyrics.source !== 'lrclib' && info?.kind !== 'podcast') {
-      // Chỉ gửi cho bài này; tự tìm mọi bài là công tắc ở thẻ Cài đặt của popup.
-      const find = h('button', {
-        type: 'button', class: 'ytx-v-find', text: t('yt_vinyl_lyrics_find'), title: t('yt_vinyl_lyrics_find_title'),
-        onclick: () => loadLyrics(true),
-      });
-      rows.push(find, note(t('yt_vinyl_lyrics_find_title')));
-    }
     ui.panels.lyrics.replaceChildren(...rows);
     paint();
   }
 
-  async function loadLyrics(onlyLrclib = false) {
+  async function loadLyrics() {
     if (!info || adPlaying()) return; // tick() gọi lại khi đủ thông tin
-    const forId = id;
+    const turn = (asked += 1);
     lyrics = { state: 'loading' };
     renderLyrics();
     let next;
     try {
-      const found = await YTX.lyrics.load({ id, info, duration: length(), bridge, lrclib: YTX.settings.lrclib, onlyLrclib });
+      const found = await YTX.lyrics.load({ id, info, duration: length(), bridge, lrclib: YTX.settings.lrclib, from });
       next = { state: 'ready', ...found };
     } catch (_) {
       next = { state: 'error' };
     }
-    if (forId !== id) return; // đã sang bài khác
+    if (turn !== asked) return; // đã sang bài khác hoặc chọn nguồn khác
     lyrics = next;
     renderLyrics();
   }
 
   /** Danh sách phát / hàng đợi của YouTube nếu có, không thì các video đề xuất kế tiếp. */
   function readQueue() {
+    standIn = false;
     const seen = new Set();
     const items = [];
     const add = (el, link, title, by, current) => {
@@ -493,6 +582,10 @@
       for (const el of document.querySelectorAll('#related yt-lockup-view-model')) {
         add(el, el.querySelector('a[href^="/watch"]'), el.querySelector('h3'), el.querySelector('.ytContentMetadataViewModelMetadataRow'));
       }
+    } else if (cameFrom.has(id) && !items.some((q) => q.current)) {
+      // Bản chỉ có nhạc không nằm trong danh sách phát: coi như đang ở chỗ của video gốc.
+      const place = items.find((q) => q.v === cameFrom.get(id));
+      if (place) place.current = standIn = true;
     }
     return items;
   }
@@ -514,9 +607,9 @@
     next.open();
   }
 
-  /** Trộn bài: sang bài đã chọn ngay trước khi hết, kẻo YouTube tự chuyển theo thứ tự của nó. */
-  function shuffleAtEnd(v) {
-    if (!shuffle || v.loop || v.paused && !v.ended || leaving === id || !length() || adPlaying()) return;
+  /** Trộn bài, bản nhạc đứng thay: sang bài đã chọn ngay trước khi hết, kẻo YouTube tự chuyển theo thứ tự của nó. */
+  function nextAtEnd(v) {
+    if (!(shuffle || standIn) || v.loop || v.paused && !v.ended || leaving === id || !length() || adPlaying()) return;
     if (v.duration - v.currentTime <= 0.4 * v.playbackRate) openNext();
   }
 
@@ -530,6 +623,7 @@
     const items = readQueue();
     const key = JSON.stringify(items);
     queue = items;
+    ui.tabs.queue.hidden = !items.length && tab !== 'queue'; // đang mở thì giữ: danh sách trống thoáng qua lúc chuyển bài
     paintNext();
     if (key === queueKey) return;
     queueKey = key;
@@ -598,6 +692,7 @@
       paint();
     } else {
       YTX.vinylAudio.stop();
+      karaoke(false);
       ui.root.remove();
       drag = null;
       sleep.mode = 'off'; // không để hẹn giờ chạy ngầm khi không còn chỗ xem / tắt nó
@@ -615,12 +710,16 @@
   async function tick() {
     const now = YTX.isWatchPage() ? YTX.getVideoId() : null;
     if (now !== id) {
+      previous = id;
       id = now;
       leaving = null;
       if (now) heard.add(now);
       if (!now || choice === false) choice = null; // tắt tay chỉ cho video đó; bật tay tới khi rời trang xem
       info = null;
       lyrics = null;
+      asked += 1;
+      from = '';
+      song = undefined;
       prepared = null;
       drag = null;
       if (V.on) {
@@ -649,9 +748,11 @@
       applySaver();
     }
     if (tab === 'lyrics' && !lyrics) loadLyrics();
+    if (song === undefined && info && info.kind !== 'podcast' && length() && !adPlaying() && !YTX.getVideo().paused) findSong();
     updateQueue();
     const v = YTX.getVideo();
     if (v && !v.paused && !calm.matches) YTX.vinylAudio.listen(v);
+    if (v && singing && !v.paused) karaoke(true);
     paint();
   }
 
@@ -668,14 +769,16 @@
 
   V.init = () => {
     // Sự kiện media không nổi bọt; nghe ở pha capture để không phải gắn lại khi YouTube thay thẻ video.
-    for (const type of ['timeupdate', 'play', 'pause', 'seeked', 'ratechange', 'durationchange', 'volumechange', 'ended']) {
+    for (const type of ['timeupdate', 'play', 'pause', 'seeking', 'seeked', 'ratechange', 'durationchange', 'volumechange', 'ended']) {
       document.addEventListener(type, (e) => {
         if (!V.on || e.target !== YTX.getVideo()) return;
         if (type === 'ratechange') ui.rate.el.value = String(e.target.playbackRate);
-        if (type === 'volumechange') { volume(); return; }
+        if (type === 'volumechange') { YTX.karaoke.volume(e.target); volume(); return; }
+        if (type === 'play' || type === 'pause') YTX.karaoke.hold(type === 'pause');
+        if (type === 'seeking') { YTX.karaoke.seek(); return; }
         if (type === 'durationchange') renderInfo(); // khe chương tính theo độ dài
         checkSleep(e.target);
-        shuffleAtEnd(e.target);
+        nextAtEnd(e.target);
         paint();
       }, true);
     }

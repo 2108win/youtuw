@@ -2819,13 +2819,41 @@
     "message": "YouTube auto captions",
     "description": "Vinyl (record player) mode on the YouTube player"
   },
-  "yt_vinyl_lyrics_find": {
-    "message": "Search LRCLIB",
+  "yt_vinyl_lyrics_from": {
+    "message": "Lyrics source",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_lyrics_auto": {
+    "message": "Automatic",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_to_song": {
+    "message": "Play the song version",
+    "description": "Vinyl mode button: switch between a music video and its audio-only song on YouTube"
+  },
+  "yt_vinyl_to_video": {
+    "message": "Back to the video",
+    "description": "Vinyl mode button: switch between a music video and its audio-only song on YouTube"
+  },
+  "yt_vinyl_karaoke": {
+    "message": "Karaoke: lower the vocals",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_voice": {
+    "message": "Vocal level",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_karaoke_mono": {
+    "message": "This recording is mono, so the vocals can’t be lowered",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_karaoke_fail": {
+    "message": "Can’t lower the vocals on this video",
     "description": "Vinyl (record player) mode on the YouTube player"
   },
   "yt_vinyl_lyrics_find_title": {
     "message": "Sends the video title and channel name to lrclib.net.",
-    "description": "Privacy note next to the \"Search LRCLIB\" button; must state what is sent and where"
+    "description": "Privacy note under lyrics from LRCLIB; must state what was sent and where"
   },
   "yt_vinyl_chapters_none": {
     "message": "This video has no chapters.",
