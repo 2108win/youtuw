@@ -1,9 +1,10 @@
 # Chính sách quyền riêng tư – Cinema Tools
 
-*Có hiệu lực từ: 08/11/2026 · Cập nhật: 13/11/2026 (thêm Xem trước khi chia sẻ) · English version below*
+*Có hiệu lực từ: 08/11/2026 · Cập nhật: 01/01/2027 (thêm Đĩa than và tìm lời trên LRCLIB) · English version below*
 
-Cinema Tools là extension Chrome mã nguồn mở (https://github.com/2108win/youtuw). Extension **không thu thập, không gửi
-đi và không bán** bất kỳ dữ liệu nào của bạn. Không có máy chủ, không có phân tích (analytics), không có quảng cáo,
+Cinema Tools là extension Chrome mã nguồn mở (https://github.com/2108win/youtuw). Nhà phát triển **không thu thập,
+không nhận và không bán** bất kỳ dữ liệu nào của bạn. Chỉ một tính năng gửi dữ liệu tới bên thứ ba: tìm lời bài hát trên LRCLIB khi bạn
+mở bảng Lời của chế độ Đĩa than (bật sẵn, tắt được; xem dưới). Không có máy chủ riêng, không có phân tích (analytics), không có quảng cáo,
 không tải mã từ xa.
 
 ## Dữ liệu được xử lý (chỉ trên máy của bạn)
@@ -35,6 +36,15 @@ Lưu ý:
 - Kết quả chỉ hiện trên máy, không lưu lại, không gửi tới bên nào khác. Liên kết tới công cụ kiểm tra của Facebook /
   LinkedIn / Google trong trang báo cáo chỉ mở khi bạn tự bấm (khi đó địa chỉ trang được gửi tới công cụ bạn chọn).
 
+Khi bạn mở bảng **Lời** ở chế độ Đĩa than mà YouTube không trả về phụ đề do người đăng làm đúng tiếng hát, extension gửi **tên
+video và tên kênh** YouTube tới dịch vụ lời bài hát https://lrclib.net để tìm lời. Yêu cầu không kèm cookie hay địa chỉ trang; như mọi
+yêu cầu mạng, máy chủ đó thấy địa chỉ IP của bạn. Việc này áp dụng cho mọi video không phải podcast
+phát trong lúc bảng Lời đang mở; không mở bảng Lời thì không gửi gì. Tính năng **bật sẵn**; tắt bằng công tắc "Tìm lời trên LRCLIB"
+ở thẻ Cài đặt. Khi đã tắt, extension chỉ gửi khi bạn bấm **Tìm trên LRCLIB**, cho video đang phát. Lời tìm được không lưu lại.
+
+Khi Đĩa than bật, extension đo độ to của tiếng video đang phát, ngay trên máy, để ánh sáng chạy theo nhạc. Không ghi âm, không lưu,
+không gửi đi, không dùng micro.
+
 Việc sử dụng dữ liệu của Cinema Tools tuân thủ Chính sách dữ liệu người dùng của Chrome Web Store, kể cả các yêu cầu Limited
 Use.
 
@@ -53,10 +63,11 @@ Câu hỏi hoặc báo lỗi: https://github.com/2108win/youtuw/issues
 
 # Privacy Policy – Cinema Tools
 
-*Effective: 8 November 2026 · Updated: 13 November 2026 (added Share preview)*
+*Effective: 8 November 2026 · Updated: 1 January 2027 (added vinyl mode and LRCLIB lyrics search)*
 
-Cinema Tools is an open-source Chrome extension (https://github.com/2108win/youtuw). It **does not collect, transmit or
-sell** any user data. There is no server, no analytics, no advertising and no remotely hosted code.
+Cinema Tools is an open-source Chrome extension (https://github.com/2108win/youtuw). The developer **does not
+collect, receive or sell** any user data. One feature sends data to a third party: lyrics search on LRCLIB when you open the Lyrics panel of
+vinyl mode (on by default, can be turned off; see below). There is no developer server, no analytics, no advertising and no remotely hosted code.
 
 **Processed locally only:**
 
@@ -89,6 +100,15 @@ servers, e.g. a CDN). Notes:
 - Results are shown on your device only, are not stored and are not sent anywhere else. Links to the Facebook /
   LinkedIn / Google checking tools in the report open only when you click them (the page URL is then sent to the tool
   you chose).
+
+When you open the **Lyrics** panel in vinyl mode and YouTube returns no uploader-made captions in the sung language, the extension sends the YouTube **video title and channel name** to the lyrics service https://lrclib.net. The request carries no cookies or page URL;
+as with any network request, that server sees your IP address. This applies to every non-podcast video played
+while the Lyrics panel is open; nothing is sent if you do not open it. The feature is **on by default**; turn it off with "Find lyrics
+on LRCLIB" in Settings. Once off, data is sent only when you click **Search LRCLIB**, for the current video only.
+Lyrics are not stored.
+
+While vinyl mode is on, the extension measures the loudness of the playing video's audio on your device so the lighting follows the
+music. Nothing is recorded, stored or sent, and the microphone is not used.
 
 The use of information received by Cinema Tools adheres to the Chrome Web Store User Data Policy, including the Limited
 Use requirements.

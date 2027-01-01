@@ -51,6 +51,10 @@
         <span class="mode-icon" data-icon="cinema"></span>
         <strong id="cinemaTitle" data-i18n="popup_cinema_title"></strong>
       </button>
+      <button class="mode" id="vinylBtn" type="button" aria-pressed="false" disabled>
+        <span class="mode-icon" data-icon="vinyl"></span>
+        <strong data-i18n="act_toggle_vinyl"></strong>
+      </button>
     </div>
 
     <section class="card">
@@ -274,6 +278,26 @@
       <label class="toggle">
         <span data-i18n="popup_set_auto_pip"></span>
         <input type="checkbox" id="autoPip" role="switch">
+      </label>
+      <label class="toggle">
+        <span data-i18n="popup_set_smooth"></span>
+        <input type="checkbox" id="smooth" role="switch">
+      </label>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2 data-i18n="act_toggle_vinyl"></h2></div>
+      <label class="toggle">
+        <span data-i18n="popup_set_vinyl_auto"></span>
+        <input type="checkbox" id="vinylAuto" role="switch">
+      </label>
+      <label class="toggle">
+        <span data-i18n="yt_vinyl_saver"></span>
+        <input type="checkbox" id="vinylSaver" role="switch">
+      </label>
+      <label class="toggle" data-i18n-title="yt_vinyl_lyrics_find_title">
+        <span data-i18n="popup_set_lrclib"></span>
+        <input type="checkbox" id="lrclib" role="switch">
       </label>
     </section>
 

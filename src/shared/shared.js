@@ -20,6 +20,11 @@
     dlCookies: true,     // Tải video: dùng phiên đăng nhập của trình duyệt (trừ YouTube)
     // #full-end
     autoPip: true,       // YouTube: tự mở cửa sổ nổi khi chuyển sang tab khác
+    smooth: true,        // YouTube: tự hạ độ phân giải khi video bị giật
+    vinylAuto: false,    // Đĩa than: tự bật với video Nhạc & Podcast
+    vinylSaver: true,    // Đĩa than: hạ video xuống 144p
+    vinylRates: Object.freeze({ music: 1, podcast: 1 }), // Đĩa than: tốc độ riêng theo loại
+    lrclib: true,        // Đĩa than: tự tìm lời trên lrclib.net (gửi tên video + tên kênh, xem PRIVACY.md)
   });
 
   const LABELS = Object.freeze({
@@ -31,6 +36,7 @@
     resetTransform: t('act_reset_transform'),
     toggleLights: t('act_toggle_lights'),
     toggleCinema: t('act_toggle_cinema'),
+    toggleVinyl: t('act_toggle_vinyl'),
     autoCrop: t('act_auto_crop'),
     fillFrame: t('act_fill_frame'),
     crop21x9: t('act_crop_21x9'),
@@ -49,6 +55,7 @@
   const SHORTCUTS = Object.freeze([
     { code: 'KeyL', key: 'L', action: 'toggleLights' },
     { code: 'KeyC', key: 'C', action: 'toggleCinema' },
+    { code: 'KeyM', key: 'M', action: 'toggleVinyl' },
     { code: 'KeyH', key: 'H', action: 'flipH' },
     { code: 'KeyV', key: 'V', action: 'flipV' },
     { code: 'KeyE', key: 'E', action: 'rotateLeft' },
@@ -79,6 +86,11 @@
       ['path', { d: 'M22 7V3h-4' }],
       ['path', { d: 'M2 17v4h4' }],
       ['path', { d: 'M22 17v4h-4' }],
+    ],
+    vinyl: [
+      ['circle', { cx: 12, cy: 12, r: 9.2 }],
+      ['circle', { cx: 12, cy: 12, r: 2.8 }],
+      ['path', { d: 'M12 6.2a5.8 5.8 0 0 1 5.8 5.8M6.2 12a5.8 5.8 0 0 0 5.8 5.8' }],
     ],
     flipH: [
       ['path', { d: 'M12 3v18', 'stroke-dasharray': '2 2.5' }],
@@ -159,6 +171,45 @@
     ],
     play: [
       ['path', { d: 'M8 5.5v13l10.5-6.5z' }],
+    ],
+    pause: [
+      ['path', { d: 'M8.5 5.5v13M15.5 5.5v13' }],
+    ],
+    prev: [
+      ['path', { d: 'M18 6v12l-9-6z' }],
+      ['path', { d: 'M6 6v12' }],
+    ],
+    next: [
+      ['path', { d: 'M6 6v12l9-6z' }],
+      ['path', { d: 'M18 6v12' }],
+    ],
+    volume: [
+      ['path', { d: 'M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11' }],
+    ],
+    muted: [
+      ['path', { d: 'M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM16 9.5l5 5M21 9.5l-5 5' }],
+    ],
+    repeat: [
+      ['path', { d: 'M17 2.5L20.5 6 17 9.5M3.5 11.5V9a3 3 0 0 1 3-3h14M7 21.5L3.5 18 7 14.5M20.5 12.5V15a3 3 0 0 1-3 3h-14' }],
+    ],
+    shuffle: [
+      ['path', { d: 'M17 3.5L20.5 7 17 10.5M17 13.5l3.5 3.5-3.5 3.5M3.5 7H7c5.5 0 4.5 10 10 10h3M3.5 17H7c1.8 0 2.9-1.1 3.7-2.6M13.3 9.6C14.1 8.1 15.2 7 17 7h3' }],
+    ],
+    moon: [
+      ['path', { d: 'M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z' }],
+    ],
+    list: [
+      ['path', { d: 'M9 6.5h11M9 12h11M9 17.5h11M4 6.5h1M4 12h1M4 17.5h1' }],
+    ],
+    screen: [
+      ['rect', { x: 3, y: 5, width: 18, height: 14, rx: 3 }],
+      ['path', { d: 'M10.3 9.3v5.400l4.5-2.7z' }],
+    ],
+    expand: [
+      ['path', { d: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5' }],
+    ],
+    shrink: [
+      ['path', { d: 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' }],
     ],
     close: [
       ['path', { d: 'M6.5 6.5l11 11M17.5 6.5l-11 11' }],

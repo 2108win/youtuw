@@ -2032,5 +2032,134 @@
   },
   "chk_suggest_note_x": {
     "message": "X (Twitter): başlık, açıklama ve görsel yukarıdaki og:* etiketlerinden alınır"
+  },
+  "act_toggle_vinyl": {
+    "message": "Plak modu"
+  },
+  "yt_btn_vinyl": {
+    "message": "Plak modu (Alt+Shift+M)"
+  },
+  "yt_btn_vinyl_exit": {
+    "message": "Plak modundan çık (Alt+Shift+M)"
+  },
+  "yt_toast_vinyl_on": {
+    "message": "Plak modu açık"
+  },
+  "yt_toast_vinyl_off": {
+    "message": "Plak modu kapalı"
+  },
+  "yt_vinyl_tab_now": {
+    "message": "Şimdi çalıyor"
+  },
+  "yt_vinyl_tab_lyrics": {
+    "message": "Sözler"
+  },
+  "yt_vinyl_tab_chapters": {
+    "message": "Bölümler"
+  },
+  "yt_vinyl_tab_queue": {
+    "message": "Sıra"
+  },
+  "yt_vinyl_seek": {
+    "message": "Sarmak için iğne kolunu sürükleyin"
+  },
+  "yt_vinyl_play": {
+    "message": "Oynat"
+  },
+  "yt_vinyl_pause": {
+    "message": "Duraklat"
+  },
+  "yt_vinyl_prev": {
+    "message": "Önceki"
+  },
+  "yt_vinyl_next": {
+    "message": "Sonraki"
+  },
+  "yt_vinyl_speed": {
+    "message": "Hız"
+  },
+  "yt_vinyl_sleep": {
+    "message": "Uyku zamanlayıcısı"
+  },
+  "yt_vinyl_sleep_off": {
+    "message": "Kapalı"
+  },
+  "yt_vinyl_sleep_end": {
+    "message": "Parça sonu"
+  },
+  "yt_vinyl_sleep_min": {
+    "message": "$1 dk"
+  },
+  "yt_vinyl_sleep_done": {
+    "message": "Uyku zamanlayıcısı: duraklatıldı"
+  },
+  "yt_vinyl_saver": {
+    "message": "Videoyu 144p’ye düşür"
+  },
+  "yt_vinyl_lyrics_loading": {
+    "message": "Sözler aranıyor…"
+  },
+  "yt_vinyl_lyrics_none": {
+    "message": "Bu video için söz bulunamadı."
+  },
+  "yt_vinyl_lyrics_error": {
+    "message": "LRCLIB’e ulaşılamadı. Daha sonra tekrar deneyin."
+  },
+  "yt_vinyl_lyrics_source": {
+    "message": "Kaynak: $1"
+  },
+  "yt_vinyl_src_captions": {
+    "message": "YouTube altyazıları"
+  },
+  "yt_vinyl_src_auto": {
+    "message": "YouTube otomatik altyazıları"
+  },
+  "yt_vinyl_lyrics_find": {
+    "message": "LRCLIB’de ara"
+  },
+  "yt_vinyl_lyrics_find_title": {
+    "message": "Video başlığını ve kanal adını lrclib.net’e gönderir."
+  },
+  "yt_vinyl_chapters_none": {
+    "message": "Bu videoda bölüm yok."
+  },
+  "yt_vinyl_queue_none": {
+    "message": "Sıra boş."
+  },
+  "popup_set_smooth": {
+    "message": "Video takılınca çözünürlüğü otomatik düşür (YouTube)"
+  },
+  "yt_toast_smooth": {
+    "message": "Video takılıyordu: $1 değerine düşürüldü"
+  },
+  "popup_set_vinyl_auto": {
+    "message": "Müzik ve podcast’lerde aç"
+  },
+  "popup_set_lrclib": {
+    "message": "Sözleri LRCLIB’de ara"
+  },
+  "yt_vinyl_fill": {
+    "message": "Ekranı doldur"
+  },
+  "yt_vinyl_fill_exit": {
+    "message": "Tam ekrandan çık"
+  },
+  "yt_vinyl_next_up": {
+    "message": "Sıradaki"
+  },
+  "yt_vinyl_shuffle": {
+    "message": "Karıştır"
+  },
+  "yt_vinyl_repeat": {
+    "message": "Tekrarla"
+  },
+  "yt_vinyl_volume": {
+    "message": "Ses düzeyi"
+  },
+  "yt_vinyl_exit": {
+    "message": "Videoya dön"
+  },
+  "yt_vinyl_position": {
+    "message": "Oynatma konumu"
   }
 }

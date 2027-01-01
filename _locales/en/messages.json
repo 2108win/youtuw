@@ -2710,5 +2710,177 @@
   "chk_suggest_note_x": {
     "message": "X (Twitter): title, description and image come from the og:* tags above",
     "description": "HTML comment heading in the suggested tag block (<!-- … -->); must not contain \"--\""
+  },
+  "act_toggle_vinyl": {
+    "message": "Vinyl mode",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_btn_vinyl": {
+    "message": "Vinyl mode (Alt+Shift+M)",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_btn_vinyl_exit": {
+    "message": "Exit vinyl mode (Alt+Shift+M)",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_toast_vinyl_on": {
+    "message": "Vinyl mode on",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_toast_vinyl_off": {
+    "message": "Vinyl mode off",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_tab_now": {
+    "message": "Now playing",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_tab_lyrics": {
+    "message": "Lyrics",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_tab_chapters": {
+    "message": "Chapters",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_tab_queue": {
+    "message": "Queue",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_seek": {
+    "message": "Drag the tonearm to seek",
+    "description": "Tooltip/aria-label of the turntable tonearm, a slider that seeks"
+  },
+  "yt_vinyl_play": {
+    "message": "Play",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_pause": {
+    "message": "Pause",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_prev": {
+    "message": "Previous",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_next": {
+    "message": "Next",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_speed": {
+    "message": "Speed",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_sleep": {
+    "message": "Sleep timer",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_sleep_off": {
+    "message": "Off",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_sleep_end": {
+    "message": "End of track",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_sleep_min": {
+    "message": "$1 min",
+    "description": "Sleep timer option. $1 = number of minutes"
+  },
+  "yt_vinyl_sleep_done": {
+    "message": "Sleep timer: paused",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_saver": {
+    "message": "Drop video to 144p",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_lyrics_loading": {
+    "message": "Finding lyrics…",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_lyrics_none": {
+    "message": "No lyrics found for this video.",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_lyrics_error": {
+    "message": "Could not reach LRCLIB. Try again later.",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_lyrics_source": {
+    "message": "Source: $1",
+    "description": "$1 = where the lyrics came from"
+  },
+  "yt_vinyl_src_captions": {
+    "message": "YouTube captions",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_src_auto": {
+    "message": "YouTube auto captions",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_lyrics_find": {
+    "message": "Search LRCLIB",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_lyrics_find_title": {
+    "message": "Sends the video title and channel name to lrclib.net.",
+    "description": "Privacy note next to the \"Search LRCLIB\" button; must state what is sent and where"
+  },
+  "yt_vinyl_chapters_none": {
+    "message": "This video has no chapters.",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_queue_none": {
+    "message": "Nothing in the queue.",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "popup_set_smooth": {
+    "message": "Lower resolution automatically when video stutters (YouTube)",
+    "description": "Toggle label"
+  },
+  "yt_toast_smooth": {
+    "message": "Video was stuttering: lowered to $1",
+    "description": "Toast; $1 is a resolution such as 720p"
+  },
+  "popup_set_vinyl_auto": {
+    "message": "Turn on for music and podcasts",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "popup_set_lrclib": {
+    "message": "Find lyrics on LRCLIB",
+    "description": "Vinyl (record player) mode on the YouTube player"
+  },
+  "yt_vinyl_fill": {
+    "message": "Fill the screen",
+    "description": "Vinyl mode button that toggles YouTube full screen"
+  },
+  "yt_vinyl_fill_exit": {
+    "message": "Exit full screen",
+    "description": "Vinyl mode button that toggles YouTube full screen"
+  },
+  "yt_vinyl_next_up": {
+    "message": "Next up",
+    "description": "Label before the title of the next item in the queue"
+  },
+  "yt_vinyl_shuffle": {
+    "message": "Shuffle",
+    "description": "Vinyl mode button: play the queue in random order"
+  },
+  "yt_vinyl_repeat": {
+    "message": "Repeat",
+    "description": "Vinyl mode button: repeat the current video"
+  },
+  "yt_vinyl_volume": {
+    "message": "Volume",
+    "description": "Vinyl mode volume control"
+  },
+  "yt_vinyl_exit": {
+    "message": "Back to video",
+    "description": "Vinyl mode button: leave vinyl mode and show the video"
+  },
+  "yt_vinyl_position": {
+    "message": "Playback position",
+    "description": "Accessible name of the seek bar in vinyl mode"
   }
 }

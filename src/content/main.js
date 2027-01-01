@@ -13,6 +13,7 @@
   const C = YTX.cinema;
   const Z = YTX.zoom;
   const UI = YTX.ui;
+  const V = YTX.vinyl;
   const I18N = globalThis.YTX_I18N;
   const ZOOM_STEP = 1.15;
   let panHintShown = false;
@@ -29,6 +30,7 @@
     lightsOff: () => L.set(true),
     lightsOn: () => L.set(false),
     toggleCinema: () => C.toggle(),
+    toggleVinyl: () => V.toggle(),
     // Phóng to & cắt viền (zoom.js trả về chuỗi thông báo riêng)
     autoCrop: () => Z.autoCrop(),
     fillFrame: () => Z.fill(),
@@ -46,7 +48,7 @@
   };
 
   // Thao tác chỉ dùng được ở trang xem video
-  const WATCH_ONLY = new Set(['toggleLights', 'lightsOff', 'lightsOn', 'toggleCinema', 'downloadThumb']);
+  const WATCH_ONLY = new Set(['toggleLights', 'lightsOff', 'lightsOn', 'toggleCinema', 'toggleVinyl', 'downloadThumb']);
 
   function toastText(action) {
     if (action === 'toggleLights' || action === 'lightsOff' || action === 'lightsOn') {
@@ -55,6 +57,7 @@
     if (action === 'toggleCinema') {
       return C.on ? I18N.t('yt_toast_cinema_on') : I18N.t('yt_toast_cinema_off');
     }
+    if (action === 'toggleVinyl') return V.on ? I18N.t('yt_toast_vinyl_on') : I18N.t('yt_toast_vinyl_off');
     const t = T.describe();
     const label = YTX.LABELS[action] || '';
     if (action === 'resetTransform') return I18N.t('yt_toast_transform_reset');
@@ -75,6 +78,7 @@
     isWatch: YTX.isWatchPage(),
     lightsOff: L.dark,
     cinema: C.on,
+    vinyl: V.on,
     transform: T.describe(),
   });
 
@@ -83,7 +87,7 @@
     const fn = YTX.actions[action];
     if (!fn) return YTX.getState();
     if (WATCH_ONLY.has(action)) {
-      if (!YTX.isWatchPage() && !L.dark && !C.on) {
+      if (!YTX.isWatchPage() && !L.dark && !C.on && !V.on) {
         UI.toast(I18N.t('yt_toast_watch_only'));
         return YTX.getState();
       }
@@ -101,6 +105,7 @@
     T.onNavigate();
     L.onNavigate();
     C.onNavigate();
+    V.onNavigate();
     YTX.download.onNavigate();
     YTX.ambient.sync();
     UI.ensure();
@@ -143,6 +148,8 @@
     YTX.download.init();
     YTX.floating.init();
     UI.init();
+    V.init();
+    YTX.smooth.init();
     YTX.shortcuts.init();
     onNavigate();
   })();

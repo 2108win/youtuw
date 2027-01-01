@@ -1,5 +1,21 @@
 # Phát hành Chrome Web Store – Cinema Tools
 
+## Bản 1.5.0 – thêm Đĩa than (01/01/2027, GitHub Release v1.5.0; chưa gửi Chrome Web Store)
+
+Chế độ Đĩa than trên YouTube (`src/content/vinyl*.js`, `src/content/glass.js`, `src/content/lyrics.js`, `src/page/vinyl-bridge.js`). **Không thêm quyền
+mới**; thêm một content script `world: MAIN` trên youtube.com. Chưa rà soát bảo mật độc lập.
+
+- `dist/cinema-tools-store-v1.5.0.zip`: 63 tệp, 330 322 byte, SHA-256 `1b0c085b0290f67b0f138a51e9f284610672e4987909c64c141fed366137fae3`
+- `dist/cinema-tools-full-v1.5.0.zip`: 69 tệp, 412 760 byte, SHA-256 `1d17938c628e182cf22bb5a827e28ed9a37ba067a1514db6bb21ad7160a89598`
+
+Trước khi gửi duyệt lên Chrome Web Store:
+- Đẩy `PRIVACY.md` mới lên GitHub trước: tìm lời trên LRCLIB gửi tên video + tên kênh tới bên thứ ba khi người
+  dùng mở bảng Lời (**bật sẵn**, tắt ở Cài đặt).
+- *Data usage*: xem lại các ô đã khai, vì nay có dữ liệu trang được tự gửi tới bên thứ ba (lrclib.net): tên video + tên kênh, khi mở bảng Lời.
+- *Mô tả chi tiết*: thêm "Đĩa than: bìa và đĩa than xoay, kéo cần kim để tua, lời chạy theo nhạc, hẹn giờ tắt" vào mục TRÊN YOUTUBE.
+- Các câu "chạy ngay trên máy" ở mô tả và ghi chú cho người duyệt bên dưới đã sửa để nêu LRCLIB; nhớ chép bản mới lên cửa hàng, cả
+  các bản dịch của mô tả.
+
 ## Bản 1.4.0 – thêm "Xem trước khi chia sẻ" (13/11/2026)
 
 Thẻ **Tiện ích** → **Kiểm tra trang này**: mở trang báo cáo (`src/share/`) xem liên kết của trang hiện ra sao trên
@@ -121,7 +137,7 @@ lượng từng tab, chụp màn hình, lưu ảnh, xem trước chia sẻ.
 **Mô tả chi tiết**:
 
 ```text
-Cinema Tools giúp xem video trong Chrome thoải mái hơn. Mọi thứ chạy ngay trên máy bạn: không tài khoản, không quảng cáo, không thu thập dữ liệu, mã nguồn mở.
+Cinema Tools giúp xem video trong Chrome thoải mái hơn. Không tài khoản, không quảng cáo, không thu thập dữ liệu, mã nguồn mở. Mọi thứ chạy ngay trên máy bạn, trừ tìm lời bài hát: khi bạn mở bảng Lời của Đĩa than, tên video và tên kênh được gửi tới lrclib.net (tắt được ở Cài đặt).
 
 TRÊN YOUTUBE
 • Xoay & lật video: lật ngang (soi gương), lật dọc, xoay 90° / 180°. Video tự vừa khung, kể cả ở chế độ rạp và toàn màn hình.
@@ -160,7 +176,7 @@ Picture-in-Picture, per-tab volume, screenshots, share preview.
 **Mô tả chi tiết**:
 
 ```text
-Cinema Tools makes watching video in Chrome more comfortable. Everything runs on your device: no account, no ads, no data collection, open source. Available in 14 languages.
+Cinema Tools makes watching video in Chrome more comfortable. No account, no ads, no data collection, open source. Everything runs on your device except lyrics search: when you open the Lyrics panel in vinyl mode, the video title and channel name are sent to lrclib.net (you can turn this off in Settings). Available in 14 languages.
 
 ON YOUTUBE
 • Rotate & flip: mirror horizontally, flip vertically, rotate 90° / 180°. The video always fits the frame, including theater mode and full screen.
@@ -206,7 +222,7 @@ hơn khi item đã có lịch sử tốt.
 > ambient light, cinema mode), Picture-in-Picture and per-tab volume for video on any site, and saving still images of
 > what you are viewing (current video frame, page screenshot, images on the page). It also previews how the page you
 > are viewing will look when its link is shared (title, description and image cards on social networks and search).
-> It does not download video or audio. All processing happens locally.
+> It does not download video or audio. All processing happens locally, except lyrics search, which sends the video title and channel name to lrclib.net when the user opens the Lyrics panel (can be turned off).
 
 (Bản 1.3.0 gửi đoạn trên nhưng không có câu "It also previews…".)
 
@@ -237,7 +253,7 @@ Tích cả 3 cam kết: không bán dữ liệu cho bên thứ ba, không dùng/
 ## Ghi chú cho người duyệt (Test instructions)
 
 ```text
-No account or login is needed. All features are local. This extension does not download video or audio. The UI follows Chrome's language (English by default; 14 languages included).
+No account or login is needed. All features are local except lyrics search (YouTube vinyl mode, Lyrics panel), which sends the video title and channel name to https://lrclib.net; it is on by default and can be turned off in Settings. This extension does not download video or audio. The UI follows Chrome's language (English by default; 14 languages included).
 1. Open https://www.youtube.com/watch?v=aqz-KE-bpKQ (Big Buck Bunny, CC-BY). New buttons appear in the player's control bar: Picture-in-Picture, Rotate/flip & zoom, Lights off, Cinema mode.
 2. Click the bulb button (or Alt+Shift+L) to dim the page with ambient glow; Esc to undo.
 3. Click the toolbar icon. Tabs: Video (rotate/flip/zoom/crop), Audio (per-tab volume; drag above 100% on the current tab to boost), Images (images on the page + current video frame), Tools (screenshots: full page, visible area, region; share preview). The gear icon opens Settings.

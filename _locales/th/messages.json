@@ -2032,5 +2032,134 @@
   },
   "chk_suggest_note_x": {
     "message": "X (Twitter): ชื่อ คำอธิบาย และรูปภาพใช้จากแท็ก og:* ด้านบน"
+  },
+  "act_toggle_vinyl": {
+    "message": "โหมดแผ่นเสียง"
+  },
+  "yt_btn_vinyl": {
+    "message": "โหมดแผ่นเสียง (Alt+Shift+M)"
+  },
+  "yt_btn_vinyl_exit": {
+    "message": "ออกจากโหมดแผ่นเสียง (Alt+Shift+M)"
+  },
+  "yt_toast_vinyl_on": {
+    "message": "เปิดโหมดแผ่นเสียงแล้ว"
+  },
+  "yt_toast_vinyl_off": {
+    "message": "ปิดโหมดแผ่นเสียงแล้ว"
+  },
+  "yt_vinyl_tab_now": {
+    "message": "กำลังเล่น"
+  },
+  "yt_vinyl_tab_lyrics": {
+    "message": "เนื้อเพลง"
+  },
+  "yt_vinyl_tab_chapters": {
+    "message": "บท"
+  },
+  "yt_vinyl_tab_queue": {
+    "message": "คิว"
+  },
+  "yt_vinyl_seek": {
+    "message": "ลากแขนเข็มเพื่อเลื่อนเวลา"
+  },
+  "yt_vinyl_play": {
+    "message": "เล่น"
+  },
+  "yt_vinyl_pause": {
+    "message": "หยุดชั่วคราว"
+  },
+  "yt_vinyl_prev": {
+    "message": "ก่อนหน้า"
+  },
+  "yt_vinyl_next": {
+    "message": "ถัดไป"
+  },
+  "yt_vinyl_speed": {
+    "message": "ความเร็ว"
+  },
+  "yt_vinyl_sleep": {
+    "message": "ตั้งเวลาปิด"
+  },
+  "yt_vinyl_sleep_off": {
+    "message": "ปิด"
+  },
+  "yt_vinyl_sleep_end": {
+    "message": "จบเพลงนี้"
+  },
+  "yt_vinyl_sleep_min": {
+    "message": "$1 นาที"
+  },
+  "yt_vinyl_sleep_done": {
+    "message": "ตั้งเวลาปิด: หยุดเล่นแล้ว"
+  },
+  "yt_vinyl_saver": {
+    "message": "ลดวิดีโอเหลือ 144p"
+  },
+  "yt_vinyl_lyrics_loading": {
+    "message": "กำลังค้นหาเนื้อเพลง…"
+  },
+  "yt_vinyl_lyrics_none": {
+    "message": "ไม่พบเนื้อเพลงของวิดีโอนี้"
+  },
+  "yt_vinyl_lyrics_error": {
+    "message": "เชื่อมต่อ LRCLIB ไม่ได้ ลองใหม่ภายหลัง"
+  },
+  "yt_vinyl_lyrics_source": {
+    "message": "แหล่งที่มา: $1"
+  },
+  "yt_vinyl_src_captions": {
+    "message": "คำบรรยาย YouTube"
+  },
+  "yt_vinyl_src_auto": {
+    "message": "คำบรรยายอัตโนมัติของ YouTube"
+  },
+  "yt_vinyl_lyrics_find": {
+    "message": "ค้นหาใน LRCLIB"
+  },
+  "yt_vinyl_lyrics_find_title": {
+    "message": "ส่งชื่อวิดีโอและชื่อช่องไปยัง lrclib.net"
+  },
+  "yt_vinyl_chapters_none": {
+    "message": "วิดีโอนี้ไม่มีบท"
+  },
+  "yt_vinyl_queue_none": {
+    "message": "คิวว่างอยู่"
+  },
+  "popup_set_smooth": {
+    "message": "ลดความละเอียดอัตโนมัติเมื่อวิดีโอกระตุก (YouTube)"
+  },
+  "yt_toast_smooth": {
+    "message": "วิดีโอกระตุก: ลดเหลือ $1"
+  },
+  "popup_set_vinyl_auto": {
+    "message": "เปิดกับเพลงและพอดแคสต์"
+  },
+  "popup_set_lrclib": {
+    "message": "ค้นหาเนื้อเพลงใน LRCLIB"
+  },
+  "yt_vinyl_fill": {
+    "message": "เต็มหน้าจอ"
+  },
+  "yt_vinyl_fill_exit": {
+    "message": "ออกจากโหมดเต็มหน้าจอ"
+  },
+  "yt_vinyl_next_up": {
+    "message": "ถัดไป"
+  },
+  "yt_vinyl_shuffle": {
+    "message": "สุ่มเพลง"
+  },
+  "yt_vinyl_repeat": {
+    "message": "เล่นซ้ำ"
+  },
+  "yt_vinyl_volume": {
+    "message": "ระดับเสียง"
+  },
+  "yt_vinyl_exit": {
+    "message": "กลับไปที่วิดีโอ"
+  },
+  "yt_vinyl_position": {
+    "message": "ตำแหน่งการเล่น"
   }
 }

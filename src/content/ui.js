@@ -19,6 +19,7 @@
   let btnTransform = null;
   let btnLights = null;
   let btnCinema = null;
+  let btnVinyl = null;
   let panel = null;
   let panelState = null;
   let zoomValue = null;
@@ -66,6 +67,7 @@
     btnTransform.setAttribute('aria-expanded', 'false');
     btnLights = playerButton('ytx-btn-lights', 'lights', I18N.t('yt_btn_lights_off'), () => YTX.run('toggleLights'));
     btnCinema = playerButton('ytx-btn-cinema', 'cinema', I18N.t('yt_btn_cinema'), () => YTX.run('toggleCinema'));
+    btnVinyl = playerButton('ytx-btn-vinyl', 'vinyl', I18N.t('yt_btn_vinyl'), () => YTX.run('toggleVinyl'));
   }
 
   function panelButton(action, { icon = action, text = YTX.LABELS[action], cls = '', title } = {}) {
@@ -117,6 +119,7 @@
     btnTransform?.remove();
     btnLights?.remove();
     btnCinema?.remove();
+    btnVinyl?.remove();
     UI.closePanel();
   }
 
@@ -132,7 +135,7 @@
     if (!host) return;
 
     if (!btnTransform) buildButtons();
-    const buttons = [btnDownload, btnPip, btnTransform, btnLights, btnCinema].filter(Boolean); // bản Store: không có btnDownload
+    const buttons = [btnDownload, btnPip, btnTransform, btnLights, btnCinema, btnVinyl].filter(Boolean); // bản Store: không có btnDownload
     if (buttons.some((b) => b.parentElement !== host)) {
       const anchor =
         host.querySelector(':scope > .ytp-subtitles-button') ||
@@ -164,6 +167,15 @@
       btnCinema.setAttribute('aria-label', label);
       btnCinema.setAttribute('data-ytx-tip', label);
       btnCinema.setAttribute('aria-pressed', String(on));
+    }
+    if (btnVinyl) {
+      const on = YTX.vinyl.on;
+      btnVinyl.classList.toggle('ytx-active', on);
+      btnVinyl.classList.toggle('ytx-hidden', !YTX.isWatchPage());
+      const label = on ? I18N.t('yt_btn_vinyl_exit') : I18N.t('yt_btn_vinyl');
+      btnVinyl.setAttribute('aria-label', label);
+      btnVinyl.setAttribute('data-ytx-tip', label);
+      btnVinyl.setAttribute('aria-pressed', String(on));
     }
     if (btnTransform) btnTransform.classList.toggle('ytx-active', t.active);
     if (btnDownload) btnDownload.classList.toggle('ytx-hidden', !YTX.isWatchPage());

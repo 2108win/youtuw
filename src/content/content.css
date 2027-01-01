@@ -610,3 +610,498 @@ html.ytx-cinema ytd-watch-flexy[theater] #player-full-bleed-container {
   to { transform: translateX(290%); }
 }
 /* #full-end */
+
+/* ---------- Đĩa than (vinyl.js) ----------
+   --u = 1% bề ngang khối bìa + đĩa. Hình học cần kim (tâm đĩa 61.5,30 · chốt 97,6 · dài 42) khớp hằng ARM trong vinyl.js. */
+.ytx-vinyl {
+  --ink: #fff;
+  --soft: rgba(255, 255, 255, 0.72);
+  --hair: rgba(255, 255, 255, 0.12);
+  position: absolute;
+  inset: 0;
+  z-index: 70; /* trên các lớp phụ của YouTube đã ẩn bên dưới */
+  overflow: hidden;
+  container-type: size;
+  background: #14100e;
+  color: var(--ink);
+  font: 400 14px/1.4 "Segoe UI Variable Text", "SF Pro Text", Roboto, system-ui, sans-serif;
+  text-align: start;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+.ytx-vinyl > * { pointer-events: none; } /* lớp nền nhận mọi cú chạm vào vùng trống (vinyl.js chặn lại); phần bấm được tự bật */
+
+#movie_player.ad-showing .ytx-vinyl { display: none; } /* quảng cáo phải xem và bỏ qua được như thường */
+
+html.ytx-vinyl-on #movie_player:not(.ad-showing) :is(.ytp-chrome-top, .ytp-chrome-bottom, .ytp-gradient-top, .ytp-gradient-bottom,
+  .ytp-overlays-container, .ytp-fullscreen-quick-actions, .ytp-fullscreen-grid, .ytp-caption-window-container, .ytp-ce-element,
+  .iv-branding, .ytp-cards-button, .ytp-cards-teaser) { display: none !important; }
+
+html.ytx-grab-transcript ytd-engagement-panel-section-list-renderer { visibility: hidden !important; }
+
+.ytx-vinyl [hidden] { display: none !important; }
+.ytx-vinyl button { font: inherit; color: inherit; cursor: pointer; }
+.ytx-vinyl :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ytx-vinyl svg { width: 20px; height: 20px; }
+
+.ytx-v-halo {
+  position: absolute;
+  inset: -15%;
+  width: 130%;
+  height: 130%;
+  object-fit: cover;
+  filter: blur(90px) saturate(1.3) brightness(0.38);
+}
+.ytx-v-halo + .ytx-v-stage { background: linear-gradient(90deg, transparent 30%, rgba(8, 6, 5, 0.38)); }
+.ytx-vinyl img:not([src]) { visibility: hidden; }
+
+/* ---- Bố cục ---- */
+.ytx-v-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / 40cqw minmax(0, 1fr);
+  grid-template-areas: "art panel" "info panel";
+  column-gap: 5cqw;
+  padding: 0 7cqw 0 6cqw;
+}
+.ytx-v-art { --u: min(0.37cqw, 0.72cqh); grid-area: art; place-self: center start; margin-top: 56px; }
+.ytx-v-info { grid-area: info; padding-bottom: 20px; }
+.ytx-v-panel { grid-area: panel; }
+[data-tab="now"] .ytx-v-stage {
+  grid-template: minmax(0, 1fr) / auto minmax(0, 36cqw);
+  grid-template-areas: "art info";
+  align-items: center;
+  justify-content: center;
+}
+[data-tab="now"] .ytx-v-art { --u: min(0.43cqw, 1.05cqh); margin-top: 0; }
+[data-tab="now"] .ytx-v-info { padding-bottom: 0; }
+
+/* ---- Bìa, đĩa, cần kim ---- */
+.ytx-v-art { position: relative; width: calc(102 * var(--u)); height: calc(60 * var(--u)); perspective: calc(240 * var(--u)); }
+.ytx-v-glow {
+  position: absolute;
+  inset: calc(-4 * var(--u));
+  width: calc(100% + 8 * var(--u));
+  height: calc(100% + 8 * var(--u));
+  border-radius: 40%;
+  object-fit: cover;
+  opacity: 0.45;
+  filter: blur(calc(9 * var(--u))) saturate(1.7);
+}
+.ytx-v-sleeve {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  width: calc(60 * var(--u));
+  height: 100%;
+  border-radius: calc(0.7 * var(--u)) calc(0.3 * var(--u)) calc(0.3 * var(--u)) calc(0.7 * var(--u));
+  overflow: hidden;
+  background: linear-gradient(135deg, #4a403a, #1d1815);
+  box-shadow: 0 calc(3 * var(--u)) calc(7 * var(--u)) rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.5);
+  transform: rotateY(-7deg);
+  transform-origin: 100% 50%;
+}
+.ytx-v-sleeve img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.ytx-v-sleeve:has(img + img) { grid-template: 1fr 1fr / 1fr 1fr; }
+.ytx-v-sleeve::after { /* gáy bìa và ánh sáng lướt trên mặt giấy */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.3) 1%, rgba(255, 255, 255, 0.2) 2.2%, rgba(0, 0, 0, 0.36) 3.6%, transparent 5.5%),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.16), transparent 34%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.ytx-v-slide {
+  position: absolute;
+  z-index: 1;
+  left: calc(31.5 * var(--u));
+  width: calc(60 * var(--u));
+  height: 100%;
+  animation: ytx-v-tuck 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-tab="now"] .ytx-v-slide { z-index: 3; animation: ytx-v-draw 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+/* Rút đĩa ra khỏi bìa rồi đặt lên trên, và ngược lại. */
+@keyframes ytx-v-draw {
+  0% { z-index: 1; transform: none; }
+  50% { z-index: 1; transform: translateX(calc(27 * var(--u))); }
+  51% { z-index: 3; }
+  100% { z-index: 3; transform: none; }
+}
+@keyframes ytx-v-tuck {
+  0% { z-index: 3; transform: none; }
+  50% { z-index: 3; transform: translateX(calc(27 * var(--u))); }
+  51% { z-index: 1; }
+  100% { z-index: 1; transform: none; }
+}
+.ytx-v-disc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1a1a1b 42%, #0c0c0d 43% 97%, #242425 98.5%, #0a0a0a);
+  box-shadow: 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+  pointer-events: auto;
+}
+.ytx-v-grooves, .ytx-v-sheen, .ytx-v-spin, .ytx-v-pin { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
+.ytx-v-sheen {
+  background: conic-gradient(from 12deg, transparent 0 5%, rgba(255, 255, 255, 0.2) 10.5%, transparent 17% 30%, rgba(255, 255, 255, 0.05) 36%, transparent 42% 55%, rgba(255, 255, 255, 0.17) 60.5%, transparent 67% 80%, rgba(255, 255, 255, 0.05) 86%, transparent 92%);
+  mask: radial-gradient(circle, transparent 40.5%, #000 41.5% 97%, transparent 98%);
+}
+.ytx-v-playing .ytx-v-sheen { animation: ytx-v-sway 1.8s ease-in-out infinite alternate; }
+@keyframes ytx-v-sway { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
+.ytx-v-spin { animation: ytx-v-spin 5s linear infinite paused; }
+.ytx-v-playing:not(.ytx-v-drag) .ytx-v-spin { animation-play-state: running; }
+@keyframes ytx-v-spin { to { transform: rotate(360deg); } }
+.ytx-v-label {
+  position: absolute;
+  inset: 30%;
+  width: 40%;
+  height: 40%;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+.ytx-v-pin { inset: 47.8%; width: 4.4%; height: 4.4%; background: radial-gradient(circle at 40% 35%, #fff, #8b8b8d 45%, #1b1b1c 60%); }
+
+.ytx-v-arm, .ytx-v-pivot, .ytx-v-bubble { z-index: 4; transition: opacity 0.35s ease 0.35s, visibility 0s linear 0.35s; }
+:not([data-tab="now"]) > .ytx-v-stage :is(.ytx-v-arm, .ytx-v-pivot) { opacity: 0; visibility: hidden; transition-delay: 0s; }
+.ytx-v-arm {
+  --arm: 2deg;
+  position: absolute;
+  left: calc(93 * var(--u));
+  top: calc(6 * var(--u));
+  width: calc(8 * var(--u));
+  height: calc(46 * var(--u));
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  transform: rotate(var(--arm));
+  transform-origin: 50% 0;
+  filter: drop-shadow(calc(-0.6 * var(--u)) calc(1 * var(--u)) calc(0.7 * var(--u)) rgba(0, 0, 0, 0.45));
+}
+.ytx-v-drag .ytx-v-arm { cursor: grabbing; }
+.ytx-v-tube, .ytx-v-weight, .ytx-v-head { position: absolute; left: 50%; translate: -50%; }
+.ytx-v-tube {
+  top: 0;
+  width: calc(0.8 * var(--u));
+  height: calc(38 * var(--u));
+  border-radius: 99px;
+  background: linear-gradient(90deg, #a9a9ad, #fff 45%, #96969a);
+}
+.ytx-v-weight, .ytx-v-head { border-radius: calc(0.8 * var(--u)); background: linear-gradient(135deg, #fff, #d4d4d6); }
+.ytx-v-weight { top: calc(-3.5 * var(--u)); width: calc(4.6 * var(--u)); height: calc(5.6 * var(--u)); }
+.ytx-v-head { top: calc(36.5 * var(--u)); width: calc(2.6 * var(--u)); height: calc(5.5 * var(--u)); border-radius: calc(0.6 * var(--u)); }
+.ytx-v-pivot {
+  position: absolute;
+  left: calc(91.5 * var(--u));
+  top: calc(0.5 * var(--u));
+  width: calc(11 * var(--u));
+  height: calc(11 * var(--u));
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 1px 2px rgba(255, 255, 255, 0.24);
+}
+.ytx-v-bubble {
+  position: absolute;
+  left: calc(61.5 * var(--u));
+  top: calc(-1 * var(--u));
+  translate: -50% -100%;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: rgba(20, 16, 14, 0.72);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.ytx-v-bubble:empty { display: none; }
+
+/* ---- Kính ---- */
+.ytx-v-tabs, .ytx-v-top .ytx-v-icon {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(14px) saturate(1.5); /* glass.js thay bằng bản có khúc xạ */
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.2), inset 1px 1.5px 1.5px -0.5px rgba(255, 255, 255, 0.55),
+    inset -1px -1.5px 1.5px -0.5px rgba(255, 255, 255, 0.28), 0 8px 28px rgba(0, 0, 0, 0.22);
+}
+.ytx-v-tabs {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  display: flex;
+  padding: 4px;
+  border-radius: 99px;
+  pointer-events: auto;
+  translate: -50%;
+}
+.ytx-v-tabs button {
+  padding: 7px 15px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+.ytx-v-tabs button:is(:hover, [aria-selected="true"]) { color: #fff; }
+.ytx-v-tabs small { margin-inline-start: 5px; font-size: 11px; font-weight: 500; opacity: 0.75; }
+.ytx-v-tabs small:empty { display: none; }
+.ytx-v-lens { /* giọt kính trượt trên các thẻ */
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.26), inset 1px 1.5px 1px -0.5px rgba(255, 255, 255, 0.7),
+    inset -1px -1.5px 1px -0.5px rgba(255, 255, 255, 0.35), 0 2px 8px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+  transition: translate 0.55s cubic-bezier(0.3, 1.35, 0.4, 1), width 0.45s cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+.ytx-v-top { position: absolute; top: 14px; right: 16px; display: flex; gap: 8px; pointer-events: auto; }
+
+/* ---- Thông tin và điều khiển ---- */
+.ytx-v-info { min-width: 0; pointer-events: auto; }
+.ytx-v-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  font-family: "Segoe UI Variable Display", "SF Pro Display", Roboto, system-ui, sans-serif;
+  font-size: clamp(16px, 1.35cqw, 26px);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+[data-tab="now"] .ytx-v-title { -webkit-line-clamp: 2; font-size: clamp(18px, 2.2cqw, 44px); }
+.ytx-v-artist { display: block; margin-top: 2px; color: var(--soft); font-size: clamp(13px, 1.05cqw, 20px); }
+.ytx-v-chapter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin-top: 8px;
+  padding: 3px 11px 3px 8px;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  font-size: 12px !important;
+  white-space: pre;
+}
+.ytx-v-chapter span { overflow: hidden; text-overflow: ellipsis; }
+.ytx-v-chapter svg { flex: none; width: 14px; height: 14px; }
+
+.ytx-v-seek { position: relative; height: 20px; margin-top: 10px; }
+.ytx-v-bar {
+  position: absolute;
+  inset: 8.5px 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #fff var(--p, 0%), rgba(255, 255, 255, 0.26) var(--p, 0%));
+  transition: inset 0.2s;
+}
+.ytx-v-seek:is(:hover, :focus-within) .ytx-v-bar { inset: 7px 0; }
+.ytx-vinyl input[type="range"] { appearance: none; height: 20px; margin: 0; background: none; cursor: pointer; }
+.ytx-v-seek input { position: absolute; inset: 0; width: 100%; }
+.ytx-vinyl input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.ytx-vinyl :is(.ytx-v-seek, .ytx-v-tools):is(:hover, :focus-within) input::-webkit-slider-thumb { opacity: 1; }
+.ytx-v-time { display: flex; justify-content: space-between; color: var(--soft); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+.ytx-v-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  transition: background-color 0.2s, scale 0.2s;
+}
+.ytx-v-icon:hover { background-color: rgba(255, 255, 255, 0.12); }
+.ytx-v-icon:active { scale: 0.92; }
+.ytx-v-keys { display: flex; align-items: center; justify-content: space-between; margin: 6px -9px 0; } /* -9px: mép biểu tượng thẳng với hai đầu thanh thời gian */
+.ytx-v-keys > div { display: flex; align-items: center; gap: 14px; }
+.ytx-v-keys > div svg { width: 24px; height: 24px; fill: currentColor; }
+.ytx-v-keys > .ytx-v-icon { color: var(--soft); }
+.ytx-v-keys > .ytx-v-icon[aria-pressed="true"] { color: #fff; background-color: rgba(255, 255, 255, 0.14); }
+.ytx-vinyl .ytx-v-play {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(160deg, #fff, #e9e6e1);
+  color: #16120f;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+.ytx-v-play svg { stroke-width: 3; }
+.ytx-v-play:hover { scale: 1.05; }
+
+.ytx-v-tools { display: flex; align-items: center; margin: 4px -9px 0; color: var(--soft); }
+.ytx-v-tools > .ytx-v-icon { color: inherit; }
+.ytx-v-tools input + .ytx-v-chip { margin-inline-start: auto; }
+.ytx-v-tools input { width: 92px; }
+.ytx-v-tools input::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #fff var(--p, 100%), rgba(255, 255, 255, 0.26) var(--p, 100%));
+}
+.ytx-v-tools input::-webkit-slider-thumb { width: 12px; height: 12px; margin-top: -4.5px; }
+.ytx-v-chip { position: relative; display: flex; border-radius: 99px; }
+.ytx-v-chip:is(:hover, :focus-within) { background: rgba(255, 255, 255, 0.12); }
+.ytx-v-face { display: flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; min-width: 38px; height: 38px; padding: 0 9px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ytx-v-face span:empty { display: none; }
+.ytx-v-chip select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+.ytx-v-chip option { background: #2a2421; color: #fff; }
+@supports (appearance: base-select) {
+  .ytx-v-chip select, .ytx-v-chip ::picker(select) { appearance: base-select; }
+  .ytx-v-chip select::picker-icon { display: none; }
+  .ytx-v-chip ::picker(select) {
+    margin-block: 6px;
+    padding: 6px;
+    border: 0;
+    border-radius: 18px;
+    background: rgba(44, 37, 34, 0.8);
+    box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.24), inset 1px 1.5px 1.5px -0.5px rgba(255, 255, 255, 0.45), 0 16px 44px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(24px) saturate(1.6);
+    color: #fff;
+  }
+  .ytx-v-chip option { padding: 8px 14px; border-radius: 12px; background: none; font-size: 13px; }
+  .ytx-v-chip option:is(:hover, :focus-visible, :checked) { background: rgba(255, 255, 255, 0.15); outline: 0; }
+}
+
+.ytx-v-next {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 11px 0 0;
+  border: 0;
+  border-top: 1px solid var(--hair);
+  background: none;
+  font-size: 13px !important;
+  text-align: start;
+}
+[data-tab="now"] .ytx-v-next { display: flex; }
+.ytx-v-next small { flex: none; color: var(--soft); font-size: 12px; }
+.ytx-v-next span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ytx-v-next svg { width: 16px; height: 16px; opacity: 0.7; }
+
+/* ---- Lời, chương, hàng đợi ---- */
+.ytx-v-panel {
+  position: relative; /* mốc cho offsetTop khi tự cuộn */
+  min-height: 0;
+  padding: 72px 0 40px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  pointer-events: auto;
+  mask-image: linear-gradient(transparent, #000 70px calc(100% - 70px), transparent);
+  animation: ytx-v-rise 0.5s cubic-bezier(0.3, 1, 0.3, 1);
+}
+@keyframes ytx-v-rise { from { opacity: 0; translate: 0 18px; } }
+.ytx-v-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  font-size: clamp(14px, 1.1cqw, 20px) !important;
+  text-align: start;
+  transition: background-color 0.25s, color 0.4s, opacity 0.4s, filter 0.4s;
+}
+.ytx-v-line:hover { background: rgba(255, 255, 255, 0.07); }
+.ytx-v-line[aria-current] { background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02)); font-weight: 600; }
+.ytx-v-line > i { flex: none; width: 20px; color: var(--soft); font-size: 12px; font-style: normal; text-align: end; font-variant-numeric: tabular-nums; }
+.ytx-v-line > span { flex: 1; min-width: 0; }
+.ytx-v-line time { flex: none; color: var(--soft); font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.ytx-v-track span span, .ytx-v-track small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ytx-v-track small { color: var(--soft); font-size: 12px; font-weight: 400; }
+.ytx-v-line > .ytx-v-eq { display: flex; align-items: end; justify-content: end; gap: 2px; height: 12px; }
+.ytx-v-eq b { width: 3px; height: 100%; border-radius: 2px; background: #fff; transform: scaleY(0.3); transform-origin: 50% 100%; }
+.ytx-v-playing .ytx-v-eq b { animation: ytx-v-eq 0.9s ease-in-out infinite alternate; }
+.ytx-v-eq b:nth-child(2) { animation-delay: -0.6s !important; }
+.ytx-v-eq b:nth-child(3) { animation-delay: -0.3s !important; }
+@keyframes ytx-v-eq { to { transform: scaleY(1); } }
+
+.ytx-v-lyrics .ytx-v-line {
+  --far: 3;
+  padding-block: 0.36em;
+  font-family: "Segoe UI Variable Display", "SF Pro Display", Roboto, system-ui, sans-serif;
+  font-size: clamp(18px, 1.9cqw, 36px) !important;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  opacity: calc(0.68 - var(--far) * 0.08);
+  filter: blur(calc((var(--far) - 1) * 0.45px));
+}
+.ytx-v-lyrics .ytx-v-line[aria-current] { font-weight: 650; opacity: 1; filter: none; }
+/* Chữ chạy: nền của phần tử inline nối liền qua các dòng nên màu trắng chạy hết dòng này mới sang dòng sau. */
+.ytx-v-lyrics .ytx-v-line[aria-current] > span > span {
+  background: linear-gradient(90deg, #fff var(--p, 0%), rgba(255, 255, 255, 0.42) calc(var(--p, 0%) + 3%));
+  background-clip: text;
+  color: transparent;
+}
+/* Thanh thời gian của câu, chạy từ trên xuống */
+.ytx-v-lyrics .ytx-v-line[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: 12px auto 12px 5px;
+  width: 3px;
+  border-radius: 99px;
+  background: linear-gradient(#fff var(--p, 0%), rgba(255, 255, 255, 0.24) var(--p, 0%));
+}
+.ytx-v-lyrics:is(:hover, :focus-within) .ytx-v-line:not([aria-current]) { opacity: 0.72; filter: none; }
+.ytx-v-plain { min-height: 0.7em; margin: 0; padding: 3px 16px; font-size: clamp(16px, 1.5cqw, 28px); }
+.ytx-v-note { margin: 10px 16px; color: var(--soft); font-size: 13px; }
+.ytx-v-find { margin: 8px 16px 0; padding: 9px 18px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 1px var(--hair); }
+.ytx-v-find:hover { background: rgba(255, 255, 255, 0.22); }
+
+/* Tràn màn hình / Rạp phim mà để yên chuột ở bảng Đang phát: các nút mờ đi, còn đĩa, tên bài và thời gian. */
+.ytx-v-tabs, .ytx-v-top, .ytx-v-keys, .ytx-v-tools, .ytx-v-next { transition: opacity 0.6s; }
+:is(html.ytx-cinema #movie_player, #movie_player.ytp-fullscreen).ytp-autohide [data-tab="now"]:not(:has(:focus-visible)) :is(.ytx-v-tabs:not(:hover), .ytx-v-top:not(:hover), .ytx-v-info:not(:hover) > :is(.ytx-v-keys, .ytx-v-tools, .ytx-v-next)) { opacity: 0; }
+
+/* Trình phát thấp hoặc hẹp */
+@container (max-height: 520px) {
+  .ytx-v-tools, .ytx-vinyl[data-tab] .ytx-v-next { display: none; }
+}
+@container (max-width: 700px) {
+  .ytx-v-stage { padding: 0 16px; column-gap: 16px; }
+  .ytx-v-tabs { left: 10px; translate: none; }
+  .ytx-v-tabs button { padding-inline: 9px; font-size: 12px; }
+  .ytx-v-tabs small { display: none; }
+  .ytx-vinyl:not([data-tab="now"]) .ytx-v-stage { grid-template: minmax(0, 1fr) / minmax(0, 1fr); grid-template-areas: "panel"; }
+  .ytx-vinyl:not([data-tab="now"]) :is(.ytx-v-art, .ytx-v-info) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ytx-vinyl, .ytx-vinyl * { animation: none !important; transition: none !important; }
+}

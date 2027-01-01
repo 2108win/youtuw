@@ -2032,5 +2032,134 @@
   },
   "chk_suggest_note_x": {
     "message": "X (Twitter): заголовок, описание и изображение берутся из тегов og:* выше"
+  },
+  "act_toggle_vinyl": {
+    "message": "Режим винила"
+  },
+  "yt_btn_vinyl": {
+    "message": "Режим винила (Alt+Shift+M)"
+  },
+  "yt_btn_vinyl_exit": {
+    "message": "Выйти из режима винила (Alt+Shift+M)"
+  },
+  "yt_toast_vinyl_on": {
+    "message": "Режим винила включён"
+  },
+  "yt_toast_vinyl_off": {
+    "message": "Режим винила выключен"
+  },
+  "yt_vinyl_tab_now": {
+    "message": "Сейчас играет"
+  },
+  "yt_vinyl_tab_lyrics": {
+    "message": "Текст"
+  },
+  "yt_vinyl_tab_chapters": {
+    "message": "Главы"
+  },
+  "yt_vinyl_tab_queue": {
+    "message": "Очередь"
+  },
+  "yt_vinyl_seek": {
+    "message": "Перетащите тонарм для перемотки"
+  },
+  "yt_vinyl_play": {
+    "message": "Воспроизвести"
+  },
+  "yt_vinyl_pause": {
+    "message": "Пауза"
+  },
+  "yt_vinyl_prev": {
+    "message": "Назад"
+  },
+  "yt_vinyl_next": {
+    "message": "Далее"
+  },
+  "yt_vinyl_speed": {
+    "message": "Скорость"
+  },
+  "yt_vinyl_sleep": {
+    "message": "Таймер сна"
+  },
+  "yt_vinyl_sleep_off": {
+    "message": "Выкл."
+  },
+  "yt_vinyl_sleep_end": {
+    "message": "До конца трека"
+  },
+  "yt_vinyl_sleep_min": {
+    "message": "$1 мин"
+  },
+  "yt_vinyl_sleep_done": {
+    "message": "Таймер сна: пауза"
+  },
+  "yt_vinyl_saver": {
+    "message": "Снизить видео до 144p"
+  },
+  "yt_vinyl_lyrics_loading": {
+    "message": "Поиск текста…"
+  },
+  "yt_vinyl_lyrics_none": {
+    "message": "Текст для этого видео не найден."
+  },
+  "yt_vinyl_lyrics_error": {
+    "message": "Не удалось связаться с LRCLIB. Повторите позже."
+  },
+  "yt_vinyl_lyrics_source": {
+    "message": "Источник: $1"
+  },
+  "yt_vinyl_src_captions": {
+    "message": "субтитры YouTube"
+  },
+  "yt_vinyl_src_auto": {
+    "message": "автоматические субтитры YouTube"
+  },
+  "yt_vinyl_lyrics_find": {
+    "message": "Искать в LRCLIB"
+  },
+  "yt_vinyl_lyrics_find_title": {
+    "message": "Отправляет название видео и канала на lrclib.net."
+  },
+  "yt_vinyl_chapters_none": {
+    "message": "В этом видео нет глав."
+  },
+  "yt_vinyl_queue_none": {
+    "message": "Очередь пуста."
+  },
+  "popup_set_smooth": {
+    "message": "Снижать разрешение, если видео тормозит (YouTube)"
+  },
+  "yt_toast_smooth": {
+    "message": "Видео тормозило: снижено до $1"
+  },
+  "popup_set_vinyl_auto": {
+    "message": "Включать для музыки и подкастов"
+  },
+  "popup_set_lrclib": {
+    "message": "Искать тексты в LRCLIB"
+  },
+  "yt_vinyl_fill": {
+    "message": "На весь экран"
+  },
+  "yt_vinyl_fill_exit": {
+    "message": "Выйти из полноэкранного режима"
+  },
+  "yt_vinyl_next_up": {
+    "message": "Далее"
+  },
+  "yt_vinyl_shuffle": {
+    "message": "Перемешать"
+  },
+  "yt_vinyl_repeat": {
+    "message": "Повтор"
+  },
+  "yt_vinyl_volume": {
+    "message": "Громкость"
+  },
+  "yt_vinyl_exit": {
+    "message": "Вернуться к видео"
+  },
+  "yt_vinyl_position": {
+    "message": "Позиция воспроизведения"
   }
 }

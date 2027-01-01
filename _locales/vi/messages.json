@@ -2032,5 +2032,134 @@
   },
   "chk_suggest_note_x": {
     "message": "X (Twitter): tiêu đề, mô tả, ảnh lấy từ og:* ở trên"
+  },
+  "act_toggle_vinyl": {
+    "message": "Đĩa than"
+  },
+  "yt_btn_vinyl": {
+    "message": "Đĩa than (Alt+Shift+M)"
+  },
+  "yt_btn_vinyl_exit": {
+    "message": "Thoát Đĩa than (Alt+Shift+M)"
+  },
+  "yt_toast_vinyl_on": {
+    "message": "Đã bật Đĩa than"
+  },
+  "yt_toast_vinyl_off": {
+    "message": "Đã tắt Đĩa than"
+  },
+  "yt_vinyl_tab_now": {
+    "message": "Đang phát"
+  },
+  "yt_vinyl_tab_lyrics": {
+    "message": "Lời"
+  },
+  "yt_vinyl_tab_chapters": {
+    "message": "Chương"
+  },
+  "yt_vinyl_tab_queue": {
+    "message": "Hàng đợi"
+  },
+  "yt_vinyl_seek": {
+    "message": "Kéo cần kim để tua"
+  },
+  "yt_vinyl_play": {
+    "message": "Phát"
+  },
+  "yt_vinyl_pause": {
+    "message": "Tạm dừng"
+  },
+  "yt_vinyl_prev": {
+    "message": "Bài trước"
+  },
+  "yt_vinyl_next": {
+    "message": "Bài sau"
+  },
+  "yt_vinyl_speed": {
+    "message": "Tốc độ"
+  },
+  "yt_vinyl_sleep": {
+    "message": "Hẹn giờ tắt"
+  },
+  "yt_vinyl_sleep_off": {
+    "message": "Không hẹn"
+  },
+  "yt_vinyl_sleep_end": {
+    "message": "Hết bài này"
+  },
+  "yt_vinyl_sleep_min": {
+    "message": "$1 phút"
+  },
+  "yt_vinyl_sleep_done": {
+    "message": "Hẹn giờ: đã dừng phát"
+  },
+  "yt_vinyl_saver": {
+    "message": "Hạ video xuống 144p"
+  },
+  "yt_vinyl_lyrics_loading": {
+    "message": "Đang tìm lời…"
+  },
+  "yt_vinyl_lyrics_none": {
+    "message": "Không tìm thấy lời cho video này."
+  },
+  "yt_vinyl_lyrics_error": {
+    "message": "Không kết nối được LRCLIB. Hãy thử lại sau."
+  },
+  "yt_vinyl_lyrics_source": {
+    "message": "Nguồn: $1"
+  },
+  "yt_vinyl_src_captions": {
+    "message": "phụ đề YouTube"
+  },
+  "yt_vinyl_src_auto": {
+    "message": "phụ đề tự động YouTube"
+  },
+  "yt_vinyl_lyrics_find": {
+    "message": "Tìm trên LRCLIB"
+  },
+  "yt_vinyl_lyrics_find_title": {
+    "message": "Gửi tên video và tên kênh tới lrclib.net."
+  },
+  "yt_vinyl_chapters_none": {
+    "message": "Video này không chia chương."
+  },
+  "yt_vinyl_queue_none": {
+    "message": "Hàng đợi đang trống."
+  },
+  "popup_set_smooth": {
+    "message": "Tự hạ độ phân giải khi video bị giật (YouTube)"
+  },
+  "yt_toast_smooth": {
+    "message": "Video bị giật: đã hạ xuống $1"
+  },
+  "popup_set_vinyl_auto": {
+    "message": "Tự bật với Nhạc & Podcast"
+  },
+  "popup_set_lrclib": {
+    "message": "Tìm lời trên LRCLIB"
+  },
+  "yt_vinyl_fill": {
+    "message": "Tràn màn hình"
+  },
+  "yt_vinyl_fill_exit": {
+    "message": "Thoát tràn màn hình"
+  },
+  "yt_vinyl_next_up": {
+    "message": "Tiếp theo"
+  },
+  "yt_vinyl_shuffle": {
+    "message": "Trộn bài"
+  },
+  "yt_vinyl_repeat": {
+    "message": "Lặp lại"
+  },
+  "yt_vinyl_volume": {
+    "message": "Âm lượng"
+  },
+  "yt_vinyl_exit": {
+    "message": "Về lại video"
+  },
+  "yt_vinyl_position": {
+    "message": "Vị trí phát"
   }
 }

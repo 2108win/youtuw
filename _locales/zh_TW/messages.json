@@ -2032,5 +2032,134 @@
   },
   "chk_suggest_note_x": {
     "message": "X（Twitter）：標題、說明和圖片取自上方的 og:* 標記"
+  },
+  "act_toggle_vinyl": {
+    "message": "黑膠模式"
+  },
+  "yt_btn_vinyl": {
+    "message": "黑膠模式（Alt+Shift+M）"
+  },
+  "yt_btn_vinyl_exit": {
+    "message": "結束黑膠模式（Alt+Shift+M）"
+  },
+  "yt_toast_vinyl_on": {
+    "message": "黑膠模式已開啟"
+  },
+  "yt_toast_vinyl_off": {
+    "message": "黑膠模式已關閉"
+  },
+  "yt_vinyl_tab_now": {
+    "message": "正在播放"
+  },
+  "yt_vinyl_tab_lyrics": {
+    "message": "歌詞"
+  },
+  "yt_vinyl_tab_chapters": {
+    "message": "章節"
+  },
+  "yt_vinyl_tab_queue": {
+    "message": "佇列"
+  },
+  "yt_vinyl_seek": {
+    "message": "拖曳唱臂調整進度"
+  },
+  "yt_vinyl_play": {
+    "message": "播放"
+  },
+  "yt_vinyl_pause": {
+    "message": "暫停"
+  },
+  "yt_vinyl_prev": {
+    "message": "上一首"
+  },
+  "yt_vinyl_next": {
+    "message": "下一首"
+  },
+  "yt_vinyl_speed": {
+    "message": "速度"
+  },
+  "yt_vinyl_sleep": {
+    "message": "睡眠定時器"
+  },
+  "yt_vinyl_sleep_off": {
+    "message": "關閉"
+  },
+  "yt_vinyl_sleep_end": {
+    "message": "播完本曲"
+  },
+  "yt_vinyl_sleep_min": {
+    "message": "$1 分鐘"
+  },
+  "yt_vinyl_sleep_done": {
+    "message": "睡眠定時器：已暫停"
+  },
+  "yt_vinyl_saver": {
+    "message": "將影片降至 144p"
+  },
+  "yt_vinyl_lyrics_loading": {
+    "message": "正在尋找歌詞…"
+  },
+  "yt_vinyl_lyrics_none": {
+    "message": "找不到此影片的歌詞。"
+  },
+  "yt_vinyl_lyrics_error": {
+    "message": "無法連線至 LRCLIB，請稍後再試。"
+  },
+  "yt_vinyl_lyrics_source": {
+    "message": "來源：$1"
+  },
+  "yt_vinyl_src_captions": {
+    "message": "YouTube 字幕"
+  },
+  "yt_vinyl_src_auto": {
+    "message": "YouTube 自動字幕"
+  },
+  "yt_vinyl_lyrics_find": {
+    "message": "在 LRCLIB 中搜尋"
+  },
+  "yt_vinyl_lyrics_find_title": {
+    "message": "將影片標題和頻道名稱傳送至 lrclib.net。"
+  },
+  "yt_vinyl_chapters_none": {
+    "message": "此影片沒有章節。"
+  },
+  "yt_vinyl_queue_none": {
+    "message": "佇列是空的。"
+  },
+  "popup_set_smooth": {
+    "message": "影片卡頓時自動降低解析度（YouTube）"
+  },
+  "yt_toast_smooth": {
+    "message": "影片卡頓：已降至 $1"
+  },
+  "popup_set_vinyl_auto": {
+    "message": "音樂和 Podcast 自動開啟"
+  },
+  "popup_set_lrclib": {
+    "message": "在 LRCLIB 尋找歌詞"
+  },
+  "yt_vinyl_fill": {
+    "message": "填滿螢幕"
+  },
+  "yt_vinyl_fill_exit": {
+    "message": "結束全螢幕"
+  },
+  "yt_vinyl_next_up": {
+    "message": "即將播放"
+  },
+  "yt_vinyl_shuffle": {
+    "message": "隨機播放"
+  },
+  "yt_vinyl_repeat": {
+    "message": "重複播放"
+  },
+  "yt_vinyl_volume": {
+    "message": "音量"
+  },
+  "yt_vinyl_exit": {
+    "message": "返回影片"
+  },
+  "yt_vinyl_position": {
+    "message": "播放位置"
   }
 }

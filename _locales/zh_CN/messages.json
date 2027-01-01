@@ -2032,5 +2032,134 @@
   },
   "chk_suggest_note_x": {
     "message": "X（Twitter）：标题、描述和图片取自上方的 og:* 标签"
+  },
+  "act_toggle_vinyl": {
+    "message": "黑胶模式"
+  },
+  "yt_btn_vinyl": {
+    "message": "黑胶模式（Alt+Shift+M）"
+  },
+  "yt_btn_vinyl_exit": {
+    "message": "退出黑胶模式（Alt+Shift+M）"
+  },
+  "yt_toast_vinyl_on": {
+    "message": "黑胶模式已开启"
+  },
+  "yt_toast_vinyl_off": {
+    "message": "黑胶模式已关闭"
+  },
+  "yt_vinyl_tab_now": {
+    "message": "正在播放"
+  },
+  "yt_vinyl_tab_lyrics": {
+    "message": "歌词"
+  },
+  "yt_vinyl_tab_chapters": {
+    "message": "章节"
+  },
+  "yt_vinyl_tab_queue": {
+    "message": "队列"
+  },
+  "yt_vinyl_seek": {
+    "message": "拖动唱臂调整进度"
+  },
+  "yt_vinyl_play": {
+    "message": "播放"
+  },
+  "yt_vinyl_pause": {
+    "message": "暂停"
+  },
+  "yt_vinyl_prev": {
+    "message": "上一首"
+  },
+  "yt_vinyl_next": {
+    "message": "下一首"
+  },
+  "yt_vinyl_speed": {
+    "message": "速度"
+  },
+  "yt_vinyl_sleep": {
+    "message": "定时关闭"
+  },
+  "yt_vinyl_sleep_off": {
+    "message": "关闭"
+  },
+  "yt_vinyl_sleep_end": {
+    "message": "播完本曲"
+  },
+  "yt_vinyl_sleep_min": {
+    "message": "$1 分钟"
+  },
+  "yt_vinyl_sleep_done": {
+    "message": "定时关闭：已暂停"
+  },
+  "yt_vinyl_saver": {
+    "message": "将视频降至 144p"
+  },
+  "yt_vinyl_lyrics_loading": {
+    "message": "正在查找歌词…"
+  },
+  "yt_vinyl_lyrics_none": {
+    "message": "未找到此视频的歌词。"
+  },
+  "yt_vinyl_lyrics_error": {
+    "message": "无法连接 LRCLIB，请稍后再试。"
+  },
+  "yt_vinyl_lyrics_source": {
+    "message": "来源：$1"
+  },
+  "yt_vinyl_src_captions": {
+    "message": "YouTube 字幕"
+  },
+  "yt_vinyl_src_auto": {
+    "message": "YouTube 自动字幕"
+  },
+  "yt_vinyl_lyrics_find": {
+    "message": "在 LRCLIB 中搜索"
+  },
+  "yt_vinyl_lyrics_find_title": {
+    "message": "将视频标题和频道名称发送到 lrclib.net。"
+  },
+  "yt_vinyl_chapters_none": {
+    "message": "此视频没有章节。"
+  },
+  "yt_vinyl_queue_none": {
+    "message": "队列为空。"
+  },
+  "popup_set_smooth": {
+    "message": "视频卡顿时自动降低分辨率（YouTube）"
+  },
+  "yt_toast_smooth": {
+    "message": "视频卡顿：已降至 $1"
+  },
+  "popup_set_vinyl_auto": {
+    "message": "音乐和播客自动开启"
+  },
+  "popup_set_lrclib": {
+    "message": "在 LRCLIB 查找歌词"
+  },
+  "yt_vinyl_fill": {
+    "message": "铺满屏幕"
+  },
+  "yt_vinyl_fill_exit": {
+    "message": "退出全屏"
+  },
+  "yt_vinyl_next_up": {
+    "message": "接下来播放"
+  },
+  "yt_vinyl_shuffle": {
+    "message": "随机播放"
+  },
+  "yt_vinyl_repeat": {
+    "message": "循环播放"
+  },
+  "yt_vinyl_volume": {
+    "message": "音量"
+  },
+  "yt_vinyl_exit": {
+    "message": "返回视频"
+  },
+  "yt_vinyl_position": {
+    "message": "播放位置"
   }
 }

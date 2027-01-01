@@ -2032,5 +2032,134 @@
   },
   "chk_suggest_note_x": {
     "message": "X (Twitter): judul, deskripsi, dan gambar diambil dari tag og:* di atas"
+  },
+  "act_toggle_vinyl": {
+    "message": "Mode vinil"
+  },
+  "yt_btn_vinyl": {
+    "message": "Mode vinil (Alt+Shift+M)"
+  },
+  "yt_btn_vinyl_exit": {
+    "message": "Keluar dari mode vinil (Alt+Shift+M)"
+  },
+  "yt_toast_vinyl_on": {
+    "message": "Mode vinil aktif"
+  },
+  "yt_toast_vinyl_off": {
+    "message": "Mode vinil nonaktif"
+  },
+  "yt_vinyl_tab_now": {
+    "message": "Sedang diputar"
+  },
+  "yt_vinyl_tab_lyrics": {
+    "message": "Lirik"
+  },
+  "yt_vinyl_tab_chapters": {
+    "message": "Bab"
+  },
+  "yt_vinyl_tab_queue": {
+    "message": "Antrean"
+  },
+  "yt_vinyl_seek": {
+    "message": "Seret lengan jarum untuk menggeser waktu"
+  },
+  "yt_vinyl_play": {
+    "message": "Putar"
+  },
+  "yt_vinyl_pause": {
+    "message": "Jeda"
+  },
+  "yt_vinyl_prev": {
+    "message": "Sebelumnya"
+  },
+  "yt_vinyl_next": {
+    "message": "Berikutnya"
+  },
+  "yt_vinyl_speed": {
+    "message": "Kecepatan"
+  },
+  "yt_vinyl_sleep": {
+    "message": "Timer tidur"
+  },
+  "yt_vinyl_sleep_off": {
+    "message": "Nonaktif"
+  },
+  "yt_vinyl_sleep_end": {
+    "message": "Akhir lagu"
+  },
+  "yt_vinyl_sleep_min": {
+    "message": "$1 mnt"
+  },
+  "yt_vinyl_sleep_done": {
+    "message": "Timer tidur: dijeda"
+  },
+  "yt_vinyl_saver": {
+    "message": "Turunkan video ke 144p"
+  },
+  "yt_vinyl_lyrics_loading": {
+    "message": "Mencari lirik…"
+  },
+  "yt_vinyl_lyrics_none": {
+    "message": "Lirik untuk video ini tidak ditemukan."
+  },
+  "yt_vinyl_lyrics_error": {
+    "message": "Tidak dapat menghubungi LRCLIB. Coba lagi nanti."
+  },
+  "yt_vinyl_lyrics_source": {
+    "message": "Sumber: $1"
+  },
+  "yt_vinyl_src_captions": {
+    "message": "teks YouTube"
+  },
+  "yt_vinyl_src_auto": {
+    "message": "teks otomatis YouTube"
+  },
+  "yt_vinyl_lyrics_find": {
+    "message": "Cari di LRCLIB"
+  },
+  "yt_vinyl_lyrics_find_title": {
+    "message": "Mengirim judul video dan nama channel ke lrclib.net."
+  },
+  "yt_vinyl_chapters_none": {
+    "message": "Video ini tidak memiliki bab."
+  },
+  "yt_vinyl_queue_none": {
+    "message": "Antrean kosong."
+  },
+  "popup_set_smooth": {
+    "message": "Turunkan resolusi otomatis saat video tersendat (YouTube)"
+  },
+  "yt_toast_smooth": {
+    "message": "Video tersendat: diturunkan ke $1"
+  },
+  "popup_set_vinyl_auto": {
+    "message": "Aktifkan untuk musik dan podcast"
+  },
+  "popup_set_lrclib": {
+    "message": "Cari lirik di LRCLIB"
+  },
+  "yt_vinyl_fill": {
+    "message": "Penuhi layar"
+  },
+  "yt_vinyl_fill_exit": {
+    "message": "Keluar dari layar penuh"
+  },
+  "yt_vinyl_next_up": {
+    "message": "Berikutnya"
+  },
+  "yt_vinyl_shuffle": {
+    "message": "Acak"
+  },
+  "yt_vinyl_repeat": {
+    "message": "Ulangi"
+  },
+  "yt_vinyl_volume": {
+    "message": "Volume"
+  },
+  "yt_vinyl_exit": {
+    "message": "Kembali ke video"
+  },
+  "yt_vinyl_position": {
+    "message": "Posisi pemutaran"
   }
 }

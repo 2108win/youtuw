@@ -14,7 +14,7 @@
     glowStrength: { toUi: (v) => Math.round(v * 100), fromUi: (v) => v / 100 },
     glowSize: { toUi: (v) => v, fromUi: (v) => v },
   };
-  const TOGGLES = ['glow', 'keepTransform', 'playerButtons', 'shortcuts', 'autoPip'];
+  const TOGGLES = ['glow', 'keepTransform', 'playerButtons', 'shortcuts', 'autoPip', 'smooth', 'vinylAuto', 'vinylSaver', 'lrclib'];
   // #full-start
   TOGGLES.push('dlCookies');
   // #full-end
@@ -168,6 +168,11 @@
     $('cinemaTitle').textContent = cine ? t('popup_cinema_on_title') : t('popup_cinema_title');
     cinema.title = cine ? `${t('popup_key_escape')} (Esc)` : `${LABELS.toggleCinema} (Alt+Shift+C)`;
 
+    const vinyl = $('vinylBtn');
+    vinyl.disabled = !canMode;
+    vinyl.setAttribute('aria-pressed', String(!!(st && st.vinyl)));
+    vinyl.title = `${LABELS.toggleVinyl} (Alt+Shift+M)`;
+
     const tf = st ? st.transform : { angle: 0, flipH: false, flipV: false };
     const parts = [`${tf.angle}°`];
     if (tf.flipH) parts.push(t('popup_state_flip_h'));
@@ -244,6 +249,10 @@
 
   $('cinemaBtn').addEventListener('click', async () => {
     renderState(await send({ type: 'ytx:run', action: 'toggleCinema' }));
+  });
+
+  $('vinylBtn').addEventListener('click', async () => {
+    renderState(await send({ type: 'ytx:run', action: 'toggleVinyl' }));
   });
 
   // ---- Khởi động -------------------------------------------------------------------

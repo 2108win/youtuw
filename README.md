@@ -32,6 +32,24 @@ và công cụ tải video / âm thanh / ảnh trên mọi trang web:
   nhạt dần vào nền tối. Ánh sáng chỉ nằm bên ngoài: video luôn hiện đủ 100%, không bị che mép. Màu đổi chậm và êm (~1 giây lớp gần, ~2 giây lớp xa) nên không nhấp nháy theo từng khung
   hình, đỡ mỏi mắt. Phần viền đen trong khung (chế độ rạp của YouTube) cũng được lấp. Đi theo hướng xoay/lật/phóng to.
 - **Rạp phim**: trình phát tràn kín cửa sổ trình duyệt, viền đen được lấp bằng đèn nền.
+- **Đĩa than** (`Alt+Shift+M`, nút trên trình phát hoặc popup): biến trình phát thành máy nghe nhạc: bìa đĩa, đĩa than xoay,
+  nền là ảnh bìa làm mờ, hào quang thở theo nhạc. **Kéo cần kim** hoặc thanh thời gian để tua (phím mũi tên khi đang chọn),
+  bấm mặt đĩa để dừng / phát (chạm vùng trống không dừng nhạc). Bìa sau đĩa là ảnh đại diện kênh, hoặc ảnh ghép 4 bài khác khi
+  nghe danh sách phát.
+  - Có bộ điều khiển riêng (bài trước / sau, trộn bài, lặp lại, âm lượng, tốc độ, hẹn giờ) nên thanh của YouTube ẩn đi, hiện lại khi có
+    quảng cáo. Hai nút góc trên phải: về lại video, **tràn màn hình** (để yên chuột thì các nút mờ đi).
+  - Thanh thẻ là **kính lỏng**: mép kính bẻ cong những gì nằm dưới nó.
+  - Bốn bảng: **Đang phát**, **Lời** (chữ và thanh dọc chạy theo giọng hát, bấm một câu để tua tới), **Chương**, **Hàng đợi** (danh sách phát, hoặc
+    video đề xuất nếu không có).
+  - Lời ưu tiên phụ đề do người đăng làm, đúng tiếng hát (tên bài tiếng Việt thì lấy bản tiếng Việt, không lấy bản dịch). Không có thì tự tìm
+    trên [LRCLIB](https://lrclib.net) (gửi tên video và tên kênh tới lrclib.net; bật sẵn, tắt ở thẻ **Cài đặt**). Nút **Tìm trên
+    LRCLIB** tìm riêng cho bài đang nghe. Lời LRCLIB được đối chiếu với phụ đề tự động để khớp cả MV có đoạn
+    mở đầu, và chạy theo từng từ nếu nguồn có.
+  - **Hẹn giờ tắt** (hết bài này, hoặc 15–60 phút), **hạ video xuống 144p** khi chỉ nghe (âm thanh giữ nguyên; thoát ra thì trả
+    lại chất lượng cũ), **tốc độ riêng** cho Nhạc và Podcast (chọn ở bảng Đang phát). Muốn bỏ 144p thì tắt ở thẻ **Cài đặt**. Cả ba chỉ có tác dụng khi Đĩa than bật.
+  - Mặc định bật tay. Bật **Tự bật với Nhạc & Podcast** ở thẻ **Cài đặt** để tự chuyển.
+- **Chống giật** (bật sẵn, tắt ở thẻ **Cài đặt**): video YouTube rớt khung hình hoặc phải dừng chờ tải thì tự hạ độ phân giải
+  từng nấc (thấp nhất 240p); mượt được 2 phút thì thử nâng lại. Tự chọn chất lượng trong menu YouTube thì video đó được để yên.
 - **Phóng to & cắt viền**:
   - **Tự cắt viền**: dò viền đen in sẵn trong video (vd. phim 21:9 đóng khung 16:9) rồi phóng cho hình lấp kín khung.
   - **Lấp đầy**: bỏ viền đen do khung trình phát khác tỉ lệ video.
@@ -62,7 +80,7 @@ và công cụ tải video / âm thanh / ảnh trên mọi trang web:
 | | Bản Chrome Web Store | Bản đầy đủ (GitHub) |
 | --- | --- | --- |
 | Cài đặt | Từ Chrome Web Store | Load unpacked thư mục mã nguồn (xem bên dưới) |
-| Xoay/lật/phóng to, tắt đèn, đèn nền, Rạp phim (YouTube) | Có | Có |
+| Xoay/lật/phóng to, tắt đèn, đèn nền, Rạp phim, Đĩa than (YouTube) | Có | Có |
 | Cửa sổ nổi, âm lượng từng tab, chụp màn hình, lưu ảnh, chụp khung hình | Có | Có |
 | Tải video / âm thanh (yt-dlp), tệp & luồng video, ảnh bìa YouTube | **Không** | Có (cần cài bộ tải trên máy) |
 | Xem trước khi chia sẻ (Open Graph / SEO) | Có | Có |
@@ -103,7 +121,7 @@ Video lưu vào thư mục **Tải về** (Downloads) của Windows. Muốn đ�
 | Nút trên trình phát | Các nút mới cạnh nút phụ đề: **Tải về**, **Cửa sổ nổi**, **Xoay, lật & phóng to** (mở bảng chọn), **bóng đèn** (tắt/bật đèn), **Rạp phim**. |
 | Popup | Bấm biểu tượng extension: nút **Cửa sổ nổi** và **⚙ Cài đặt** (kèm danh sách phím tắt) ở đầu; thẻ **Video** (tắt đèn, Rạp phim, xoay/lật, phóng to & cắt viền — YouTube), **Âm thanh** (âm lượng từng tab), **Tải về**, **Tiện ích** (chụp màn hình). Trang không phải YouTube thì popup tự mở thẻ Âm thanh. |
 | Nút **Tải về** trên trình phát | Tải nhanh video / MP3 / ảnh bìa / khung hình của video đang xem, xem tiến độ. |
-| Phím tắt | `Alt + Shift +`: `L` tắt/bật đèn · `C` Rạp phim · `H` lật ngang · `V` lật dọc · `E` xoay trái · `R` xoay phải · `A` tự cắt viền · `+` / `−` phóng to / thu nhỏ · `0` đặt lại tất cả · `S` chụp khung hình · `P` cửa sổ nổi. `Esc`: thoát Rạp phim / bật lại đèn. `Alt+P`: cửa sổ nổi ở mọi trang · `Alt+S`: chụp cả trang (đổi ở `chrome://extensions/shortcuts`). |
+| Phím tắt | `Alt + Shift +`: `L` tắt/bật đèn · `C` Rạp phim · `M` Đĩa than · `H` lật ngang · `V` lật dọc · `E` xoay trái · `R` xoay phải · `A` tự cắt viền · `+` / `−` phóng to / thu nhỏ · `0` đặt lại tất cả · `S` chụp khung hình · `P` cửa sổ nổi. `Esc`: thoát Rạp phim / bật lại đèn. `Alt+P`: cửa sổ nổi ở mọi trang · `Alt+S`: chụp cả trang (đổi ở `chrome://extensions/shortcuts`). |
 
 Ghi chú: trên Windows, `Alt + Shift` cũng là tổ hợp đổi ngôn ngữ bàn phím. Nếu bị đổi bộ gõ khi dùng phím tắt,
 có thể đổi phím trong `SHORTCUTS` ở `src/shared/shared.js`. Khi trình phát quá hẹp hoặc đang thu nhỏ,
@@ -135,6 +153,7 @@ src/page/                Chèn vào trang (mọi trang) khi cần
   agent.js               Quét ảnh/video/video nhúng/bài viết có video, chụp khung hình (có sẵn trên YouTube)
   pip.js                 Cửa sổ nổi (Picture-in-Picture mặc định của trình duyệt; có sẵn trên YouTube)
   pip-run.js / pip-run-frame.js  Mở cửa sổ nổi ngay trong cùng lần chèn với pip.js
+  vinyl-bridge.js        Chạy trong thế giới MAIN của YouTube: đọc thông tin video, phụ đề, đổi chất lượng, âm lượng cho Đĩa than và Chống giật
   volume.js              Âm lượng 0–100% cho thẻ <video>/<audio> trong tab
   shot.js                Chụp màn hình: đo trang, cuộn, ẩn thanh dính, lớp chọn vùng, trả trang về như cũ
 native-host/             Bộ tải chạy trên máy (Python + yt-dlp)
@@ -152,6 +171,11 @@ src/content/             Chạy trong trang YouTube (thứ tự nạp theo manif
   download.js            Nút & bảng "Tải về" trên trình phát
   floating.js            Cửa sổ nổi trên YouTube: nút, phím tắt, tự mở khi chuyển tab
   ui.js                  Nút trên thanh điều khiển, bảng chọn xoay/lật, thông báo nhanh
+  lyrics.js              Lời bài hát: phụ đề YouTube, LRCLIB, bảng Bản chép lời (thử: node tools/lyrics-test.mjs)
+  glass.js               Kính lỏng: bản đồ dịch chuyển cho backdrop-filter
+  vinyl-audio.js         Đo độ to của nhạc để ánh sáng thở theo (không ghi, không gửi)
+  vinyl.js               Chế độ Đĩa than: bìa + đĩa, cần kim, điều khiển, 4 bảng, hẹn giờ, 144p, tốc độ riêng
+  smooth.js              Chống giật: tự hạ / nâng độ phân giải (thử: node tools/smooth-test.mjs)
   shortcuts.js           Phím tắt
   main.js                Danh sách thao tác, theo dõi chuyển trang, nhận lệnh từ popup
   content.css            Toàn bộ giao diện trong trang
@@ -193,6 +217,10 @@ src/content/             Chạy trong trang YouTube (thứ tự nạp theo manif
   của trang nếu có). Trình duyệt chỉ cho mở ngay sau thao tác của người dùng, nên popup / Alt+P chèn `pip.js` +
   `pip-run.js` trong **một** lần `executeScript`; trang chính không có video thì thử các khung con (video nhúng).
   Tự mở khi chuyển tab: đăng ký thao tác `enterpictureinpicture` của Media Session (Chrome có thể hỏi cho phép lần đầu).
+- **Đĩa than**: hàm của `#movie_player` không gọi được từ content script nên `vinyl-bridge.js` chạy ở `world: MAIN`, trao đổi
+  qua CustomEvent. YouTube nhớ lâu dài chất lượng / phụ đề vừa chọn, nên mỗi lần đổi tạm đều ghi lại giá trị cũ trong
+  `localStorage`. Nhạc nhận theo danh mục `Music`, podcast theo thẻ `podcast_hero_card`. Lớp phủ ẩn khi có quảng cáo.
+  Hẹn giờ "hết bài" dừng sớm ~1,5 giây: còn dưới 1 giây mà dừng thì YouTube coi như hết bài và chuyển bài.
 - **Âm lượng từng tab**: ≤100% nhân hệ số vào `volume` của từng thẻ media (ghi nhận khi trang tự đổi âm lượng, áp cho
   thẻ mới qua MutationObserver). >100%: `chrome.tabCapture.getMediaStreamId` (chỉ được với tab vừa mở popup) →
   offscreen `getUserMedia` → GainNode → DynamicsCompressor (chặn đỉnh) → loa. Khi đang bắt âm thanh, Chrome hiện biểu
@@ -206,6 +234,8 @@ src/content/             Chạy trong trang YouTube (thứ tự nạp theo manif
 ## Giới hạn hiện tại
 
 - Chỉ áp dụng cho trang xem video (`/watch`). Shorts dùng trình phát khác, chưa hỗ trợ.
+- Đĩa than: YouTube có lúc không trả tệp phụ đề (thường gặp khi chưa đăng nhập); khi đó đọc bảng Bản chép lời, mốc giờ chỉ chính
+  xác tới giây và nhiều câu gộp một dòng. Tốc độ đổi bằng menu của YouTube không được ghi nhớ. Thoát Đĩa than thì huỷ hẹn giờ.
 - Tắt đèn không có tác dụng ở chế độ toàn màn hình (toàn màn hình vốn đã chỉ hiện video); xoay/lật vẫn chạy.
 - Video có DRM (phim thuê/mua) có thể cho đèn nền màu đen vì trình duyệt không cho vẽ khung hình.
 - Tải về: video có DRM (Netflix, phim thuê…) và buổi phát trực tiếp đang diễn ra không tải được. Video cần đăng nhập

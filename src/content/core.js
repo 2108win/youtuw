@@ -47,6 +47,12 @@
     YTX.emit('settings', YTX.settings);
   };
 
+  /** Đổi vài cài đặt từ trong trang và lưu lại (popup nhận khi mở). */
+  YTX.saveSettings = (patch) => {
+    YTX.setSettings({ ...YTX.settings, ...patch });
+    if (storage) storage.set({ settings: YTX.settings }).catch(() => {});
+  };
+
   if (storage && globalThis.chrome?.storage?.onChanged) {
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area === 'local' && changes.settings) YTX.setSettings(changes.settings.newValue || {});

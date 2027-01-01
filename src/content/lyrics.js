@@ -1,0 +1,247 @@
+/*
+ * Lời bài hát đồng bộ cho chế độ Đĩa than. Mỗi nguồn trả { source, synced, lines: [{ t, text, end?, words? }] } hoặc null
+ * (end: lúc hát xong câu; words: [[giây, số ký tự đã hát trước đó]] nếu nguồn có mốc từng từ):
+ *   1. phụ đề do người đăng làm, đúng tiếng hát   2. LRCLIB (chỉ khi người dùng đã bật)   3. phụ đề tự động
+ *   4. bảng "Bản chép lời" của YouTube (khi YouTube không trả tệp phụ đề)
+ */
+(() => {
+  'use strict';
+  const YTX = globalThis.YTX;
+  if (!YTX || YTX.lyrics) return;
+
+  const LRC_MAX_DRIFT = 10; // giây: bản LRCLIB lệch thời lượng hơn mức này thường là bản thu khác
+  const SONG_MAX = 1200;    // giây: dài hơn là tuyển tập nhiều bài, lời một bài không dùng được
+
+  const tidy = (s) => String(s || '').replace(/[♪♫🎵🎶]/gu, '').replace(/\[\s*\]/g, '').replace(/\s+/g, ' ').trim();
+
+  function parseJson3(raw) {
+    let data;
+    try { data = JSON.parse(raw); } catch (_) { return []; }
+    return (data.events || [])
+      .filter((e) => e.segs && !e.aAppend)
+      .map((e) => {
+        const t = (e.tStartMs || 0) / 1000;
+        const line = { t, text: tidy(e.segs.map((s) => s.utf8 || '').join('')) };
+        if (e.segs.some((s) => s.tOffsetMs)) {
+          // Phụ đề tự động: có mốc từng từ, còn dDurationMs là lúc dòng biến mất chứ không phải lúc hát xong.
+          line.words = e.segs.map((s, i) => [t + (s.tOffsetMs || 0) / 1000, tidy(e.segs.slice(0, i).map((x) => x.utf8 || '').join('')).length]);
+        } else if (e.dDurationMs) line.end = t + e.dDurationMs / 1000;
+        return line;
+      })
+      .filter((l) => l.text);
+  }
+
+  function parseLrc(raw) {
+    const lines = [];
+    const offset = Number((/^\[offset:\s*([+-]?\d+)\s*\]/im.exec(raw || '') || [])[1] || 0) / 1000;
+    for (const row of String(raw || '').split(/\r?\n/)) {
+      const tags = [...row.matchAll(/\[(\d+):(\d+(?:[.:]\d+)?)\]/g)];
+      const text = tidy(row.replace(/\[[^\]]*\]|<\d+:[\d.:]+>/g, ''));
+      if (!text) continue;
+      for (const m of tags) lines.push({ t: Math.max(0, +m[1] * 60 + Number(m[2].replace(':', '.')) - offset), text });
+    }
+    return lines.sort((a, b) => a.t - b.t);
+  }
+
+  /** Phần câu đã hát (0–1): theo mốc từng từ nếu có, không thì chạy đều tới hết câu. */
+  function progress(line, next, time) {
+    const size = line.text.length;
+    const marks = line.words || [[line.t, 0]];
+    const [lastAt, lastChar] = marks.at(-1);
+    // Không biết lúc hát xong thì ước theo độ dài chữ, để chữ không bò chậm qua cả đoạn nhạc dạo.
+    const end = Math.min(next?.t ?? Infinity, line.end ?? lastAt + 1 + (size - lastChar) * 0.2);
+    const i = marks.findLastIndex(([at]) => at <= time);
+    if (i < 0) return 0;
+    const [at, from] = marks[i];
+    const [until, to] = marks[i + 1] || [end, size];
+    return (from + (to - from) * (until > at ? Math.min(1, (time - at) / (until - at)) : 1)) / size;
+  }
+
+  /** Bỏ dấu, hoa thường, dấu câu để so tên bài và so từng từ. */
+  const fold = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/đ/g, 'd')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const isVietnamese = (s) => /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(String(s || '').normalize('NFC'));
+  const noBrackets = (s) => String(s || '').replace(/[([【「][^)\]】」]*[)\]】」]/g, ' ');
+
+  /** Các câu tìm, chính xác trước, rộng sau: LRCLIB đòi khớp mọi từ nên thừa một chữ "Official" là không ra gì. */
+  function searchQueries(title, author) {
+    const channel = tidy(author.replace(/\s*-\s*Topic$|VEVO$|\bofficial\b/gi, ' '));
+    const parts = noBrackets(title.normalize('NFC')).replace(/\bm\/v\b/gi, ' ').split(/\s[-–—l]\s|[|｜/]/)
+      .map((x) => tidy(x
+        .replace(/(?<![\p{L}\p{N}])(ft|feat|prod)(?![\p{L}\p{N}]).*$/iu, ' ')
+        .replace(/(?<![\p{L}\p{N}])(official|lyrics?|music video|video|mv|audio|visuali[sz]er|karaoke|4k|hd)(?![\p{L}\p{N}])/giu, ' ')
+        .replace(/["'“”‘’]/g, ' ')))
+      .filter((x) => fold(x)).slice(0, 2);
+    if (!parts.length) return [tidy(title)];
+    const names = parts.filter((x) => !`${fold(channel)} `.startsWith(`${fold(x)} `)); // bỏ phần chỉ có tên ca sĩ
+    return [...new Set([parts.length > 1 ? parts.join(' ') : `${channel} ${parts[0]}`, ...names])];
+  }
+
+  /** Lời có mốc từng từ của LRCLIB (trường lyricsfile, YAML do máy chủ sinh với thụt lề cố định). */
+  function parseLyricsfile(raw) {
+    const unquote = (v) => {
+      if (v.startsWith('"')) { try { return JSON.parse(v); } catch (_) { return v.slice(1, -1); } }
+      return v.startsWith("'") ? v.slice(1, -1).replace(/''/g, "'") : v;
+    };
+    const lines = [];
+    let line = null;
+    let word = null;
+    for (const row of String(raw || '').split(/\r?\n/)) {
+      const [, indent, key, value] = /^(- | {2}- | {2}| {4})(text|start_ms|end_ms): ?(.*)$/.exec(row) || [];
+      if (!key) { if (/^\S/.test(row) && !row.startsWith('-')) line = null; continue; }
+      if (indent === '- ' && key === 'text') { line = { t: NaN, text: tidy(unquote(value)), words: [], sung: '' }; lines.push(line); word = null; }
+      else if (!line) continue;
+      else if (indent === '  - ' && key === 'text') word = unquote(value);
+      else if (indent === '    ' && key === 'start_ms' && word != null) {
+        line.words.push([value / 1000, Math.min(line.text.length, line.sung.length)]);
+        line.sung += word;
+      } else if (indent === '  ' && key === 'start_ms') line.t = value / 1000;
+      else if (indent === '  ' && key === 'end_ms') line.end = value / 1000;
+    }
+    return lines.filter((l) => l.text && Number.isFinite(l.t)).map(({ sung, words, ...l }) => (words.length ? { ...l, words } : l));
+  }
+
+  /**
+   * Tìm độ lệch giữa lời và tiếng hát (MV hay có đoạn mở đầu) bằng phụ đề tự động: mỗi cụm 3 từ trùng nhau bỏ một phiếu cho
+   * hiệu thời gian của nó; lời đúng bài thì phiếu dồn về một chỗ. Trả { shift, share } (share: phần số câu khớp).
+   */
+  function align(lines, heard) {
+    const at = new Map();
+    const words = heard.flatMap((l) => {
+      const marks = l.words || [[l.t, 0]];
+      return marks.flatMap(([t, from], i) => fold(l.text.slice(from, marks[i + 1]?.[1])).split(' ').filter(Boolean).map((w) => [w, t]));
+    });
+    words.forEach(([w, t], i) => {
+      if (i + 2 >= words.length) return;
+      const key = `${w} ${words[i + 1][0]} ${words[i + 2][0]}`;
+      at.set(key, [...(at.get(key) || []), t]);
+    });
+    const votes = lines.flatMap((l, n) => (at.get(fold(l.text).split(' ').slice(0, 3).join(' ')) || []).map((t) => ({ n, d: t - l.t })))
+      .sort((x, y) => x.d - y.d);
+    let best = [];
+    for (let i = 0, j = 0; j < votes.length; j += 1) {
+      while (votes[j].d - votes[i].d > 1.2) i += 1;
+      if (j - i >= best.length) best = votes.slice(i, j + 1);
+    }
+    const hits = new Set(best.map((v) => v.n)).size;
+    return { shift: best.length ? best[best.length >> 1].d : 0, share: hits >= 4 ? hits / lines.length : 0 };
+  }
+
+  const shiftLines = (lines, by) => lines.map((l) => ({
+    ...l, t: Math.max(0, l.t + by), ...(l.end && { end: l.end + by }), ...(l.words && { words: l.words.map(([t, c]) => [t + by, c]) }),
+  }));
+
+  /** Chọn bản hợp nhất trong kết quả LRCLIB. heard: phụ đề tự động của chính video này, nếu có. */
+  function pickLrc(list, { title, author, duration, vietnamese, heard = [] }) {
+    const page = ` ${fold(`${title} ${author}`)} `;
+    const onPage = (s) => !!fold(s) && page.includes(` ${fold(s)} `);
+    const found = (Array.isArray(list) ? list : [])
+      .filter((x) => x && onPage(noBrackets(x.trackName)))
+      .map((x) => {
+        const words = parseLyricsfile(x.lyricsfile);
+        const lines = words.some((l) => l.words) ? words : parseLrc(x.syncedLyrics);
+        return {
+          lines, plain: x.plainLyrics, drift: Math.abs(x.duration - duration), ...align(lines, heard),
+          artist: onPage(x.artistName) || String(x.artistName).split(/,|&|;|\bx\b|\bfeat\b|\bft\b/i).some(onPage),
+          marked: !vietnamese || isVietnamese(x.plainLyrics || x.syncedLyrics) ? 0 : 1, // bản gõ không dấu xếp sau
+          perWord: lines.some((l) => l.words) ? 0 : 1,
+        };
+      });
+    const result = (lines, synced) => ({ source: 'lrclib', synced, lines });
+    const [sure] = found.filter((x) => x.share >= 0.15)
+      .sort((a, b) => a.marked - b.marked || Math.round((b.share - a.share) * 5) || a.perWord - b.perWord || b.share - a.share);
+    if (sure) return result(Math.abs(sure.shift) > 0.7 ? shiftLines(sure.lines, sure.shift) : sure.lines, true);
+    const near = found.filter((x) => x.artist && x.drift <= LRC_MAX_DRIFT)
+      .sort((a, b) => a.marked - b.marked || Math.round(a.drift / 2) - Math.round(b.drift / 2) || a.perWord - b.perWord || a.drift - b.drift);
+    const timed = near.find((x) => x.lines.length);
+    if (timed) return result(timed.lines, true);
+    // Khác bản thu thì mốc thời gian sai nhưng chữ vẫn đúng: hiện lời không chạy.
+    const text = near.find((x) => x.plain) || found.filter((x) => x.artist && x.plain).sort((a, b) => a.marked - b.marked)[0];
+    return text ? result(text.plain.split(/\r?\n/).map((s) => ({ t: 0, text: tidy(s) })), false) : null;
+  }
+
+  async function fromLrclib(info, duration, vietnamese, heard) {
+    if (!(duration <= SONG_MAX)) return null; // kể cả phát trực tiếp (Infinity)
+    let all = [];
+    let best = null;
+    for (const q of searchQueries(info.title, info.author)) {
+      const url = new URL('https://lrclib.net/api/search');
+      url.searchParams.set('q', q);
+      const res = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(12000) });
+      if (!res.ok) { if (best) return best; throw new Error(`LRCLIB ${res.status}`); } // 429: hỏi quá nhanh
+      all = all.concat(await res.json());
+      best = pickLrc(all, { ...info, duration, vietnamese, heard });
+      if (best?.synced) return best;
+    }
+    return best;
+  }
+
+  async function fromCaptions(id, track, bridge) {
+    const lines = parseJson3(await bridge('captions', { id, track }));
+    return lines.length ? { source: track.kind === 'asr' ? 'auto' : 'captions', synced: true, lines } : null;
+  }
+
+  const seconds = (s) => s.trim().split(':').reduce((a, b) => a * 60 + Number(b), 0);
+
+  /** Mở bảng "Bản chép lời" (ẩn bằng CSS), đọc rồi đóng lại. */
+  async function fromTranscript(id) {
+    const SEG = 'transcript-segment-view-model, ytd-transcript-segment-renderer';
+    const button = document.querySelector('ytd-video-description-transcript-section-renderer button');
+    if (!button) return null;
+    const root = document.documentElement;
+    const y = window.scrollY;
+    const alreadyOpen = document.querySelector(SEG)?.checkVisibility();
+    root.classList.add('ytx-grab-transcript');
+    try {
+      if (!alreadyOpen) button.click();
+      let segs = [];
+      for (let i = 0; i < 25; i += 1) {
+        await new Promise((r) => setTimeout(r, 200));
+        const now = [...document.querySelectorAll(SEG)];
+        if (now.length && now.length === segs.length) break; // danh sách đã nạp xong
+        segs = now;
+      }
+      if (YTX.getVideoId() !== id) return null;
+      const lines = segs.map((el) => {
+        const time = el.querySelector('.ytwTranscriptSegmentViewModelTimestamp, .segment-timestamp');
+        const body = el.querySelector('.ytAttributedStringHost, .segment-text');
+        return { t: seconds(time?.textContent || ''), text: tidy(body?.textContent) };
+      }).filter((l) => l.text && Number.isFinite(l.t));
+      return lines.length ? { source: 'transcript', synced: true, lines } : null;
+    } finally {
+      if (!alreadyOpen) {
+        document.querySelector(SEG)?.closest('ytd-engagement-panel-section-list-renderer')
+          ?.querySelector('#visibility-button button')?.click();
+        window.scrollTo(0, y);
+      }
+      root.classList.remove('ytx-grab-transcript');
+    }
+  }
+
+  /** Lấy lời theo thứ tự ưu tiên. onlyLrclib: người dùng bấm "Tìm trên LRCLIB". */
+  async function load({ id, info, duration, bridge, lrclib, onlyLrclib }) {
+    const attempt = (fn) => fn().catch(() => null); // một nguồn lỗi thì thử nguồn kế
+    const base = (t) => t.lang.split('-')[0];
+    const auto = info.tracks.find((t) => t.kind === 'asr');
+    const manual = info.tracks.filter((t) => t.kind !== 'asr');
+    // Tên bài có dấu tiếng Việt thì tin tên bài: YouTube có khi nhận nhầm tiếng hát (vd. tiếng Tây Ban Nha).
+    const lang = isVietnamese(`${info.title} ${info.author}`) ? 'vi' : auto && base(auto);
+    const own = manual.find((t) => base(t) === (lang || 'vi')) || (!lang && manual[0]);
+    const spoken = auto && base(auto) === lang ? auto : null;
+    const hear = () => attempt(async () => spoken && fromCaptions(id, spoken, bridge));
+    const search = async (heard) => fromLrclib(info, duration, lang === 'vi', heard?.lines);
+
+    if (onlyLrclib) return search(await hear());
+    if (own) {
+      const res = await attempt(() => fromCaptions(id, own, bridge));
+      if (res) return res;
+    }
+    const heard = await hear();
+    const found = lrclib && info.kind !== 'podcast' ? await attempt(() => search(heard)) : null;
+    if (found?.synced) return found;
+    return heard || (info.tracks.length && await attempt(() => fromTranscript(id))) || found
+      || (manual[0] && manual[0] !== own ? attempt(() => fromCaptions(id, manual[0], bridge)) : null); // cùng lắm mới dùng bản dịch
+  }
+
+  YTX.lyrics = { load, progress, parseJson3, parseLrc, parseLyricsfile, searchQueries, align, pickLrc };
+})();

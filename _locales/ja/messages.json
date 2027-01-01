@@ -2032,5 +2032,134 @@
   },
   "chk_suggest_note_x": {
     "message": "X (Twitter): タイトル、説明、画像は上の og:* タグから取得されます"
+  },
+  "act_toggle_vinyl": {
+    "message": "レコードモード"
+  },
+  "yt_btn_vinyl": {
+    "message": "レコードモード (Alt+Shift+M)"
+  },
+  "yt_btn_vinyl_exit": {
+    "message": "レコードモードを終了 (Alt+Shift+M)"
+  },
+  "yt_toast_vinyl_on": {
+    "message": "レコードモード: オン"
+  },
+  "yt_toast_vinyl_off": {
+    "message": "レコードモード: オフ"
+  },
+  "yt_vinyl_tab_now": {
+    "message": "再生中"
+  },
+  "yt_vinyl_tab_lyrics": {
+    "message": "歌詞"
+  },
+  "yt_vinyl_tab_chapters": {
+    "message": "チャプター"
+  },
+  "yt_vinyl_tab_queue": {
+    "message": "キュー"
+  },
+  "yt_vinyl_seek": {
+    "message": "トーンアームをドラッグしてシーク"
+  },
+  "yt_vinyl_play": {
+    "message": "再生"
+  },
+  "yt_vinyl_pause": {
+    "message": "一時停止"
+  },
+  "yt_vinyl_prev": {
+    "message": "前へ"
+  },
+  "yt_vinyl_next": {
+    "message": "次へ"
+  },
+  "yt_vinyl_speed": {
+    "message": "速度"
+  },
+  "yt_vinyl_sleep": {
+    "message": "スリープタイマー"
+  },
+  "yt_vinyl_sleep_off": {
+    "message": "オフ"
+  },
+  "yt_vinyl_sleep_end": {
+    "message": "曲の終わり"
+  },
+  "yt_vinyl_sleep_min": {
+    "message": "$1 分"
+  },
+  "yt_vinyl_sleep_done": {
+    "message": "スリープタイマー: 停止しました"
+  },
+  "yt_vinyl_saver": {
+    "message": "動画を 144p に下げる"
+  },
+  "yt_vinyl_lyrics_loading": {
+    "message": "歌詞を検索中…"
+  },
+  "yt_vinyl_lyrics_none": {
+    "message": "この動画の歌詞が見つかりません。"
+  },
+  "yt_vinyl_lyrics_error": {
+    "message": "LRCLIB に接続できません。後でもう一度お試しください。"
+  },
+  "yt_vinyl_lyrics_source": {
+    "message": "出典: $1"
+  },
+  "yt_vinyl_src_captions": {
+    "message": "YouTube 字幕"
+  },
+  "yt_vinyl_src_auto": {
+    "message": "YouTube 自動字幕"
+  },
+  "yt_vinyl_lyrics_find": {
+    "message": "LRCLIB で検索"
+  },
+  "yt_vinyl_lyrics_find_title": {
+    "message": "動画のタイトルとチャンネル名を lrclib.net に送信します。"
+  },
+  "yt_vinyl_chapters_none": {
+    "message": "この動画にチャプターはありません。"
+  },
+  "yt_vinyl_queue_none": {
+    "message": "キューは空です。"
+  },
+  "popup_set_smooth": {
+    "message": "カクつくときに解像度を自動で下げる（YouTube）"
+  },
+  "yt_toast_smooth": {
+    "message": "カクつきを検出: $1 に下げました"
+  },
+  "popup_set_vinyl_auto": {
+    "message": "音楽とポッドキャストで自動的にオン"
+  },
+  "popup_set_lrclib": {
+    "message": "LRCLIB で歌詞を検索"
+  },
+  "yt_vinyl_fill": {
+    "message": "画面いっぱいに表示"
+  },
+  "yt_vinyl_fill_exit": {
+    "message": "全画面表示を終了"
+  },
+  "yt_vinyl_next_up": {
+    "message": "次に再生"
+  },
+  "yt_vinyl_shuffle": {
+    "message": "シャッフル"
+  },
+  "yt_vinyl_repeat": {
+    "message": "リピート"
+  },
+  "yt_vinyl_volume": {
+    "message": "音量"
+  },
+  "yt_vinyl_exit": {
+    "message": "動画に戻る"
+  },
+  "yt_vinyl_position": {
+    "message": "再生位置"
   }
 }

@@ -2032,5 +2032,134 @@
   },
   "chk_suggest_note_x": {
     "message": "X (Twitter) : titre, description et image proviennent des balises og:* ci-dessus"
+  },
+  "act_toggle_vinyl": {
+    "message": "Mode vinyle"
+  },
+  "yt_btn_vinyl": {
+    "message": "Mode vinyle (Alt+Shift+M)"
+  },
+  "yt_btn_vinyl_exit": {
+    "message": "Quitter le mode vinyle (Alt+Shift+M)"
+  },
+  "yt_toast_vinyl_on": {
+    "message": "Mode vinyle activé"
+  },
+  "yt_toast_vinyl_off": {
+    "message": "Mode vinyle désactivé"
+  },
+  "yt_vinyl_tab_now": {
+    "message": "En lecture"
+  },
+  "yt_vinyl_tab_lyrics": {
+    "message": "Paroles"
+  },
+  "yt_vinyl_tab_chapters": {
+    "message": "Chapitres"
+  },
+  "yt_vinyl_tab_queue": {
+    "message": "File d’attente"
+  },
+  "yt_vinyl_seek": {
+    "message": "Faites glisser le bras pour vous déplacer"
+  },
+  "yt_vinyl_play": {
+    "message": "Lecture"
+  },
+  "yt_vinyl_pause": {
+    "message": "Pause"
+  },
+  "yt_vinyl_prev": {
+    "message": "Précédent"
+  },
+  "yt_vinyl_next": {
+    "message": "Suivant"
+  },
+  "yt_vinyl_speed": {
+    "message": "Vitesse"
+  },
+  "yt_vinyl_sleep": {
+    "message": "Minuterie"
+  },
+  "yt_vinyl_sleep_off": {
+    "message": "Désactivée"
+  },
+  "yt_vinyl_sleep_end": {
+    "message": "Fin du titre"
+  },
+  "yt_vinyl_sleep_min": {
+    "message": "$1 min"
+  },
+  "yt_vinyl_sleep_done": {
+    "message": "Minuterie : lecture en pause"
+  },
+  "yt_vinyl_saver": {
+    "message": "Réduire la vidéo à 144p"
+  },
+  "yt_vinyl_lyrics_loading": {
+    "message": "Recherche des paroles…"
+  },
+  "yt_vinyl_lyrics_none": {
+    "message": "Aucune parole trouvée pour cette vidéo."
+  },
+  "yt_vinyl_lyrics_error": {
+    "message": "LRCLIB est injoignable. Réessayez plus tard."
+  },
+  "yt_vinyl_lyrics_source": {
+    "message": "Source : $1"
+  },
+  "yt_vinyl_src_captions": {
+    "message": "sous-titres YouTube"
+  },
+  "yt_vinyl_src_auto": {
+    "message": "sous-titres automatiques YouTube"
+  },
+  "yt_vinyl_lyrics_find": {
+    "message": "Chercher sur LRCLIB"
+  },
+  "yt_vinyl_lyrics_find_title": {
+    "message": "Envoie le titre de la vidéo et le nom de la chaîne à lrclib.net."
+  },
+  "yt_vinyl_chapters_none": {
+    "message": "Cette vidéo n’a pas de chapitres."
+  },
+  "yt_vinyl_queue_none": {
+    "message": "La file d’attente est vide."
+  },
+  "popup_set_smooth": {
+    "message": "Baisser la résolution si la vidéo saccade (YouTube)"
+  },
+  "yt_toast_smooth": {
+    "message": "Vidéo saccadée : réduite à $1"
+  },
+  "popup_set_vinyl_auto": {
+    "message": "Activer pour la musique et les podcasts"
+  },
+  "popup_set_lrclib": {
+    "message": "Chercher les paroles sur LRCLIB"
+  },
+  "yt_vinyl_fill": {
+    "message": "Remplir l’écran"
+  },
+  "yt_vinyl_fill_exit": {
+    "message": "Quitter le plein écran"
+  },
+  "yt_vinyl_next_up": {
+    "message": "À suivre"
+  },
+  "yt_vinyl_shuffle": {
+    "message": "Lecture aléatoire"
+  },
+  "yt_vinyl_repeat": {
+    "message": "Répéter"
+  },
+  "yt_vinyl_volume": {
+    "message": "Volume"
+  },
+  "yt_vinyl_exit": {
+    "message": "Retour à la vidéo"
+  },
+  "yt_vinyl_position": {
+    "message": "Position de lecture"
   }
 }
