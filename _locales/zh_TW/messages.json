@@ -2156,6 +2156,15 @@
   "popup_set_vinyl_auto": {
     "message": "音樂和 Podcast 自動開啟"
   },
+  "popup_set_language": {
+    "message": "語言 (Language)"
+  },
+  "popup_set_language_auto": {
+    "message": "跟隨 Chrome"
+  },
+  "popup_set_language_reload": {
+    "message": "重新載入已開啟的 YouTube 分頁，即可切換播放器的語言。"
+  },
   "popup_set_lrclib": {
     "message": "在 LRCLIB 尋找歌詞"
   },

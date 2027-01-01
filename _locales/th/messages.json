@@ -2156,6 +2156,15 @@
   "popup_set_vinyl_auto": {
     "message": "เปิดกับเพลงและพอดแคสต์"
   },
+  "popup_set_language": {
+    "message": "ภาษา (Language)"
+  },
+  "popup_set_language_auto": {
+    "message": "ตาม Chrome"
+  },
+  "popup_set_language_reload": {
+    "message": "โหลดแท็บ YouTube ที่เปิดอยู่ใหม่เพื่อเปลี่ยนภาษาของตัวเล่น"
+  },
   "popup_set_lrclib": {
     "message": "ค้นหาเนื้อเพลงใน LRCLIB"
   },

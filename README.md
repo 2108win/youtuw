@@ -205,13 +205,13 @@ src/content/             Chạy trong trang YouTube (thứ tự nạp theo manif
 - **YouTube là ứng dụng một trang**: dùng sự kiện `yt-navigate-finish` và kiểm tra định kỳ 1 giây để gắn lại
   nút khi YouTube dựng lại thanh điều khiển.
 - Không dùng `innerHTML` (YouTube bật Trusted Types); tạo phần tử bằng `YTX.h()` và `createIcon()`.
-- **Đa ngôn ngữ**: dùng `chrome.i18n`, giao diện theo ngôn ngữ của Chrome; ngôn ngữ chưa có bản dịch dùng tiếng Anh
-  (`default_locale`). Chuỗi nằm ở `_locales/<ngôn ngữ>/messages.json`; trong mã gọi `t('khoá', …)`, số đếm có danh từ
+- **Đa ngôn ngữ**: dùng `chrome.i18n`, giao diện theo ngôn ngữ của Chrome hoặc ngôn ngữ chọn ở thẻ Cài đặt; ngôn ngữ chưa có bản dịch dùng tiếng Anh
+  (`default_locale`). Chuỗi nằm ở `_locales/<ngôn ngữ>/messages.json`; trong mã gọi `t('khoá', …)` (thử: `node tools/i18n-test.mjs`), số đếm có danh từ
   dùng `tn('khoá', n)` (cần `khoá_one` / `khoá_other`), HTML dùng `data-i18n="khoá"` (và `data-i18n-title`,
   `data-i18n-aria-label`…). Khoá chỉ gồm `a-z0-9_`, viết nguyên trong mã (không ghép chuỗi), khoá của phần chỉ có ở
   bản đầy đủ bắt đầu bằng `full_` (bản Store tự xoá). Thêm chuỗi mới: thêm khoá vào **mọi** thư mục ngôn ngữ, rồi chạy
   `node tools/i18n-check.mjs` (báo khoá thiếu, ngôn ngữ thiếu khoá, sai `$1…$9`). Trang offscreen không có
-  `chrome.i18n` nên trả mã lỗi để service worker dịch. Thêm ngôn ngữ: chép `_locales/en` sang thư mục mới
+  `chrome.i18n` nên trả mã lỗi để service worker dịch. Thêm ngôn ngữ: thêm mã vào `LOCALES` trong `src/shared/i18n.js`, chép `_locales/en` sang thư mục mới
   (vd. `_locales/it`), dịch `message`, đặt `locale_code` (vd. `it`).
 - **Tải video**: popup / trình phát → service worker → `chrome.runtime.connectNative('com.cinematools.downloader')`
   → `host.bat` → `host.py` (gọi thẳng thư viện `yt_dlp`). Mỗi lượt tải là một tiến trình riêng, gửi tiến độ liên tục; huỷ hoặc

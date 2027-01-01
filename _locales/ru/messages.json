@@ -2156,6 +2156,15 @@
   "popup_set_vinyl_auto": {
     "message": "Включать для музыки и подкастов"
   },
+  "popup_set_language": {
+    "message": "Язык (Language)"
+  },
+  "popup_set_language_auto": {
+    "message": "Как в Chrome"
+  },
+  "popup_set_language_reload": {
+    "message": "Перезагрузите открытые вкладки YouTube, чтобы сменить язык плеера."
+  },
   "popup_set_lrclib": {
     "message": "Искать тексты в LRCLIB"
   },

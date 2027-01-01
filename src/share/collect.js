@@ -19,7 +19,7 @@
    * Đọc thẻ meta / link / title của một tài liệu. Hàm phải tự đủ (không dùng biến bên ngoài) vì còn được
    * chrome.scripting chép sang chạy trong tab. Không tham số = tài liệu của tab.
    */
-  function extractHead(doc) {
+  function extractHead(doc, invalid) {
     const inTab = !doc;
     doc = doc || document;
     const cut = (s, n) => String(s == null ? '' : s).trim().slice(0, n);
@@ -58,10 +58,7 @@
         };
         walk(data, 0);
       } catch (_) {
-        // Hàm còn chạy trong tab (không có YTX_I18N) nên gọi thẳng chrome.i18n (có ở cả trang extension lẫn tab).
-        let bad = '';
-        try { bad = chrome.i18n.getMessage('share_jsonld_invalid'); } catch (_e) { /* không có chrome.i18n */ }
-        jsonLd.push(bad || '(invalid JSON)');
+        jsonLd.push(invalid); // câu đã dịch, truyền vào vì hàm còn chạy trong tab (không có YTX_I18N)
       }
     }
     const h1s = [...doc.querySelectorAll('h1')];
@@ -179,7 +176,7 @@
     const { text, charset } = decodeHtml(r.bytes, r.contentType);
     // DOMParser không chạy script, không tải ảnh: chỉ dùng để đọc chữ và thuộc tính.
     const doc = new DOMParser().parseFromString(text, 'text/html');
-    return { ...result, charset, isHtml: /html|xml/.test(r.contentType) || /<html|<head|<meta/i.test(text.slice(0, 2000)), head: extractHead(doc) };
+    return { ...result, charset, isHtml: /html|xml/.test(r.contentType) || /<html|<head|<meta/i.test(text.slice(0, 2000)), head: extractHead(doc, L.t('share_jsonld_invalid')) };
   }
 
   /** Nhận diện định dạng ảnh qua vài byte đầu. */

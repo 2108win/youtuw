@@ -2156,6 +2156,15 @@
   "popup_set_vinyl_auto": {
     "message": "Müzik ve podcast’lerde aç"
   },
+  "popup_set_language": {
+    "message": "Dil (Language)"
+  },
+  "popup_set_language_auto": {
+    "message": "Chrome ile aynı"
+  },
+  "popup_set_language_reload": {
+    "message": "Oynatıcının dilini değiştirmek için açık YouTube sekmelerini yenileyin."
+  },
   "popup_set_lrclib": {
     "message": "Sözleri LRCLIB’de ara"
   },

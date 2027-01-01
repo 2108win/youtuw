@@ -957,3 +957,5 @@ select.full { margin-bottom: 6px; }
 }
 
 #muteOthers { padding: 0; }
+
+.toggle select { flex: none; width: auto; max-width: 62%; }

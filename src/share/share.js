@@ -104,7 +104,7 @@
 
   async function readTabHead() {
     try {
-      const [r] = await chrome.scripting.executeScript({ target: { tabId }, func: C.extractHead });
+      const [r] = await chrome.scripting.executeScript({ target: { tabId }, func: C.extractHead, args: [null, globalThis.YTX_I18N.t('share_jsonld_invalid')] });
       return (r && r.result) || null;
     } catch (_) {
       return null;

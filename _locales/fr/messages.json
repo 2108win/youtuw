@@ -2156,6 +2156,15 @@
   "popup_set_vinyl_auto": {
     "message": "Activer pour la musique et les podcasts"
   },
+  "popup_set_language": {
+    "message": "Langue (Language)"
+  },
+  "popup_set_language_auto": {
+    "message": "Comme Chrome"
+  },
+  "popup_set_language_reload": {
+    "message": "Rechargez les onglets YouTube ouverts pour changer la langue du lecteur."
+  },
   "popup_set_lrclib": {
     "message": "Chercher les paroles sur LRCLIB"
   },

@@ -2156,6 +2156,15 @@
   "popup_set_vinyl_auto": {
     "message": "Aktifkan untuk musik dan podcast"
   },
+  "popup_set_language": {
+    "message": "Bahasa (Language)"
+  },
+  "popup_set_language_auto": {
+    "message": "Sama seperti Chrome"
+  },
+  "popup_set_language_reload": {
+    "message": "Muat ulang tab YouTube yang terbuka untuk mengganti bahasa pemutar."
+  },
   "popup_set_lrclib": {
     "message": "Cari lirik di LRCLIB"
   },

@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const { DEFAULTS, LABELS, SHORTCUTS, createIcon } = globalThis.YTX_SHARED;
-  const { t, apply } = globalThis.YTX_I18N;
+  const { t, apply, LOCALES, setLang } = globalThis.YTX_I18N;
   const $ = (id) => document.getElementById(id);
 
   let settings = { ...DEFAULTS };
@@ -119,6 +119,24 @@
       save();
     });
   }
+  // Tên mỗi ngôn ngữ viết bằng chính thứ tiếng đó, để ai cũng nhận ra tiếng của mình.
+  const nameOf = (code) => {
+    const tag = { zh_CN: 'zh-Hans', zh_TW: 'zh-Hant' }[code] || code.replace('_', '-');
+    const name = new Intl.DisplayNames([tag], { type: 'language' }).of(tag);
+    return name[0].toLocaleUpperCase(tag) + name.slice(1);
+  };
+  $('language').append(new Option(t('popup_set_language_auto'), ''), ...LOCALES.map((code) => new Option(nameOf(code), code)));
+  $('language').value = globalThis.YTX_LANG?.code || '';
+  $('language').addEventListener('change', async (e) => {
+    await setLang(e.target.value);
+    sessionStorage.setItem('ytx-lang-changed', '1');
+    location.reload();
+  });
+  if (sessionStorage.getItem('ytx-lang-changed')) {
+    sessionStorage.removeItem('ytx-lang-changed');
+    $('languageNote').hidden = false;
+  }
+
   $('editShortcuts').addEventListener('click', () => {
     chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
     window.close();

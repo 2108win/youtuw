@@ -51,6 +51,8 @@ const dollars = (msg) => [...new Set((msg.replace(/\$\$/g, '').match(/\$[1-9]/g)
 const LOCALES = join(ROOT, '_locales');
 const locales = existsSync(LOCALES) ? readdirSync(LOCALES).filter((d) => existsSync(join(LOCALES, d, 'messages.json'))) : [];
 const messages = {};
+const listed = (/LOCALES = \[(.*?)\]/.exec(readFileSync(join(ROOT, 'src/shared/i18n.js'), 'utf8'))?.[1].match(/\w+/g) || []).sort();
+if (listed.join() !== [...locales].sort().join()) errors.push('src/shared/i18n.js: LOCALES không khớp các thư mục trong _locales/');
 for (const loc of locales) {
   try {
     messages[loc] = readJson(join(LOCALES, loc, 'messages.json'));

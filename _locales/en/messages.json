@@ -2875,6 +2875,18 @@
     "message": "Turn on for music and podcasts",
     "description": "Vinyl (record player) mode on the YouTube player"
   },
+  "popup_set_language": {
+    "message": "Language",
+    "description": "Extension popup, Settings tab: language picker"
+  },
+  "popup_set_language_auto": {
+    "message": "Same as Chrome",
+    "description": "Extension popup, Settings tab: language picker"
+  },
+  "popup_set_language_reload": {
+    "message": "Reload open YouTube tabs to change the player’s language.",
+    "description": "Extension popup, Settings tab: language picker"
+  },
   "popup_set_lrclib": {
     "message": "Find lyrics on LRCLIB",
     "description": "Vinyl (record player) mode on the YouTube player"

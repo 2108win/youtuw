@@ -770,6 +770,7 @@ function shotBadge(text) {
 
 async function runShot(tab, mode) {
   const tabId = tab.id;
+  await globalThis.YTX_I18N.inject({ tabId });
   await chrome.scripting.executeScript({ target: { tabId }, files: ['src/shared/i18n.js', 'src/page/shot.js'] });
   let rect = null;
   if (mode === 'region') {
@@ -847,7 +848,7 @@ function shotFrame({ id, index }) {
 // ---- Phím tắt toàn cục: cửa sổ nổi (Alt+P), chụp cả trang (Alt+S) --------------------------------
 chrome.commands.onCommand.addListener((command, tab) => {
   if (command === 'capture-page' && tab && isWebUrl(tab.url)) {
-    startShot({ tabId: tab.id, mode: 'full' });
+    globalThis.YTX_I18N.ready.then(() => startShot({ tabId: tab.id, mode: 'full' }));
     return;
   }
   if (command !== 'toggle-pip' || !tab || !isWebUrl(tab.url)) return;
@@ -898,13 +899,19 @@ const CONTENT_SCRIPT_TYPES = new Set([
 ]);
 const EXTENSION_ORIGIN = chrome.runtime.getURL('');
 
+// Bản mới có thể thêm câu chữ: lưu lại bản dịch của ngôn ngữ người dùng đã chọn.
+chrome.runtime.onInstalled.addListener(async () => {
+  const { lang } = await chrome.storage.local.get('lang');
+  if (lang) await globalThis.YTX_I18N.setLang(lang.code);
+});
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg || typeof msg.type !== 'string' || sender.id !== chrome.runtime.id) return undefined;
   const fromExtensionPage = !sender.tab || (sender.url || '').startsWith(EXTENSION_ORIGIN);
   if (!fromExtensionPage && !CONTENT_SCRIPT_TYPES.has(msg.type)) return undefined;
   const handler = HANDLERS[msg.type];
   if (!handler) return undefined;
-  Promise.resolve()
+  globalThis.YTX_I18N.ready
     .then(() => handler(msg, sender))
     .then(sendResponse, (err) => sendResponse({ ok: false, error: String((err && err.message) || err) }));
   return true;

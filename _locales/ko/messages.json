@@ -2156,6 +2156,15 @@
   "popup_set_vinyl_auto": {
     "message": "음악과 팟캐스트에서 자동으로 켜기"
   },
+  "popup_set_language": {
+    "message": "언어 (Language)"
+  },
+  "popup_set_language_auto": {
+    "message": "Chrome과 동일"
+  },
+  "popup_set_language_reload": {
+    "message": "열려 있는 YouTube 탭을 새로고침하면 플레이어 언어도 바뀝니다."
+  },
   "popup_set_lrclib": {
     "message": "LRCLIB에서 가사 찾기"
   },

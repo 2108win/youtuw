@@ -2156,6 +2156,15 @@
   "popup_set_vinyl_auto": {
     "message": "音楽とポッドキャストで自動的にオン"
   },
+  "popup_set_language": {
+    "message": "言語 (Language)"
+  },
+  "popup_set_language_auto": {
+    "message": "Chrome と同じ"
+  },
+  "popup_set_language_reload": {
+    "message": "開いている YouTube タブを再読み込みすると、プレーヤーの言語も変わります。"
+  },
   "popup_set_lrclib": {
     "message": "LRCLIB で歌詞を検索"
   },

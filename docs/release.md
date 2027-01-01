@@ -1,5 +1,13 @@
 # Phát hành Chrome Web Store – Cinema Tools
 
+## Bản 1.6.1 – chọn ngôn ngữ trong Cài đặt (01/01/2027, GitHub Release v1.6.1; chưa gửi Chrome Web Store)
+
+Ô **Ngôn ngữ (Language)** ở đầu thẻ Cài đặt: 14 ngôn ngữ hoặc theo Chrome. **Không thêm quyền mới.** `src/shared/i18n.js` nạp ở `document_start`.
+Tên extension và tên phím tắt trong Chrome vẫn theo ngôn ngữ của Chrome. Gói này thay gói Store 1.6.0 (chưa gửi), gồm mọi thứ của 1.6.0.
+
+- `dist/cinema-tools-store-v1.6.1.zip`: 68 tệp, 16 968 193 byte, SHA-256 `75cc6131e9b953886f60758190a01001433c902265851e86287d4f6e2266b95f`
+- `dist/cinema-tools-full-v1.6.1.zip`: 74 tệp, 17 051 381 byte, SHA-256 `bbc9b6409f89ac3f05ae24a311d92636cf7de285a87ea63f6b0bd8a37f908786`
+
 ## Bản 1.6.0 – karaoke AI, tự sang bản nhạc, chọn nguồn lời (01/01/2027, GitHub Release v1.6.0; chưa gửi Chrome Web Store)
 
 **Không thêm quyền mới.** `web_accessible_resources` thêm `src/page/karaoke-worklet.js` và `models/vocals.bin` cho youtube.com.
@@ -149,7 +157,7 @@ lượng từng tab, chụp màn hình, lưu ảnh, xem trước chia sẻ.
 **Mô tả chi tiết**:
 
 ```text
-Cinema Tools giúp xem video trong Chrome thoải mái hơn. Không tài khoản, không quảng cáo, không thu thập dữ liệu, mã nguồn mở. Mọi thứ chạy ngay trên máy bạn, trừ tìm lời bài hát: khi bạn mở bảng Lời của Đĩa than, tên video và tên kênh được gửi tới lrclib.net (tắt được ở Cài đặt); và khi bật Đĩa than, mã video, tên bài và ca sĩ được gửi tới chính YouTube để tìm bản chỉ có nhạc.
+Cinema Tools giúp xem video trong Chrome thoải mái hơn. Không tài khoản, không quảng cáo, không thu thập dữ liệu, mã nguồn mở. Mọi thứ chạy ngay trên máy bạn, trừ tìm lời bài hát: khi bạn mở bảng Lời của Đĩa than, tên video và tên kênh được gửi tới lrclib.net (tắt được ở Cài đặt); và khi bật Đĩa than, mã video, tên bài và ca sĩ được gửi tới chính YouTube để tìm bản chỉ có nhạc. Có 14 ngôn ngữ, chọn trong Cài đặt.
 
 TRÊN YOUTUBE
 • Xoay & lật video: lật ngang (soi gương), lật dọc, xoay 90° / 180°. Video tự vừa khung, kể cả ở chế độ rạp và toàn màn hình.
@@ -157,6 +165,10 @@ TRÊN YOUTUBE
 • Đèn nền quanh video: màu mép video loang ra mềm mại khi tắt đèn, ở Rạp phim và toàn màn hình; đổi màu chậm, không nhấp nháy.
 • Rạp phim: trình phát tràn kín cửa sổ trình duyệt.
 • Phóng to & cắt viền: tự dò và cắt viền đen, lấp đầy khung, cắt 21:9 / 4:3, phóng 100–500% và kéo chuột để di chuyển.
+• Đĩa than: biến trình phát thành máy nghe nhạc với bìa và đĩa than xoay, kéo cần kim để tua, hàng đợi, trộn bài, hẹn giờ tắt. Mở MV thì tự sang bản chỉ có nhạc của bài đó nếu có.
+• Lời bài hát chạy theo nhạc: từ phụ đề của video hoặc LRCLIB, tự chọn được nguồn.
+• Karaoke: hạ giọng hát, giữ nhạc nền, xử lý ngay trên máy.
+• Chống giật: video bị khựng thì tự hạ chất lượng từng nấc, mượt lại thì nâng lên.
 • Chụp khung hình đang phát ở độ phân giải gốc.
 • Nút ngay trên trình phát và phím tắt Alt + Shift + L / C / H / V / E / R / A / + / − / 0 / S / P.
 
@@ -188,7 +200,7 @@ Picture-in-Picture, per-tab volume, screenshots, share preview.
 **Mô tả chi tiết**:
 
 ```text
-Cinema Tools makes watching video in Chrome more comfortable. No account, no ads, no data collection, open source. Everything runs on your device except lyrics search: when you open the Lyrics panel in vinyl mode, the video title and channel name are sent to lrclib.net (you can turn this off in Settings); and while vinyl mode is on, the video ID, song title and artist are sent to YouTube itself to find the audio-only version. Available in 14 languages.
+Cinema Tools makes watching video in Chrome more comfortable. No account, no ads, no data collection, open source. Everything runs on your device except lyrics search: when you open the Lyrics panel in vinyl mode, the video title and channel name are sent to lrclib.net (you can turn this off in Settings); and while vinyl mode is on, the video ID, song title and artist are sent to YouTube itself to find the audio-only version. Available in 14 languages; pick yours in Settings.
 
 ON YOUTUBE
 • Rotate & flip: mirror horizontally, flip vertically, rotate 90° / 180°. The video always fits the frame, including theater mode and full screen.
@@ -196,6 +208,10 @@ ON YOUTUBE
 • Ambient glow: the colors at the edges of the video spread softly around the player in lights-off, Cinema mode and full screen; colors change slowly, without flicker.
 • Cinema mode: the player fills the whole browser window.
 • Zoom & crop: auto-detect and crop black bars, fill the frame, crop to 21:9 / 4:3, zoom 100–500% and drag to pan.
+• Vinyl mode: turns the player into a record player with a spinning disc and sleeve; drag the tonearm to seek, with queue, shuffle and sleep timer. Opening a music video switches to the audio-only version of the same song when there is one.
+• Lyrics in time with the music, from the video's captions or LRCLIB; you can pick the source.
+• Karaoke: lowers the vocals and keeps the music, processed on your device.
+• Smooth playback: lowers the quality step by step when a video stutters, then raises it again.
 • Capture the current frame at full resolution.
 • Buttons right on the player, plus shortcuts Alt + Shift + L / C / H / V / E / R / A / + / − / 0 / S / P.
 
@@ -231,7 +247,7 @@ hơn khi item đã có lịch sử tốt.
 **Single purpose**:
 
 > Cinema Tools improves watching video in Chrome: YouTube player tools (rotate, flip, zoom/crop, lights-off with
-> ambient light, cinema mode), Picture-in-Picture and per-tab volume for video on any site, and saving still images of
+> ambient light, cinema mode, and a vinyl music mode with synced lyrics and karaoke), Picture-in-Picture and per-tab volume for video on any site, and saving still images of
 > what you are viewing (current video frame, page screenshot, images on the page). It also previews how the page you
 > are viewing will look when its link is shared (title, description and image cards on social networks and search).
 > It does not download video or audio. All processing happens locally, except lyrics search, which sends the video title and channel name to lrclib.net when the user opens the Lyrics panel (can be turned off), and the vinyl mode song lookup, which asks youtube.com itself (video ID, title, artist; no cookies).
@@ -249,7 +265,7 @@ hơn khi item đã có lịch sử tốt.
 | `tabCapture` | Only when the user raises the current tab's volume above 100%: captures that tab's audio and plays it back amplified. Audio is never recorded, stored or transmitted. |
 | `activeTab` | Temporary access to the current tab when the user opens the popup or presses Alt+P / Alt+S, for screenshots, Picture-in-Picture and the volume boost (tabCapture stream ID). |
 | Host `<all_urls>` | The per-tab volume mixer lists and controls every tab that is playing audio, not only the active one, including media in embedded frames, so it must inject the bundled volume script into those tabs. Image saving reads the selected images from their own hosts (often CDNs on other domains). The share preview, only when the user clicks "Check this page" (or types an address into the report page), re-fetches that page's URL once, without cookies, plus the share image and favicon the page declares from whatever server hosts them, to show what social-network crawlers see. Images at private-network addresses are not fetched for public pages. All processing stays on the device. |
-| Content script `youtube.com` | Adds the player tools (rotate/flip, zoom, lights-off, ambient light, cinema mode, Picture-in-Picture button) to the YouTube watch page. |
+| Content script `youtube.com` | Adds the player tools (rotate/flip, zoom, lights-off, ambient light, cinema mode, Picture-in-Picture button) and the vinyl music mode (synced lyrics, karaoke, sleep timer) to the YouTube watch page. A small script in the page's main world calls the player's own functions (video info, captions, quality, volume). Vinyl mode asks youtube.com for the audio-only version of the playing song, and lyrics search sends the video title and channel name to lrclib.net when the Lyrics panel is open (can be turned off). |
 
 **Remote code**: No, I am not using remote code (mọi JS nằm trong gói).
 
@@ -265,12 +281,13 @@ Tích cả 3 cam kết: không bán dữ liệu cho bên thứ ba, không dùng/
 ## Ghi chú cho người duyệt (Test instructions)
 
 ```text
-No account or login is needed. All features are local except lyrics search (YouTube vinyl mode, Lyrics panel), which sends the video title and channel name to https://lrclib.net; it is on by default and can be turned off in Settings, and the vinyl mode song lookup, which asks youtube.com itself for the audio-only version. Karaoke runs a bundled model file (models/vocals.bin, data only) on the device with WebGPU; no remote code. This extension does not download video or audio. The UI follows Chrome's language (English by default; 14 languages included).
+No account or login is needed. All features are local except lyrics search (YouTube vinyl mode, Lyrics panel), which sends the video title and channel name to https://lrclib.net; it is on by default and can be turned off in Settings, and the vinyl mode song lookup, which asks youtube.com itself for the audio-only version. Karaoke runs a bundled model file (models/vocals.bin, data only) on the device with WebGPU; no remote code. This extension does not download video or audio. The UI follows Chrome's language; another of the 14 languages can be picked in Settings (gear icon).
 1. Open https://www.youtube.com/watch?v=aqz-KE-bpKQ (Big Buck Bunny, CC-BY). New buttons appear in the player's control bar: Picture-in-Picture, Rotate/flip & zoom, Lights off, Cinema mode.
 2. Click the bulb button (or Alt+Shift+L) to dim the page with ambient glow; Esc to undo.
 3. Click the toolbar icon. Tabs: Video (rotate/flip/zoom/crop), Audio (per-tab volume; drag above 100% on the current tab to boost), Images (images on the page + current video frame), Tools (screenshots: full page, visible area, region; share preview). The gear icon opens Settings.
 4. Alt+P opens Picture-in-Picture for the playing video on any site; Alt+S captures the full page.
 5. On any web page, click the toolbar icon → Tools → "Check this page". A report tab opens with approximate previews of the page's link card on social networks and in search results, a score and suggested meta tags. The address box at the top of the report checks another URL. Not available in incognito windows.
+6. Vinyl mode: open https://www.youtube.com/watch?v=dQw4w9WgXcQ and press Alt+Shift+M (or the record button in the player). After a few seconds it switches to the audio-only version of the song; the button under the artist name returns to the video. Open the Lyrics tab for synced lyrics; the microphone button at the bottom right lowers the vocals (karaoke).
 ```
 
 ## Cập nhật & quay lui

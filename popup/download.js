@@ -594,6 +594,7 @@
     empty.hidden = false;
     try {
       const target = { tabId: state.tab.id };
+      await globalThis.YTX_I18N.inject(target);
       await chrome.scripting.executeScript({ target, files: ['src/shared/i18n.js', 'src/page/agent.js'] });
       const [r] = await chrome.scripting.executeScript({
         target, func: () => globalThis.__CT_AGENT && globalThis.__CT_AGENT.scan(),

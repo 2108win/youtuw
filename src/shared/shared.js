@@ -384,6 +384,7 @@
    */
   async function pipInTab(tabId) {
     const run = async (allFrames, runner) => {
+      globalThis.YTX_I18N.inject({ tabId, allFrames });
       const results = await chrome.scripting.executeScript({
         target: { tabId, allFrames }, files: ['src/shared/i18n.js', 'src/page/pip.js', runner],
       });

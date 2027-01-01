@@ -2156,6 +2156,15 @@
   "popup_set_vinyl_auto": {
     "message": "Tự bật với Nhạc & Podcast"
   },
+  "popup_set_language": {
+    "message": "Ngôn ngữ (Language)"
+  },
+  "popup_set_language_auto": {
+    "message": "Theo Chrome"
+  },
+  "popup_set_language_reload": {
+    "message": "Tải lại tab YouTube đang mở để đổi chữ trên trình phát."
+  },
   "popup_set_lrclib": {
     "message": "Tìm lời trên LRCLIB"
   },
