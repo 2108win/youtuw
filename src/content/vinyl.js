@@ -632,19 +632,20 @@
 
   /** Chạy ngay khi bài bắt đầu, không chờ mở bảng Lời. */
   async function loadLyrics() {
-    if (!info || adPlaying()) return; // tick() gọi lại khi đủ thông tin
+    if (!info) return; // tick() gọi lại khi đủ thông tin
+    // Đang quảng cáo thì chưa đọc được phụ đề của video: lấy tạm nguồn khác, hết quảng cáo tick() tải lại.
+    const early = adPlaying() && info.tracks.length > 0;
     const turn = (asked += 1);
-    lyrics = { state: 'loading' };
-    renderLyrics();
+    if (!lyrics?.lines) { lyrics = { state: 'loading' }; renderLyrics(); } else lyrics.early = false;
     let next;
     try {
-      const found = await YTX.lyrics.load({ id, info, duration: length(), bridge: ask, lrclib: YTX.settings.lrclib, from });
+      const found = await YTX.lyrics.load({ id, info: early ? { ...info, tracks: [] } : info, duration: info.length || length() || Infinity, bridge: ask, lrclib: YTX.settings.lrclib, from });
       next = { state: 'ready', ...found };
     } catch (_) {
       next = { state: 'error' };
     }
     if (turn !== asked) return; // đã sang bài khác hoặc chọn nguồn khác
-    lyrics = next;
+    lyrics = { ...next, early };
     renderLyrics();
     if (!calm.matches && tab === 'lyrics') ui.panels.lyrics.animate({ opacity: [0, 1] }, { duration: 260, easing: 'ease-out' });
   }
@@ -865,9 +866,12 @@
       const next = nextUp();
       if (next?.v) askSong(next.v);
     }
-    // Sắp sang bản nhạc thì đừng đụng tới phụ đề, trừ khi người dùng đang chờ ở bảng Lời.
-    const staying = !songMode || info?.kind === 'podcast' || (answers.has(id) && (!song || previous === song.id));
-    if (!lyrics && (staying || tab === 'lyrics')) loadLyrics();
+    // Sắp sang bản nhạc thì đừng đụng tới phụ đề, trừ khi người dùng đang chờ ở bảng Lời. Tạm dừng hay quảng cáo thì vẫn tải lời.
+    const held = adPlaying() || YTX.getVideo()?.paused;
+    if (info && info.kind !== 'podcast' && held) askSong(id);
+    const deciding = song ? previous !== song.id : song === undefined && !held;
+    const staying = !songMode || info?.kind === 'podcast' || (answers.has(id) && !deciding);
+    if ((!lyrics || (lyrics.early && !adPlaying())) && (staying || tab === 'lyrics')) loadLyrics();
     const v = YTX.getVideo();
     if (v && singing && !v.paused) karaoke(true);
     paint();

@@ -43,9 +43,10 @@ và công cụ tải video / âm thanh / ảnh trên mọi trang web:
     video đề xuất nếu không có).
     Thẻ Chương và Hàng đợi chỉ hiện khi có nội dung.
   - Lời ưu tiên phụ đề do người đăng làm, đúng tiếng hát (tên bài tiếng Việt thì lấy bản tiếng Việt, không lấy bản dịch). Không có thì lấy lời
-    có mốc giờ trên YouTube Music, rồi mới tìm trên [LRCLIB](https://lrclib.net) (gửi tên video và tên kênh tới lrclib.net; bật sẵn, tắt ở thẻ **Cài đặt**). Lời được tải sẵn ngay khi bài bắt đầu. Nút **Nguồn lời**
+    có mốc giờ trên YouTube Music, rồi tới [LRCLIB](https://lrclib.net) (gửi tên video và tên kênh tới lrclib.net; bật sẵn, tắt ở thẻ **Cài đặt**). Lời được tải sẵn ngay khi bài bắt đầu. Nút **Nguồn lời**
     ở góc dưới phải để tự chọn phụ đề nào, YouTube Music hoặc LRCLIB cho bài đang nghe. Lời YouTube Music và LRCLIB được đối chiếu với phụ đề tự động để khớp cả MV có đoạn
-    mở đầu, và chạy theo từng từ nếu nguồn có.
+    mở đầu, và nguồn nào cũng chạy theo từng từ:
+    mượn mốc từng từ của LRCLIB hoặc phụ đề tự động khi khớp câu, không có thì ước theo số âm tiết.
   - **Nghe bản nhạc**: đang xem MV mà bấm bật Đĩa than thì tìm đúng bài đó trên YouTube Music; nếu có bản chỉ có nhạc (không đoạn phim, không tiếng chen)
     thì tự chuyển sang bản đó. Nút **Về video gốc** dưới tên ca sĩ để quay lại MV.
   - **Karaoke** (nút micro ở góc dưới phải của bảng Lời): lúc đầu hạ giọng hát còn một nửa để dễ hát theo, kéo thanh chỉnh để bỏ hẳn hoặc trả lại (mức đã chỉnh được nhớ); rời bảng Lời là tự tắt. Giọng được tách bằng mô hình AI

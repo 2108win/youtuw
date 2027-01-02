@@ -1,6 +1,6 @@
 # Chính sách quyền riêng tư – Cinema Tools
 
-*Có hiệu lực từ: 08/11/2026 · Cập nhật: 01/01/2027 (thêm Đĩa than và tìm lời trên LRCLIB) · English version below*
+*Có hiệu lực từ: 08/11/2026 · Cập nhật: 02/01/2027 (thêm Đĩa than và tìm lời trên LRCLIB) · English version below*
 
 Cinema Tools là extension Chrome mã nguồn mở (https://github.com/2108win/youtuw). Nhà phát triển **không thu thập,
 không nhận và không bán** bất kỳ dữ liệu nào của bạn. Chỉ một tính năng gửi dữ liệu tới bên thứ ba: tìm lời bài hát trên LRCLIB khi bạn
@@ -36,8 +36,8 @@ Lưu ý:
 - Kết quả chỉ hiện trên máy, không lưu lại, không gửi tới bên nào khác. Liên kết tới công cụ kiểm tra của Facebook /
   LinkedIn / Google trong trang báo cáo chỉ mở khi bạn tự bấm (khi đó địa chỉ trang được gửi tới công cụ bạn chọn).
 
-Khi chế độ **Đĩa than** đang bật, lời được tải sẵn cho bài đang phát. Nếu YouTube không có phụ đề do người đăng làm đúng tiếng hát, cũng không có lời khớp giờ trên YouTube Music, thì extension gửi **tên
-video và tên kênh** YouTube tới dịch vụ lời bài hát https://lrclib.net để tìm lời. Yêu cầu không kèm cookie hay địa chỉ trang; như mọi
+Khi chế độ **Đĩa than** đang bật, lời được tải sẵn cho bài đang phát. Để tìm lời và mốc giờ từng từ, extension gửi **tên
+video và tên kênh** YouTube tới dịch vụ lời bài hát https://lrclib.net. Yêu cầu không kèm cookie hay địa chỉ trang; như mọi
 yêu cầu mạng, máy chủ đó thấy địa chỉ IP của bạn. Việc này áp dụng cho mọi video không phải podcast
 phát trong lúc Đĩa than bật; không bật Đĩa than thì không gửi gì. Tính năng **bật sẵn**; tắt bằng công tắc "Tìm lời trên LRCLIB"
 ở thẻ Cài đặt. Khi đã tắt, extension chỉ gửi khi bạn chọn **LRCLIB** ở nút Nguồn lời, cho video đang phát. Lời tìm được không lưu lại.
@@ -66,7 +66,7 @@ Câu hỏi hoặc báo lỗi: https://github.com/2108win/youtuw/issues
 
 # Privacy Policy – Cinema Tools
 
-*Effective: 8 November 2026 · Updated: 1 January 2027 (added vinyl mode and LRCLIB lyrics search)*
+*Effective: 8 November 2026 · Updated: 2 January 2027 (added vinyl mode and LRCLIB lyrics search)*
 
 Cinema Tools is an open-source Chrome extension (https://github.com/2108win/youtuw). The developer **does not
 collect, receive or sell** any user data. One feature sends data to a third party: lyrics search on LRCLIB while you use
@@ -104,7 +104,7 @@ servers, e.g. a CDN). Notes:
   LinkedIn / Google checking tools in the report open only when you click them (the page URL is then sent to the tool
   you chose).
 
-While **vinyl mode** is on, lyrics are loaded ahead for the playing video. If YouTube has neither uploader-made captions in the sung language nor timed lyrics on YouTube Music, the extension sends the YouTube **video title and channel name** to the lyrics service https://lrclib.net. The request carries no cookies or page URL;
+While **vinyl mode** is on, lyrics are loaded ahead for the playing video. To find lyrics and word timing, the extension sends the YouTube **video title and channel name** to the lyrics service https://lrclib.net. The request carries no cookies or page URL;
 as with any network request, that server sees your IP address. This applies to every non-podcast video played
 while vinyl mode is on; nothing is sent if you do not turn it on. The feature is **on by default**; turn it off with "Find lyrics
 on LRCLIB" in Settings. Once off, data is sent only when you pick **LRCLIB** from the Lyrics source button, for the current video only.

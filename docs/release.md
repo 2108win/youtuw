@@ -1,5 +1,14 @@
 # Phát hành Chrome Web Store – Cinema Tools
 
+## Bản 1.6.3 – mọi nguồn lời chạy từng từ (02/01/2027, GitHub Release v1.6.3; chưa gửi Chrome Web Store)
+
+YouTube Music vẫn ưu tiên, nhưng chỉ có mốc từng câu: mượn mốc từng từ của LRCLIB hoặc phụ đề tự động khi khớp câu (`perWord` trong `lyrics.js`), không có thì ước theo âm tiết.
+Đo 12 bài: 8 bài mượn được mốc thật cho hầu hết các câu (406/614 câu); phần ước lệch giữa 0,25 giây so với mốc thật (sáng đều cả câu như trước: 0,6 giây). **Không thêm quyền mới.**
+LRCLIB nay được hỏi cho mọi bài khi Đĩa than bật (không chỉ khi YouTube thiếu lời). Hỏi dồn dập thì LRCLIB chặn bớt; khi đó tự dùng cách ước. Lời tải sẵn cả khi video tạm dừng hoặc đang quảng cáo.
+
+- `dist/cinema-tools-store-v1.6.3.zip`: 67 tệp, 16 976 771 byte, SHA-256 `5bc409f9334f39b2c58df6e6ff6289aeb50959f8d67768e68175151427d33f28`
+- `dist/cinema-tools-full-v1.6.3.zip`: 73 tệp, 17 060 106 byte, SHA-256 `cb1c31aa67e53fe7d88a19308c4a4151568a4851f6a4e727b3d0ead513aa416b`
+
 ## Bản 1.6.2 – Đĩa than mượt hơn, lời YouTube Music, nhớ chế độ (02/01/2027, GitHub Release v1.6.2; chưa gửi Chrome Web Store)
 
 Hết khựng khi đổi thẻ Đĩa than, tắt đèn; Đĩa than hiện / ẩn dần; vào / ra Rạp phim đi chung chuyển cảnh với YouTube. **Không thêm quyền mới.**
@@ -17,7 +26,7 @@ Bỏ công tắc "Tự bật với Nhạc & Podcast": Đĩa than nhớ lần b�
 - `dist/cinema-tools-store-v1.6.2.zip`: 67 tệp, 16 975 172 byte, SHA-256 `d66c6b0ef788a527487ee8511136301d707cbe3d17c9f55afb3b4f1217dd53c6`
 - `dist/cinema-tools-full-v1.6.2.zip`: 73 tệp, 17 058 533 byte, SHA-256 `1b0e464a29c4d20ab3fe83ebf1d1eb9225c22f9957294e886cee903194c39bf1`
 
-## Bản 1.6.1 – chọn ngôn ngữ trong Cài đặt (01/01/2027, GitHub Release v1.6.1; chưa gửi Chrome Web Store)
+## Bản 1.6.1 – chọn ngôn ngữ trong Cài đặt (01/01/2027, GitHub Release v1.6.1; đang công khai trên Chrome Web Store, kiểm 02/01/2027)
 
 Ô **Ngôn ngữ (Language)** ở đầu thẻ Cài đặt: 14 ngôn ngữ hoặc theo Chrome. **Không thêm quyền mới.** `src/shared/i18n.js` nạp ở `document_start`.
 Tên extension và tên phím tắt trong Chrome vẫn theo ngôn ngữ của Chrome. Gói này thay gói Store 1.6.0 (chưa gửi), gồm mọi thứ của 1.6.0.
@@ -102,7 +111,7 @@ trang ngoài); trang báo cáo trên màn hình hẹp chỉ xem qua ở 800 px.
 | ZIP + SHA-256 | ✅ Xem "Gói phát hành" |
 | Tải lên Developer Dashboard | ✅ Item ID `dijncihikjgbogahcbllbpldalnfkdfg` (Dashboard cảnh báo duyệt kỹ vì `<all_urls>`; chọn gửi luôn) |
 | Gửi duyệt (Submit for review) | ✅ Theo người dùng báo ngày 08/11/2026 (chưa xem trực tiếp trạng thái trên Dashboard) |
-| Được duyệt / công khai trên Store | ⏳ Chưa. Ngày 08/11/2026, https://chromewebstore.google.com/detail/dijncihikjgbogahcbllbpldalnfkdfg chuyển sang `/detail/empty-title/…`, tức chưa có listing công khai |
+| Được duyệt / công khai trên Store | ✅ Bản 1.6.1 công khai (kiểm 02/01/2027). Trước đó, ngày 08/11/2026, https://chromewebstore.google.com/detail/dijncihikjgbogahcbllbpldalnfkdfg chuyển sang `/detail/empty-title/…`, tức chưa có listing công khai |
 
 ## Các bước gửi (bạn tự làm trong Chrome)
 
@@ -174,7 +183,7 @@ lượng từng tab, chụp màn hình, lưu ảnh, xem trước chia sẻ.
 **Mô tả chi tiết**:
 
 ```text
-Cinema Tools giúp xem video trong Chrome thoải mái hơn. Không tài khoản, không quảng cáo, không thu thập dữ liệu, mã nguồn mở. Mọi thứ chạy ngay trên máy bạn, trừ tìm lời bài hát: khi bạn bật Đĩa than, tên video và tên kênh được gửi tới lrclib.net (tắt được ở Cài đặt); và khi bật Đĩa than, mã video, tên bài và ca sĩ được gửi tới chính YouTube để tìm bản chỉ có nhạc. Có 14 ngôn ngữ, chọn trong Cài đặt.
+Cinema Tools giúp xem video trong Chrome thoải mái hơn. Không tài khoản, không quảng cáo, không thu thập dữ liệu, mã nguồn mở. Mọi thứ chạy ngay trên máy bạn, trừ tìm lời bài hát: khi bạn bật Đĩa than, tên video và tên kênh được gửi tới lrclib.net (tắt được ở Cài đặt); và khi bật Đĩa than, mã video, tên bài và ca sĩ được gửi tới chính YouTube để tìm bản chỉ có nhạc và lời. Có 14 ngôn ngữ, chọn trong Cài đặt.
 
 TRÊN YOUTUBE
 • Xoay & lật video: lật ngang (soi gương), lật dọc, xoay 90° / 180°. Video tự vừa khung, kể cả ở chế độ rạp và toàn màn hình.
@@ -217,7 +226,7 @@ Picture-in-Picture, per-tab volume, screenshots, share preview.
 **Mô tả chi tiết**:
 
 ```text
-Cinema Tools makes watching video in Chrome more comfortable. No account, no ads, no data collection, open source. Everything runs on your device except lyrics search: while vinyl mode is on, the video title and channel name are sent to lrclib.net (you can turn this off in Settings); and while vinyl mode is on, the video ID, song title and artist are sent to YouTube itself to find the audio-only version. Available in 14 languages; pick yours in Settings.
+Cinema Tools makes watching video in Chrome more comfortable. No account, no ads, no data collection, open source. Everything runs on your device except lyrics search: while vinyl mode is on, the video title and channel name are sent to lrclib.net (you can turn this off in Settings); and while vinyl mode is on, the video ID, song title and artist are sent to YouTube itself to find the audio-only version and its lyrics. Available in 14 languages; pick yours in Settings.
 
 ON YOUTUBE
 • Rotate & flip: mirror horizontally, flip vertically, rotate 90° / 180°. The video always fits the frame, including theater mode and full screen.
@@ -267,7 +276,7 @@ hơn khi item đã có lịch sử tốt.
 > ambient light, cinema mode, and a vinyl music mode with synced lyrics and karaoke), Picture-in-Picture and per-tab volume for video on any site, and saving still images of
 > what you are viewing (current video frame, page screenshot, images on the page). It also previews how the page you
 > are viewing will look when its link is shared (title, description and image cards on social networks and search).
-> It does not download video or audio. All processing happens locally, except lyrics search, which sends the video title and channel name to lrclib.net while vinyl mode is on (can be turned off), and the vinyl mode song lookup, which asks youtube.com itself (video ID, title, artist; no cookies).
+> It does not download video or audio. All processing happens locally, except lyrics search, which sends the video title and channel name to lrclib.net while vinyl mode is on (can be turned off), and the vinyl mode song and lyrics lookup, which asks youtube.com itself (video ID, title, artist; no cookies).
 
 (Bản 1.3.0 gửi đoạn trên nhưng không có câu "It also previews…".)
 
@@ -298,7 +307,7 @@ Tích cả 3 cam kết: không bán dữ liệu cho bên thứ ba, không dùng/
 ## Ghi chú cho người duyệt (Test instructions)
 
 ```text
-No account or login is needed. All features are local except lyrics search (YouTube vinyl mode), which sends the video title and channel name to https://lrclib.net; it is on by default and can be turned off in Settings, and the vinyl mode song lookup, which asks youtube.com itself for the audio-only version. Karaoke runs a bundled model file (models/vocals.bin, data only) on the device with WebGPU; no remote code. This extension does not download video or audio. The UI follows Chrome's language; another of the 14 languages can be picked in Settings (gear icon).
+No account or login is needed. All features are local except lyrics search (YouTube vinyl mode), which sends the video title and channel name to https://lrclib.net; it is on by default and can be turned off in Settings, and the vinyl mode song and lyrics lookup, which asks youtube.com itself for the audio-only version and YouTube Music lyrics. Karaoke runs a bundled model file (models/vocals.bin, data only) on the device with WebGPU; no remote code. This extension does not download video or audio. The UI follows Chrome's language; another of the 14 languages can be picked in Settings (gear icon).
 1. Open https://www.youtube.com/watch?v=aqz-KE-bpKQ (Big Buck Bunny, CC-BY). New buttons appear in the player's control bar: Picture-in-Picture, Rotate/flip & zoom, Lights off, Cinema mode.
 2. Click the bulb button (or Alt+Shift+L) to dim the page with ambient glow; Esc to undo.
 3. Click the toolbar icon. Tabs: Video (rotate/flip/zoom/crop), Audio (per-tab volume; drag above 100% on the current tab to boost), Images (images on the page + current video frame), Tools (screenshots: full page, visible area, region; share preview). The gear icon opens Settings.

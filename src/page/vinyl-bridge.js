@@ -103,6 +103,7 @@
       return {
         title: d.title,
         author: d.author,
+        length: Number(d.lengthSeconds) || 0,
         cover: d.thumbnail?.thumbnails?.at(-1)?.url || '',
         sleeve: sleeveImages(next, id),
         kind: podcast ? 'podcast' : category === 'Music' ? 'music' : null,

@@ -1,6 +1,6 @@
 /*
  * Lời bài hát đồng bộ cho chế độ Đĩa than. Mỗi nguồn trả { source, synced, lines: [{ t, text, end?, words? }] } hoặc null
- * (end: lúc hát xong câu; words: [[giây, số ký tự đã hát trước đó]] nếu nguồn có mốc từng từ):
+ * (load() cho mọi câu có mốc từng từ, xem perWord; end: lúc hát xong câu; words: [[giây, số ký tự đã hát trước đó]] nếu nguồn có mốc từng từ):
  *   1. phụ đề do người đăng làm, đúng tiếng hát   2. YouTube Music   3. LRCLIB (chỉ khi người dùng đã bật)
  *   4. phụ đề tự động   5. bảng "Bản chép lời" của YouTube (khi YouTube không trả tệp phụ đề)
  */
@@ -163,7 +163,7 @@
     return { shift: best.length ? best[best.length >> 1].d : 0, share: hits >= 4 ? hits / lines.length : 0 };
   }
 
-  const shiftLines = (lines, by) => lines.map((l) => ({
+  const shiftAll = (lines, by) => lines.map((l) => ({
     ...l, t: Math.max(0, l.t + by), ...(l.end && { end: l.end + by }), ...(l.words && { words: l.words.map(([t, c]) => [t + by, c]) }),
   }));
 
@@ -186,7 +186,7 @@
     const result = (lines, synced) => ({ source: 'lrclib', synced, lines });
     const [sure] = found.filter((x) => x.share >= 0.15)
       .sort((a, b) => a.marked - b.marked || Math.round((b.share - a.share) * 5) || a.perWord - b.perWord || b.share - a.share);
-    if (sure) return result(Math.abs(sure.shift) > 0.7 ? shiftLines(sure.lines, sure.shift) : sure.lines, true);
+    if (sure) return result(Math.abs(sure.shift) > 0.7 ? shiftAll(sure.lines, sure.shift) : sure.lines, true);
     const near = found.filter((x) => x.artist && x.drift <= LRC_MAX_DRIFT)
       .sort((a, b) => a.marked - b.marked || Math.round(a.drift / 2) - Math.round(b.drift / 2) || a.perWord - b.perWord || a.drift - b.drift);
     const timed = near.find((x) => x.lines.length);
@@ -196,21 +196,77 @@
     return text ? result(text.plain.split(/\r?\n/).map((s) => ({ t: 0, text: clean(s) })).filter((l, i, all) => l.text || all[i - 1]?.text), false) : null;
   }
 
+  /** Mọi từ kèm giây bắt đầu, từ những câu có mốc từng từ. */
+  const spokenWords = (lines) => lines.flatMap((l) => (l.words || []).flatMap(([t, from], i) => (
+    fold(l.text.slice(from, l.words[i + 1]?.[1])).split(' ').filter(Boolean).map((word) => ({ word, t })))));
+
+  /** Các cặp [i, j] của dãy từ chung dài nhất giữa a và b. */
+  function common(a, b) {
+    const best = Array.from({ length: a.length + 1 }, () => new Uint16Array(b.length + 1));
+    for (let i = a.length - 1; i >= 0; i -= 1) {
+      for (let j = b.length - 1; j >= 0; j -= 1) best[i][j] = a[i] === b[j] ? best[i + 1][j + 1] + 1 : Math.max(best[i + 1][j], best[i][j + 1]);
+    }
+    const pairs = [];
+    for (let i = 0, j = 0; i < a.length && j < b.length;) {
+      if (a[i] === b[j]) { pairs.push([i, j]); i += 1; j += 1; } else if (best[i + 1][j] >= best[i][j + 1]) i += 1; else j += 1;
+    }
+    return pairs;
+  }
+
+  const syllables = (word) => Math.max(1, (word.match(/[aeiouy]+/g) || []).length);
+  /** Tốc độ hát ước chừng của bài (giây mỗi âm tiết): câu thường nối nhau gần kín, trừ lúc ngân và nghỉ. */
+  function pace(lines) {
+    const all = lines.slice(0, -1).map((l, i) => (lines[i + 1].t - l.t) / fold(l.text).split(' ').reduce((n, w) => n + syllables(w), 0))
+      .filter((x) => x > 0).sort((a, b) => a - b);
+    return Math.min(0.5, Math.max(0.15, (all[all.length >> 1] || 0.4) * 0.72));
+  }
+
+  /**
+   * Cho mọi câu chạy từng từ: mượn mốc của cùng câu đó ở nguồn khác (donors: các bộ câu có mốc từng từ, có thể lệch giờ),
+   * không có thì ước theo số âm tiết.
+   */
+  function perWord(lines, donors = []) {
+    const pools = donors.map((d) => ({ d, ...align(d, lines) })).filter((x) => x.share >= 0.15)
+      .sort((a, b) => b.share - a.share).map((x) => spokenWords(shiftAll(x.d, x.shift)));
+    const beat = pace(lines);
+    return lines.map((line, n) => {
+      const parts = [...line.text.matchAll(/\S+/g)].map((m) => ({ at: m.index, word: fold(m[0]) })).filter((x) => x.word);
+      if (line.words || !parts.length) return line;
+      const until = Math.min(lines[n + 1]?.t ?? Infinity, line.end ?? Infinity);
+      for (const pool of pools) {
+        const near = pool.filter((w) => w.t > line.t - 1 && w.t < Math.min(until, line.t + 20) + 0.3);
+        const pairs = common(parts.map((p) => p.word), near.map((w) => w.word));
+        if (pairs.length < parts.length * 0.6) continue;
+        const words = pairs.map(([i, j]) => [near[j].t, parts[i].at]);
+        if (pairs[0][0]) words.unshift([Math.min(line.t, words[0][0]), 0]); else words[0][1] = 0;
+        return { ...line, t: words[0][0], end: Math.min(until, words.at(-1)[0] + 1.2), words };
+      }
+      const sizes = parts.map((p) => syllables(p.word));
+      const total = sizes.reduce((a, b) => a + b, 0);
+      const span = Math.min(until - line.t, total * beat);
+      let sung = 0;
+      const words = parts.map((p, i) => { const t = line.t + (span * sung) / total; sung += sizes[i]; return [t, i ? p.at : 0]; });
+      return { ...line, end: line.t + span, words };
+    });
+  }
+
   async function fromLrclib(info, duration, vietnamese, heard) {
-    if (!(duration <= SONG_MAX)) return null; // kể cả phát trực tiếp (Infinity)
+    if (!(duration <= SONG_MAX)) return { best: null, donors: [] }; // kể cả phát trực tiếp (Infinity)
     let all = [];
     let best = null;
     for (const q of searchQueries(info.title, info.author)) {
       const url = new URL('https://lrclib.net/api/search');
       url.searchParams.set('q', q);
       const res = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(12000) });
-      if (!res.ok) { if (best) return best; throw new Error(`LRCLIB ${res.status}`); } // 429: hỏi quá nhanh
+      if (!res.ok) { if (best) break; throw new Error(`LRCLIB ${res.status}`); } // 429: hỏi quá nhanh
       // Dưới 60 ký tự là bản gửi đùa hoặc gửi thiếu, không phải lời cả bài.
       all = all.concat((await res.json()).filter((x) => (x.plainLyrics || x.syncedLyrics || x.lyricsfile || '').length > 60));
       best = pickLrc(all, { ...info, duration, vietnamese, heard });
-      if (best?.synced) return best;
+      if (best?.synced) break;
     }
-    return best;
+    const page = ` ${fold(`${info.title} ${info.author}`)} `;
+    const donors = all.filter((x) => page.includes(` ${fold(noBrackets(x.trackName))} `)).map((x) => parseLyricsfile(x.lyricsfile)).filter((x) => x.some((l) => l.words));
+    return { best, donors };
   }
 
   /** Lời trên YouTube Music. Mốc giờ tính theo bản chỉ có nhạc: MV thì phải khớp với phụ đề tự động, không khớp được thì chỉ hiện chữ. */
@@ -222,7 +278,7 @@
     const timed = all.filter((l) => l.text && Number.isFinite(l.t));
     if (timed.length && got.song) return result(timed, true);
     const { shift, share } = align(timed, heard);
-    if (share >= 0.15) return result(Math.abs(shift) > 0.7 ? shiftLines(timed, shift) : timed, true);
+    if (share >= 0.15) return result(Math.abs(shift) > 0.7 ? shiftAll(timed, shift) : timed, true);
     return result(all.filter((l, i) => l.text || all[i - 1]?.text).map(({ text }) => ({ t: 0, text })), false);
   }
 
@@ -281,23 +337,49 @@
     const own = manual.find((t) => base(t) === (lang || 'vi')) || (!lang && manual[0]);
     const spoken = auto && base(auto) === lang ? auto : null;
     const hear = () => attempt(async () => spoken && fromCaptions(id, spoken, bridge));
-    const search = async (heard) => fromLrclib(info, duration, lang === 'vi', heard?.lines);
+    let heard = null;
+    let donors = [];
+    const search = async () => {
+      const found = await fromLrclib(info, duration, lang === 'vi', heard?.lines);
+      donors = found.donors;
+      return found.best;
+    };
+    const askLrclib = () => (lrclib && info.kind !== 'podcast' ? attempt(search) : null);
+    const soon = (job) => Promise.race([job, new Promise((r) => { setTimeout(r, 2500); })]); // chỉ để mượn mốc từng từ: không chờ lâu
+    /** LRCLIB cũng giúp canh giờ khi MV không có phụ đề tự động. */
+    const music = async (job) => {
+      const res = await fromMusic(id, bridge, heard?.lines);
+      if (!res) return null;
+      const other = await (res.synced ? soon(job) : job);
+      return !res.synced && other?.synced ? fromMusic(id, bridge, other.lines) : res;
+    };
 
-    if (from === 'lrclib') return search(await hear());
-    if (from === 'music') return fromMusic(id, bridge, (await hear())?.lines);
-    if (from) return fromCaptions(id, info.tracks.find((t) => t.id === from), bridge);
-    if (own) {
-      const res = await attempt(() => fromCaptions(id, own, bridge));
-      if (res) return res;
+    async function choose() {
+      if (from && from !== 'music' && from !== 'lrclib') {
+        const job = askLrclib();
+        const res = await fromCaptions(id, info.tracks.find((t) => t.id === from), bridge);
+        await soon(job);
+        return res;
+      }
+      if (own && !from) {
+        const job = askLrclib();
+        const res = await attempt(() => fromCaptions(id, own, bridge));
+        if (res) { await soon(job); return res; }
+      }
+      heard = await hear();
+      if (from === 'lrclib') return search();
+      const job = askLrclib();
+      if (from === 'music') return music(job);
+      const sung = info.kind !== 'podcast' ? await attempt(() => music(job)) : null;
+      if (sung?.synced) return sung;
+      const found = await job;
+      if (found?.synced) return found;
+      return heard || (info.tracks.length && await attempt(() => fromTranscript(id))) || sung || found
+        || (manual[0] && manual[0] !== own ? attempt(() => fromCaptions(id, manual[0], bridge)) : null); // cùng lắm mới dùng bản dịch
     }
-    const heard = await hear();
-    const music = info.kind !== 'podcast' ? await attempt(() => fromMusic(id, bridge, heard?.lines)) : null;
-    if (music?.synced) return music;
-    const found = lrclib && info.kind !== 'podcast' ? await attempt(() => search(heard)) : null;
-    if (found?.synced) return found;
-    return heard || (info.tracks.length && await attempt(() => fromTranscript(id))) || music || found
-      || (manual[0] && manual[0] !== own ? attempt(() => fromCaptions(id, manual[0], bridge)) : null); // cùng lắm mới dùng bản dịch
+    const res = await choose();
+    return res?.synced ? { ...res, lines: perWord(res.lines, heard ? [...donors, heard.lines] : donors) } : res;
   }
 
-  YTX.lyrics = { load, progress, parseJson3, parseLrc, parseLyricsfile, searchQueries, align, pickLrc, pickSong, seconds, clean };
+  YTX.lyrics = { load, progress, parseJson3, parseLrc, parseLyricsfile, searchQueries, align, perWord, pickLrc, pickSong, seconds, clean };
 })();

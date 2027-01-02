@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 
 globalThis.YTX = {};
 await import('../src/content/lyrics.js');
-const { progress, parseJson3, parseLrc, parseLyricsfile, searchQueries, align, pickLrc, pickSong, load, clean } = globalThis.YTX.lyrics;
+const { progress, parseJson3, parseLrc, parseLyricsfile, searchQueries, align, pickLrc, pickSong, load, clean, perWord } = globalThis.YTX.lyrics;
 
 assert.deepEqual(parseLrc('[ar:X]\n[00:12.50]Một\n[00:05.00][01:05.00]Điệp khúc\n[00:20.00]'), [
   { t: 5, text: 'Điệp khúc' }, { t: 12.5, text: 'Một' }, { t: 65, text: 'Điệp khúc' }]);
@@ -121,4 +121,18 @@ assert.equal(sent, 0);
 globalThis.fetch = async () => ({ ok: true, json: async () => [] });
 const words = await load({ ...plainVideo, bridge: async (cmd) => (cmd === 'lyrics' ? fromApp(false) : '') });
 assert.deepEqual([words.source, words.synced, words.lines[0].text], ['music', false, 'một hai ba bốn']);
+
+// Chạy từng từ: mượn mốc của nguồn khác dù lệch giờ và thiếu một từ; không có thì ước, không vượt sang câu sau.
+const plainLines = sungLines.map((text, i) => ({ t: 10 + i * 5, text }));
+const donor = sungLines.map((text, i) => ({ t: 40 + i * 5, text, words: text.split(' ').map((w, k, all) => [40 + i * 5 + k * 0.7, all.slice(0, k).join(' ').length + (k ? 1 : 0)]) }));
+donor[1] = { ...donor[1], text: 'năm sáu tám', words: [[45, 0], [45.7, 4], [47.1, 8]] };
+const [one1, two2] = perWord(plainLines, [donor]);
+assert.deepEqual(one1.words.map(([t, c]) => [+t.toFixed(1), c]), [[10, 0], [10.7, 4], [11.4, 8], [12.1, 11]]);
+assert.deepEqual(two2.words.map(([t, c]) => [+t.toFixed(1), c]), [[15, 0], [15.7, 4], [17.1, 12]]);
+const guessed = perWord(plainLines);
+guessed.forEach((l, i) => {
+  assert.equal(l.words.length, l.text.split(' ').length);
+  assert.ok(l.words.every(([t], k) => t >= l.t && (!k || t > l.words[k - 1][0]) && t < (plainLines[i + 1]?.t ?? Infinity)));
+});
+assert.ok(own.lines.every((l) => l.words.length > 1));
 console.log('OK: lyrics');
