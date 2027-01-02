@@ -380,6 +380,9 @@
   "popup_set_player_buttons": {
     "message": "Hiện nút trên trình phát"
   },
+  "popup_set_buttons_hint": {
+    "message": "Kéo thả nút ngay trên trình phát để đổi vị trí."
+  },
   "popup_set_shortcuts": {
     "message": "Phím tắt bàn phím"
   },
@@ -2152,9 +2155,6 @@
   },
   "yt_toast_smooth": {
     "message": "Video bị giật: đã hạ xuống $1"
-  },
-  "popup_set_vinyl_auto": {
-    "message": "Tự bật với Nhạc & Podcast"
   },
   "popup_set_language": {
     "message": "Ngôn ngữ (Language)"

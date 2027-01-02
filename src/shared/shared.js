@@ -15,14 +15,16 @@
     glowSize: 50,        // Độ lan đèn nền (0 – 100)
     keepTransform: false, // Giữ xoay/lật/phóng to khi chuyển sang video khác
     playerButtons: true, // Hiện nút trên thanh điều khiển của trình phát
+    buttonOrder: Object.freeze([]),   // Thứ tự nút đã kéo thả (rỗng = mặc định)
+    buttonsHidden: Object.freeze([]), // Nút đã tắt trong Cài đặt
     shortcuts: true,     // Bật phím tắt bàn phím
     // #full-start
     dlCookies: true,     // Tải video: dùng phiên đăng nhập của trình duyệt (trừ YouTube)
     // #full-end
     autoPip: true,       // YouTube: tự mở cửa sổ nổi khi chuyển sang tab khác
     smooth: true,        // YouTube: tự hạ độ phân giải khi video bị giật
-    vinylAuto: false,    // Đĩa than: tự bật với video Nhạc & Podcast
     vinylSaver: true,    // Đĩa than: hạ video xuống 144p
+    vinylVoice: 0.5,     // Karaoke: giọng hát còn lại (0 – 1); mở đầu còn một nửa để dễ hát theo
     vinylRates: Object.freeze({ music: 1, podcast: 1 }), // Đĩa than: tốc độ riêng theo loại
     lrclib: true,        // Đĩa than: tự tìm lời trên lrclib.net (gửi tên video + tên kênh, xem PRIVACY.md)
   });

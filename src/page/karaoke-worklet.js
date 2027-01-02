@@ -1,7 +1,7 @@
 /*
  * Karaoke: hạ giọng hát, chạy trong luồng âm thanh. Mỗi khung được đổi sang phổ tần, trừ bớt phần giọng rồi ghép lại.
  * Hai cách biết đâu là giọng:
- *   - AI: gửi biên độ phổ cho karaoke.js, separator.js trả về tỉ lệ nhạc nền ở từng tần số. Tiếng ra trễ thêm DELAY khung để chờ.
+ *   - AI: gửi biên độ phổ cho karaoke.js, separator.js trả về tỉ lệ nhạc nền ở từng tần số. Tiếng ra trễ thêm `late` khung để chờ.
  *   - Phần giữa (không có mô hình hoặc WebGPU): trái và phải càng giống nhau thì phần chung càng bị trừ. Dưới ~150 Hz và trên
  *     ~10 kHz để nguyên. Nhạc cụ nằm giữa cũng nhỏ theo, bản mono thì chịu.
  */
@@ -9,8 +9,6 @@ const SIZE = 4096;
 const HOP = SIZE / 4;
 const MASK = SIZE - 1;
 const BINS = 1024;  // số tần số mô hình nhìn thấy (tới ~11 kHz)
-const BATCH = 8;    // gom mấy khung mới gửi một lần
-const DELAY = 20;   // khung: 4 nghe trước + 7 gom + 9 dự phòng cho card đồ hoạ và luồng chính bận
 const RING = 32;
 
 const clamp = (x) => Math.min(1, Math.max(0, x));
@@ -51,6 +49,8 @@ class Karaoke extends AudioWorkletProcessor {
     super();
     this.cut = 1;
     this.ai = false;
+    this.size = 8;             // gom mấy khung mới gửi một lần
+    this.late = 20;            // khung: 4 nghe trước + 7 gom + 9 dự phòng cho card đồ hoạ và luồng chính bận
     this.volume = 1;
     this.volumes = [];         // âm lượng trong 5 khung gần nhất: một khung chứa cả tiếng trước và sau lúc vặn
     this.re = new Float32Array(SIZE);
@@ -63,7 +63,7 @@ class Karaoke extends AudioWorkletProcessor {
     this.port.onmessage = ({ data }) => {
       if (data.ratio) { if (data.epoch === this.epoch) this.learn(data); } else {
         const { reset, ...change } = data;
-        Object.assign(this, change); // cut, ai, volume
+        Object.assign(this, change); // cut, ai, size, late, volume
         if (reset != null) this.reset(reset);
       }
     };
@@ -80,7 +80,7 @@ class Karaoke extends AudioWorkletProcessor {
     this.past = [];            // phổ các khung đang chờ ra
     this.ratios = new Array(RING);
     this.ratio = null;         // tỉ lệ đang dùng; khung nào chưa có kết quả thì dùng tạm của khung trước
-    this.batch = new Float32Array(BATCH * BINS * 2);
+    this.batch = new Float32Array(this.size * BINS * 2);
   }
 
   learn({ ratio, first }) {
@@ -89,17 +89,17 @@ class Karaoke extends AudioWorkletProcessor {
     }
   }
 
-  /** Gửi biên độ trái / phải của khung vừa nhận, gom BATCH khung một lần. */
+  /** Gửi biên độ trái / phải của khung vừa nhận, gom `size` khung một lần. */
   listen(re, im, n) {
-    const row = (n % BATCH) * BINS * 2;
+    const row = (n % this.size) * BINS * 2;
     for (let k = 1; k < BINS; k += 1) {
       const m = SIZE - k;
       this.batch[row + k * 2] = Math.hypot(re[k] + re[m], im[k] - im[m]) / 2;
       this.batch[row + k * 2 + 1] = Math.hypot(im[k] + im[m], re[m] - re[k]) / 2;
     }
-    if (n % BATCH < BATCH - 1) return;
+    if (n % this.size < this.size - 1) return;
     this.port.postMessage({ batch: this.batch, end: n + 1, epoch: this.epoch }, [this.batch.buffer]);
-    this.batch = new Float32Array(BATCH * BINS * 2);
+    this.batch = new Float32Array(this.size * BINS * 2);
   }
 
   frame() {
@@ -116,12 +116,12 @@ class Karaoke extends AudioWorkletProcessor {
     if (this.ai) this.listen(re, im, n);
     this.volumes = [...this.volumes, this.volume].slice(-5);
     this.past.push({ re: re.slice(), im: im.slice(), volume: Math.max(...this.volumes) });
-    if (this.past.length <= (this.ai ? DELAY : 0)) return;
+    if (this.past.length <= (this.ai ? this.late : 0)) return;
     const due = this.past.shift();
     ({ re, im } = due);
     if (this.ai) {
-      const found = this.ratios[(n - DELAY) % RING];
-      if (found?.n === n - DELAY) this.ratio = found.of;
+      const found = this.ratios[(n - this.late) % RING];
+      if (found?.n === n - this.late) this.ratio = found.of;
     }
     const ratio = this.ai && this.ratio;
     const high = [1, 1]; // trên 11 kHz mô hình không thấy: theo trung bình của dải ngay dưới

@@ -380,6 +380,9 @@
   "popup_set_player_buttons": {
     "message": "Oynatıcıda düğmeleri göster"
   },
+  "popup_set_buttons_hint": {
+    "message": "Sıralamayı değiştirmek için oynatıcıdaki düğmeleri sürükleyin."
+  },
   "popup_set_shortcuts": {
     "message": "Klavye kısayolları"
   },
@@ -2152,9 +2155,6 @@
   },
   "yt_toast_smooth": {
     "message": "Video takılıyordu: $1 değerine düşürüldü"
-  },
-  "popup_set_vinyl_auto": {
-    "message": "Müzik ve podcast’lerde aç"
   },
   "popup_set_language": {
     "message": "Dil (Language)"

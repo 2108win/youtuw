@@ -33,7 +33,7 @@ và công cụ tải video / âm thanh / ảnh trên mọi trang web:
   hình, đỡ mỏi mắt. Phần viền đen trong khung (chế độ rạp của YouTube) cũng được lấp. Đi theo hướng xoay/lật/phóng to.
 - **Rạp phim**: trình phát tràn kín cửa sổ trình duyệt, viền đen được lấp bằng đèn nền.
 - **Đĩa than** (`Alt+Shift+M`, nút trên trình phát hoặc popup): biến trình phát thành máy nghe nhạc: bìa đĩa, đĩa than xoay,
-  nền là ảnh bìa làm mờ, hào quang thở theo nhạc. **Kéo cần kim** hoặc thanh thời gian để tua (phím mũi tên khi đang chọn),
+  nền là ảnh bìa làm mờ, đứng yên; bìa và đĩa nghiêng nhẹ theo chuột. **Kéo cần kim** hoặc thanh thời gian để tua (phím mũi tên khi đang chọn),
   bấm mặt đĩa để dừng / phát (chạm vùng trống không dừng nhạc). Bìa sau đĩa là ảnh đại diện kênh, hoặc ảnh ghép 4 bài khác khi
   nghe danh sách phát (riêng bảng Lời luôn dùng ảnh của kênh).
   - Có bộ điều khiển riêng (bài trước / sau, trộn bài, lặp lại, âm lượng, tốc độ, hẹn giờ) nên thanh của YouTube ẩn đi, hiện lại khi có
@@ -42,19 +42,19 @@ và công cụ tải video / âm thanh / ảnh trên mọi trang web:
   - Bốn bảng: **Đang phát**, **Lời** (chữ và thanh dọc chạy theo giọng hát, bấm một câu để tua tới), **Chương**, **Hàng đợi** (danh sách phát, hoặc
     video đề xuất nếu không có).
     Thẻ Chương và Hàng đợi chỉ hiện khi có nội dung.
-  - Lời ưu tiên phụ đề do người đăng làm, đúng tiếng hát (tên bài tiếng Việt thì lấy bản tiếng Việt, không lấy bản dịch). Không có thì tự tìm
-    trên [LRCLIB](https://lrclib.net) (gửi tên video và tên kênh tới lrclib.net; bật sẵn, tắt ở thẻ **Cài đặt**). Nút **Nguồn lời**
-    ở góc dưới phải để tự chọn phụ đề nào hoặc LRCLIB cho bài đang nghe. Lời LRCLIB được đối chiếu với phụ đề tự động để khớp cả MV có đoạn
+  - Lời ưu tiên phụ đề do người đăng làm, đúng tiếng hát (tên bài tiếng Việt thì lấy bản tiếng Việt, không lấy bản dịch). Không có thì lấy lời
+    có mốc giờ trên YouTube Music, rồi mới tìm trên [LRCLIB](https://lrclib.net) (gửi tên video và tên kênh tới lrclib.net; bật sẵn, tắt ở thẻ **Cài đặt**). Lời được tải sẵn ngay khi bài bắt đầu. Nút **Nguồn lời**
+    ở góc dưới phải để tự chọn phụ đề nào, YouTube Music hoặc LRCLIB cho bài đang nghe. Lời YouTube Music và LRCLIB được đối chiếu với phụ đề tự động để khớp cả MV có đoạn
     mở đầu, và chạy theo từng từ nếu nguồn có.
-  - **Nghe bản nhạc**: đang xem MV thì tìm đúng bài đó trên YouTube Music; nếu có bản chỉ có nhạc (không đoạn phim, không tiếng chen)
+  - **Nghe bản nhạc**: đang xem MV mà bấm bật Đĩa than thì tìm đúng bài đó trên YouTube Music; nếu có bản chỉ có nhạc (không đoạn phim, không tiếng chen)
     thì tự chuyển sang bản đó. Nút **Về video gốc** dưới tên ca sĩ để quay lại MV.
-  - **Karaoke** (nút micro ở góc dưới phải của bảng Lời): hạ giọng hát, có thanh chỉnh mức giọng còn lại; rời bảng Lời là tự tắt. Giọng được tách bằng mô hình AI
+  - **Karaoke** (nút micro ở góc dưới phải của bảng Lời): lúc đầu hạ giọng hát còn một nửa để dễ hát theo, kéo thanh chỉnh để bỏ hẳn hoặc trả lại (mức đã chỉnh được nhớ); rời bảng Lời là tự tắt. Giọng được tách bằng mô hình AI
     [Spleeter](https://github.com/deezer/spleeter) (Deezer, giấy phép MIT) chạy ngay trên card đồ hoạ của máy, tiếng ra trễ khoảng 0,6 giây
     và chữ đã canh theo. Máy không có WebGPU hoặc chạy không kịp thì chỉ trừ phần tiếng nằm chính giữa: nhạc cụ ở giữa
     (solo, trống lẫy) cũng nhỏ đi, bản thu mono thì không dùng được. Mỗi lần mở trang phải tự bật.
   - **Hẹn giờ tắt** (hết bài này, hoặc 15–60 phút), **hạ video xuống 144p** khi chỉ nghe (âm thanh giữ nguyên; thoát ra thì trả
     lại chất lượng cũ), **tốc độ riêng** cho Nhạc và Podcast (chọn ở bảng Đang phát). Muốn bỏ 144p thì tắt ở thẻ **Cài đặt**. Cả ba chỉ có tác dụng khi Đĩa than bật.
-  - Mặc định bật tay. Bật **Tự bật với Nhạc & Podcast** ở thẻ **Cài đặt** để tự chuyển.
+  - Nhớ lần bấm nút gần nhất (chung cho mọi thẻ trình duyệt): đang bật thì chọn bài nhạc / podcast khác vẫn ở Đĩa than, video thường thì xem bình thường; đã tắt thì mọi video đều mở bình thường.
 - **Chống giật** (bật sẵn, tắt ở thẻ **Cài đặt**): video YouTube rớt khung hình hoặc phải dừng chờ tải thì tự hạ độ phân giải
   từng nấc (thấp nhất 240p); mượt được 2 phút thì thử nâng lại. Tự chọn chất lượng trong menu YouTube thì video đó được để yên.
 - **Phóng to & cắt viền**:
@@ -125,7 +125,7 @@ Video lưu vào thư mục **Tải về** (Downloads) của Windows. Muốn đ�
 
 | Cách | Mô tả |
 | --- | --- |
-| Nút trên trình phát | Các nút mới cạnh nút phụ đề: **Tải về**, **Cửa sổ nổi**, **Xoay, lật & phóng to** (mở bảng chọn), **bóng đèn** (tắt/bật đèn), **Rạp phim**. |
+| Nút trên trình phát | Các nút mới cạnh nút phụ đề: **Tải về**, **Cửa sổ nổi**, **Xoay, lật & phóng to** (mở bảng chọn), **bóng đèn** (tắt/bật đèn), **Rạp phim**, **Đĩa than**. Rê chuột hiện chú thích; **kéo ngang** để đổi chỗ; bật/tắt từng nút ở thẻ Cài đặt. |
 | Popup | Bấm biểu tượng extension: nút **Cửa sổ nổi** và **⚙ Cài đặt** (kèm danh sách phím tắt) ở đầu; thẻ **Video** (tắt đèn, Rạp phim, xoay/lật, phóng to & cắt viền — YouTube), **Âm thanh** (âm lượng từng tab), **Tải về**, **Tiện ích** (chụp màn hình). Trang không phải YouTube thì popup tự mở thẻ Âm thanh. |
 | Nút **Tải về** trên trình phát | Tải nhanh video / MP3 / ảnh bìa / khung hình của video đang xem, xem tiến độ. |
 | Phím tắt | `Alt + Shift +`: `L` tắt/bật đèn · `C` Rạp phim · `M` Đĩa than · `H` lật ngang · `V` lật dọc · `E` xoay trái · `R` xoay phải · `A` tự cắt viền · `+` / `−` phóng to / thu nhỏ · `0` đặt lại tất cả · `S` chụp khung hình · `P` cửa sổ nổi. `Esc`: thoát Rạp phim / bật lại đèn. `Alt+P`: cửa sổ nổi ở mọi trang · `Alt+S`: chụp cả trang (đổi ở `chrome://extensions/shortcuts`). |
@@ -180,9 +180,8 @@ src/content/             Chạy trong trang YouTube (thứ tự nạp theo manif
   ui.js                  Nút trên thanh điều khiển, bảng chọn xoay/lật, thông báo nhanh
   karaoke.js             Karaoke: nối tiếng video qua src/page/karaoke-worklet.js (thử: node tools/karaoke-test.mjs)
   separator.js           Chạy mô hình tách giọng models/vocals.bin bằng WebGPU (tạo lại: tools/spleeter-convert.py)
-  lyrics.js              Lời bài hát: phụ đề YouTube, LRCLIB, bảng Bản chép lời (thử: node tools/lyrics-test.mjs)
+  lyrics.js              Lời bài hát: phụ đề YouTube, YouTube Music, LRCLIB, bảng Bản chép lời (thử: node tools/lyrics-test.mjs)
   glass.js               Kính lỏng: bản đồ dịch chuyển cho backdrop-filter
-  vinyl-audio.js         Đo độ to của nhạc để ánh sáng thở theo (không ghi, không gửi)
   vinyl.js               Chế độ Đĩa than: bìa + đĩa, cần kim, điều khiển, 4 bảng, hẹn giờ, 144p, tốc độ riêng
   smooth.js              Chống giật: tự hạ / nâng độ phân giải (thử: node tools/smooth-test.mjs)
   shortcuts.js           Phím tắt

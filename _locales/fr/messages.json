@@ -380,6 +380,9 @@
   "popup_set_player_buttons": {
     "message": "Afficher les boutons sur le lecteur"
   },
+  "popup_set_buttons_hint": {
+    "message": "Faites glisser les boutons sur le lecteur pour les réorganiser."
+  },
   "popup_set_shortcuts": {
     "message": "Raccourcis clavier"
   },
@@ -2152,9 +2155,6 @@
   },
   "yt_toast_smooth": {
     "message": "Vidéo saccadée : réduite à $1"
-  },
-  "popup_set_vinyl_auto": {
-    "message": "Activer pour la musique et les podcasts"
   },
   "popup_set_language": {
     "message": "Langue (Language)"

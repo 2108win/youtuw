@@ -16,12 +16,16 @@
     return el;
   };
 
+  const maps = new Map();
+
   /** Bản đồ dịch chuyển cho hình viên thuốc w × h: kênh R, G là hướng lấy mẫu, mạnh dần ra mép. */
   function map(w, h, edge) {
+    const key = `${w}x${h}x${edge}`;
+    if (maps.has(key)) return maps.get(key);
     const c = document.createElement('canvas');
     c.width = w;
     c.height = h;
-    const ctx = c.getContext('2d');
+    const ctx = c.getContext('2d', { willReadFrequently: true }); // canvas trong RAM: toDataURL không bắt trang đứng chờ GPU
     const img = ctx.createImageData(w, h);
     const r = Math.min(w, h) / 2;
     const bezel = Math.min(r, edge);
@@ -41,7 +45,8 @@
       }
     }
     ctx.putImageData(img, 0, 0);
-    return c.toDataURL();
+    maps.set(key, c.toDataURL());
+    return maps.get(key);
   }
 
   /** Biến el (bo tròn hoàn toàn) thành kính; defs: phần tử SVG chứa bộ lọc. */
@@ -54,13 +59,18 @@
     ]);
     defs.append(filter);
     let last = '';
+    let timer = 0;
     new ResizeObserver(() => {
       const w = Math.round(el.offsetWidth);
       const h = Math.round(el.offsetHeight);
       if (!w || !h || last === `${w}x${h}`) return;
       last = `${w}x${h}`;
       for (const n of [image, filter]) for (const [k, v] of Object.entries({ x: 0, y: 0, width: w, height: h })) n.setAttribute(k, v);
-      image.setAttribute('href', map(w, h, edge));
+      // Đang đổi cỡ từ từ (giọt kính trượt giữa các thẻ): kéo giãn bản đồ cũ, chỉ vẽ lại khi đã đứng yên.
+      clearTimeout(timer);
+      const draw = () => image.setAttribute('href', map(w, h, edge));
+      if (image.hasAttribute('href')) { timer = setTimeout(draw, 120); return; }
+      draw();
       el.style.backdropFilter = `blur(${blur}px) url(#${id}) saturate(1.5)`;
     }).observe(el);
   }

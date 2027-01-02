@@ -10,9 +10,9 @@ await import('../src/page/karaoke-worklet.js');
 
 const LENGTH = 48000 * 3;
 /** Cho left(t), right(t) chạy qua bộ xử lý, trả về hai kênh ra. */
-function run(left, right, cut = 1, reply) {
+function run(left, right, cut = 1, reply, more = {}) {
   const p = new Karaoke();
-  p.port.onmessage({ data: { cut, ai: !!reply } });
+  p.port.onmessage({ data: { cut, ai: !!reply, ...more } });
   if (reply) p.port.reply = (m) => p.port.onmessage({ data: reply(m) });
   const out = [new Float32Array(LENGTH), new Float32Array(LENGTH)];
   for (let at = 0; at + 128 <= LENGTH; at += 128) {
@@ -62,4 +62,8 @@ near(level(ai[1], 1000), 0.2, 0.005);
 near(level(ai[0], 700), 0.2, 0.005);
 const whole = run(left, right, 0, ratio).out[0];
 for (let i = 40000; i < LENGTH; i += 997) near(whole[i], left((i - 4096 - 20 * 1024) / 48000), 1e-3);
+// Máy nhanh: gom 4 khung, trễ 12 khung.
+const fast = (m) => { assert.equal(m.batch.length, 4 * 1024 * 2); return { ratio: new Float32Array(4 * 1024 * 2).fill(1), first: m.end - 4, epoch: m.epoch }; };
+const quick = run(left, right, 1, fast, { size: 4, late: 12, reset: 1 }).out[0];
+for (let i = 40000; i < LENGTH; i += 997) near(quick[i], left((i - 4096 - 12 * 1024) / 48000), 1e-3);
 console.log('OK: karaoke');

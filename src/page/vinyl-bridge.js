@@ -46,15 +46,25 @@
   }
 
   /** Hỏi máy chủ YouTube với tư cách ứng dụng YouTube Music (chỉ bên đó mới phân biệt bài hát với MV). Không kèm cookie. */
-  async function music(path, body) {
+  async function music(path, body, app) {
     const day = new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10).replaceAll('-', '');
-    const client = { clientName: 'WEB_REMIX', clientVersion: `1.${day}.01.00`, hl: window.ytcfg?.get('HL') || 'en', gl: window.ytcfg?.get('GL') || 'US' };
+    const client = { clientName: 'WEB_REMIX', clientVersion: `1.${day}.01.00`, ...app, hl: window.ytcfg?.get('HL') || 'en', gl: window.ytcfg?.get('GL') || 'US' };
     const res = await fetch(`/youtubei/v1/${path}?prettyPrint=false`, {
       method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(5000),
       body: JSON.stringify({ context: { client }, ...body }),
     });
     if (!res.ok) throw new Error(`${path} ${res.status}`);
     return res.json();
+  }
+
+  let watched = {};         // câu trả lời "next" gần nhất: tìm bản nhạc và tìm lời đều cần
+  /** Trang phát của video trên YouTube Music, và loại của nó. */
+  async function musicPage(id) {
+    if (watched.id !== id) watched = { id, page: music('next', { videoId: id }) };
+    const mine = watched;
+    const page = await mine.page.catch((e) => { if (watched === mine) watched = {}; throw e; });
+    const video = findAll(page, 'playlistPanelVideoRenderer').find((x) => x.videoId === id);
+    return { page, video, type: findAll(video, 'musicVideoType')[0] };
   }
 
   let qualityBefore = null; // { chosen, actual } trước khi hạ 144p
@@ -103,8 +113,7 @@
 
     /** Video này là bài nào trên YouTube Music, và các bản chỉ có nhạc tìm được. null: không phải nhạc, hoặc đã là bản chỉ có nhạc. */
     async songs({ id }) {
-      const v = findAll(await music('next', { videoId: id }), 'playlistPanelVideoRenderer').find((x) => x.videoId === id);
-      const type = findAll(v, 'musicVideoType')[0];
+      const { video: v, type } = await musicPage(id);
       if (!type || type === 'MUSIC_VIDEO_TYPE_ATV') return null;
       const [title, artist] = [text(v.title), v.longBylineText?.runs?.[0]?.text || ''];
       const found = await music('search', { query: `${title} ${artist}`, params: 'EgWKAQIIAWoKEAkQBRAKEAMQBA%3D%3D' }); // params: lọc mục Bài hát
@@ -115,12 +124,29 @@
       return { title, artist, songs };
     },
 
-    /** Mở video khác mà không tải lại trang, giữ danh sách phát đang mở. */
-    open({ id, list }) {
-      const url = `/watch?v=${id}${list ? `&list=${encodeURIComponent(list)}` : ''}`;
+    /** Lời trên YouTube Music: { song: video này là bản chỉ có nhạc, by: bên cung cấp, lines: [{ t?, end?, text }] }, hoặc null. */
+    async lyrics({ id }) {
+      const { page, type } = await musicPage(id);
+      const browseId = findAll(page, 'browseId').find((x) => x.startsWith('MPLY'));
+      if (!browseId) return null;
+      const name = (s) => (s || '').split(/[:：]/).at(-1).trim(); // "Nguồn: LyricFind"
+      // Chỉ ứng dụng điện thoại mới được trả mốc giờ; bản web chỉ có chữ.
+      const app = await music('browse', { browseId }, { clientName: 'ANDROID_MUSIC', clientVersion: '7.21.50' }).catch(() => null);
+      const timed = findAll(app, 'timedLyricsData')[0];
+      if (timed?.length) {
+        return { song: type === 'MUSIC_VIDEO_TYPE_ATV', by: name(findAll(app, 'sourceMessage')[0]), lines: timed.map((l) => ({
+          text: l.lyricLine || '', t: l.cueRange?.startTimeMilliseconds / 1000, end: l.cueRange?.endTimeMilliseconds / 1000 })) };
+      }
+      const plain = findAll(await music('browse', { browseId }), 'musicDescriptionShelfRenderer')[0];
+      return plain ? { by: name(text(plain.footer)), lines: text(plain.description).split(/\r?\n/).map((x) => ({ text: x })) } : null;
+    },
+
+    /** Mở video khác mà không tải lại trang, giữ danh sách phát đang mở. at: giây bắt đầu phát. */
+    open({ id, list, at }) {
+      const url = `/watch?v=${id}${list ? `&list=${encodeURIComponent(list)}` : ''}${at ? `&t=${at}s` : ''}`; // thiếu t thì trình phát bỏ qua startTimeSeconds
       document.querySelector('ytd-app').fire('yt-navigate', { endpoint: {
         commandMetadata: { webCommandMetadata: { url, webPageType: 'WEB_PAGE_TYPE_WATCH', rootVe: 3832 } },
-        watchEndpoint: { videoId: id, ...(list && { playlistId: list }) },
+        watchEndpoint: { videoId: id, ...(list && { playlistId: list }), ...(at && { startTimeSeconds: at }) },
       } });
       return true;
     },
@@ -153,18 +179,22 @@
       return (await fetch(url)).text();
     },
 
-    /** on: hạ xuống 144p (nhớ lựa chọn cũ); off: trả lại. */
-    quality({ on }) {
+    /** on: hạ xuống 144p (nhớ lựa chọn cũ); off: trả lại. music: nhạc không được đứt, chịu hình mờ tới hết phần đã đệm (~20 giây). */
+    quality({ on, music }) {
       const p = player();
       if (!p || !p.setPlaybackQualityRange) return false;
       clearTimeout(autoTimer);
       clearTimeout(capTimer);
       if (on) {
         if (!qualityBefore) qualityBefore = { chosen: p.getPreferredQuality?.() || 'auto', actual: p.getPlaybackQuality() };
-        setRange('tiny');
+        setRange('auto', 'tiny'); // chỉ hạ phần chưa tải: ép đúng một mức thì nhạc bị đứt
       } else if (qualityBefore) {
         const { chosen, actual } = qualityBefore;
-        if ((cap || chosen === 'auto') && actual && actual !== 'unknown') {
+        if (music || (chosen === 'auto' && p.getPlaybackQuality() !== 'tiny')) { // chưa kịp hạ thì cũng khỏi nạp lại
+          if (cap) setRange('tiny', cap);
+          else setRange('auto', chosen);
+          qualityBefore = null;
+        } else if ((cap || chosen === 'auto') && actual && actual !== 'unknown') {
           // Trả thẳng về "auto" thì YouTube phát nốt ~30 giây 144p đã đệm; ép mức cũ trước để bỏ bộ đệm đó.
           setRange(actual);
           autoTimer = setTimeout(() => { (cap ? setRange('tiny', cap) : setRange('auto')); qualityBefore = null; }, 3000);

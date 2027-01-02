@@ -507,6 +507,9 @@
     "message": "Show buttons on the player",
     "description": "Toggle label"
   },
+  "popup_set_buttons_hint": {
+    "message": "Drag the buttons on the player to reorder them."
+  },
   "popup_set_shortcuts": {
     "message": "Keyboard shortcuts",
     "description": "Toggle label"
@@ -2870,10 +2873,6 @@
   "yt_toast_smooth": {
     "message": "Video was stuttering: lowered to $1",
     "description": "Toast; $1 is a resolution such as 720p"
-  },
-  "popup_set_vinyl_auto": {
-    "message": "Turn on for music and podcasts",
-    "description": "Vinyl (record player) mode on the YouTube player"
   },
   "popup_set_language": {
     "message": "Language",

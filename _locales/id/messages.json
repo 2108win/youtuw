@@ -380,6 +380,9 @@
   "popup_set_player_buttons": {
     "message": "Tampilkan tombol di pemutar"
   },
+  "popup_set_buttons_hint": {
+    "message": "Seret tombol di pemutar untuk mengubah urutannya."
+  },
   "popup_set_shortcuts": {
     "message": "Pintasan keyboard"
   },
@@ -2152,9 +2155,6 @@
   },
   "yt_toast_smooth": {
     "message": "Video tersendat: diturunkan ke $1"
-  },
-  "popup_set_vinyl_auto": {
-    "message": "Aktifkan untuk musik dan podcast"
   },
   "popup_set_language": {
     "message": "Bahasa (Language)"

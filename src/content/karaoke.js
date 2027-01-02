@@ -1,7 +1,7 @@
 /*
  * Karaoke cho chế độ Đĩa than: đưa tiếng của video qua karaoke-worklet.js để hạ giọng hát, kèm mô hình tách giọng
  * (separator.js) nếu máy chạy kịp. Trình duyệt chỉ cho nối thẻ video vào Web Audio một lần và không gỡ ra
- * được, nên chỉ nối khi người dùng bấm; tắt là cho tiếng đi thẳng, không đóng ctx.
+ * được, nên chỉ nối khi người dùng chạm vào nút; tắt là cho tiếng đi thẳng, không đóng ctx.
  */
 (() => {
   'use strict';
@@ -14,13 +14,17 @@
   const TAKE = 16;        // lấy 16 khung mỗi lượt dù chỉ 8 khung mới: lỡ một lượt vẫn đủ
   const LOUDNESS = 40000; // tổng bình phương biên độ phổ mỗi khung ở bản thu to vừa phải
   const TOO_SLOW = 90;    // ms mỗi lượt; phải xong trong ~186 ms
+  const FAST = 35;        // ms: máy nhanh thì gửi dày hơn, tiếng ra sớm hơn ~0,2 giây
 
   const sources = new WeakMap(); // thẻ video -> { input, dry, wet }
   let ctx = null;
   let node = null;
   let ready = null;
   let model = null;
-  let active = null;             // phần nối của thẻ video đang hạ giọng
+  let late = 0;                  // mô hình cần chờ thêm mấy khung
+  let fed = null;                // phần nối đang đưa tiếng vào bộ xử lý: { part, since }
+  let active = null;             // phần nối của thẻ video đang hạ giọng (nghe thấy)
+  let mono = null;
   let epoch = 0;                 // tăng mỗi lần bỏ phần tiếng đang chờ, để kết quả cũ không dùng nhầm
   let history = null;
   let busy = false;
@@ -36,17 +40,21 @@
       best = Math.min(best, performance.now() - from);
     }
     if (best > TOO_SLOW) { made.close(); throw new Error('slow'); }
+    const quick = best <= FAST;
+    late = quick ? 12 : 20;
+    node.port.postMessage({ size: quick ? 4 : 8, late });
     made.lost.then(() => { model = null; node?.port.postMessage({ ai: false, reset: (epoch += 1) }); });
     return made;
   }
 
-  async function start(onMono) {
+  async function start() {
     ctx = new AudioContext({ sampleRate: RATE, latencyHint: 'playback' });
     await ctx.audioWorklet.addModule(chrome.runtime.getURL('src/page/karaoke-worklet.js'));
     node = new AudioWorkletNode(ctx, 'ytx-karaoke', { channelCount: 2, channelCountMode: 'explicit', outputChannelCount: [2] });
-    node.port.onmessage = ({ data }) => (data === 'mono' ? onMono() : separate(data));
+    node.port.onmessage = ({ data }) => (data === 'mono' ? active && mono() : separate(data));
     model = await loadModel().catch(() => null); // không có WebGPU, máy chậm: dùng cách trừ phần giữa
     node.port.postMessage({ ai: !!model });
+    await ctx.suspend(); // nạp sẵn thôi, chưa dùng: không để luồng âm thanh chạy không
   }
 
   /** Mô hình nhạy với độ to, nên đưa về một mức chung; kết quả là tỉ lệ nên không phải đổi lại. */
@@ -91,7 +99,8 @@
     node.port.postMessage({ reset: epoch });
   }
 
-  const delay = () => (active ? (4096 + (model ? 20 * 1024 : 0)) / RATE : 0);
+  const lag = () => (4096 + (model ? late * 1024 : 0)) / RATE;
+  const delay = () => (active ? lag() : 0);
 
   function link(video) {
     const input = ctx.createMediaElementSource(video); // lỗi nếu trang hoặc tiện ích khác đã nối thẻ này
@@ -112,37 +121,50 @@
   }
 
   function bypass() {
-    if (!active) return;
-    fade(active, false);
-    active.input.disconnect(node);
-    node.disconnect(active.wet);
-    active = null;
+    if (!fed) return;
+    const { part } = fed;
+    fade(part, false);
+    part.input.disconnect(node);
+    node.disconnect(part.wet);
+    fed = active = null;
     ctx.resume(); // đang dừng theo video mà để vậy thì lát nữa phát sẽ mất tiếng
   }
 
-  /** Hạ giọng của thẻ video này. Lỗi thì ném ra và tiếng vẫn như cũ. onMono: bản thu mono, không tách được. */
-  async function on(video, onMono) {
+  /** Nạp sẵn mô hình, chưa chạm vào tiếng của video. */
+  const warm = () => (ready ??= start().catch((e) => { ready = null; ctx?.close(); throw e; }));
+
+  /** Đưa tiếng vào bộ xử lý nhưng chưa cho nghe: tới lúc bấm thì phần đã hạ giọng có sẵn. */
+  async function prime(video) {
     if (video.mediaKeys) throw new Error('DRM');
-    ready ??= start(onMono).catch((e) => { ready = null; ctx.close(); throw e; });
-    await ready;
+    await warm();
     if (ctx.state !== 'running') await Promise.race([ctx.resume(), new Promise((r) => setTimeout(r, 1000))]);
     if (ctx.state !== 'running') throw new Error('suspended'); // nối lúc này thì video mất tiếng
     const part = sources.get(video) || link(video);
-    if (active === part) return;
+    if (fed?.part === part) return;
     bypass();
     flush();
     volume(video);
     part.input.connect(node).connect(part.wet);
-    active = part;
-    fade(part, true, ctx.currentTime + delay()); // tiếng gốc phát tiếp tới khi phần đã hạ giọng ra tới nơi
+    fed = { part, since: ctx.currentTime };
+  }
+
+  /** Hạ giọng của thẻ video này. Lỗi thì ném ra và tiếng vẫn như cũ. onMono: bản thu mono, không tách được. */
+  async function on(video, onMono) {
+    mono = onMono;
+    await prime(video);
+    if (!fed || active === fed.part) return;
+    active = fed.part;
+    fade(active, true, Math.max(ctx.currentTime, fed.since + lag())); // tiếng gốc phát tiếp tới khi phần đã hạ giọng ra tới nơi
   }
 
   /** voice: mức giọng còn lại, 0–1. */
   const level = (voice) => node?.port.postMessage({ cut: 1 - voice });
   const volume = (video) => node?.port.postMessage({ volume: video.muted ? 0 : video.volume });
   /** Tiếng ra trễ hơn video, nên dừng / phát phải giữ luôn phần đang chờ. */
-  const hold = (paused) => { if (active) (paused ? ctx.suspend() : ctx.resume()); };
-  const seek = () => { if (active) flush(); };
+  const hold = (paused) => { if (fed) (paused ? ctx.suspend() : ctx.resume()); };
+  const seek = () => { if (fed) { flush(); fed.since = ctx.currentTime; } };
+  /** Chuột rời nút mà không bấm. */
+  const rest = () => { if (!active) bypass(); };
 
-  YTX.karaoke = { on, off: bypass, level, volume, hold, seek, delay };
+  YTX.karaoke = { on, warm, prime, rest, off: bypass, level, volume, hold, seek, delay };
 })();

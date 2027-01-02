@@ -380,6 +380,9 @@
   "popup_set_player_buttons": {
     "message": "在播放器上顯示按鈕"
   },
+  "popup_set_buttons_hint": {
+    "message": "在播放器上拖曳按鈕即可調整順序。"
+  },
   "popup_set_shortcuts": {
     "message": "鍵盤快速鍵"
   },
@@ -2152,9 +2155,6 @@
   },
   "yt_toast_smooth": {
     "message": "影片卡頓：已降至 $1"
-  },
-  "popup_set_vinyl_auto": {
-    "message": "音樂和 Podcast 自動開啟"
   },
   "popup_set_language": {
     "message": "語言 (Language)"

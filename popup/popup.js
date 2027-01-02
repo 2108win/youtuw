@@ -14,10 +14,11 @@
     glowStrength: { toUi: (v) => Math.round(v * 100), fromUi: (v) => v / 100 },
     glowSize: { toUi: (v) => v, fromUi: (v) => v },
   };
-  const TOGGLES = ['glow', 'keepTransform', 'playerButtons', 'shortcuts', 'autoPip', 'smooth', 'vinylAuto', 'vinylSaver', 'lrclib'];
+  const TOGGLES = ['glow', 'keepTransform', 'playerButtons', 'shortcuts', 'autoPip', 'smooth', 'vinylSaver', 'lrclib'];
   // #full-start
   TOGGLES.push('dlCookies');
   // #full-end
+  const buttonBoxes = [...document.querySelectorAll('[data-button]')];
 
   // ---- Dựng giao diện tĩnh ----------------------------------------------------
   apply(); // chữ trong popup.html (data-i18n) theo ngôn ngữ trình duyệt
@@ -99,6 +100,11 @@
     $('glowStrength').disabled = !settings.glow;
     $('glowSize').disabled = !settings.glow;
     $('shortcutCard').classList.toggle('off', !settings.shortcuts);
+    for (const el of buttonBoxes) {
+      el.checked = !settings.buttonsHidden.includes(el.dataset.button);
+      el.disabled = !settings.playerButtons;
+    }
+    $('buttonFields').classList.toggle('off', !settings.playerButtons);
   }
 
   function save() {
@@ -116,6 +122,12 @@
     $(key).addEventListener('change', (e) => {
       settings[key] = e.target.checked;
       renderSettings();
+      save();
+    });
+  }
+  for (const box of buttonBoxes) {
+    box.addEventListener('change', () => {
+      settings.buttonsHidden = buttonBoxes.filter((el) => !el.checked).map((el) => el.dataset.button);
       save();
     });
   }

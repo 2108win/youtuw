@@ -380,6 +380,9 @@
   "popup_set_player_buttons": {
     "message": "Mostrar botões no player"
   },
+  "popup_set_buttons_hint": {
+    "message": "Arraste os botões no player para reordená-los."
+  },
   "popup_set_shortcuts": {
     "message": "Atalhos de teclado"
   },
@@ -2152,9 +2155,6 @@
   },
   "yt_toast_smooth": {
     "message": "O vídeo estava travando: reduzido para $1"
-  },
-  "popup_set_vinyl_auto": {
-    "message": "Ativar com músicas e podcasts"
   },
   "popup_set_language": {
     "message": "Idioma (Language)"

@@ -25,6 +25,62 @@
   let zoomValue = null;
   let toastEl = null;
   let toastTimer = 0;
+  let dragging = false;
+
+  /** Thứ tự nút: theo thứ tự người dùng đã kéo thả, nút chưa có trong đó xếp cuối. */
+  UI.order = (ids, saved = []) => [...saved.filter((id) => ids.includes(id)), ...ids.filter((id) => !saved.includes(id))];
+  /** "Tắt đèn (Alt+Shift+L)" -> ['Tắt đèn', 'Alt+Shift+L']: phím tắt hiện trong ô riêng như YouTube. */
+  UI.splitKey = (label) => /^(.*?)\s*(?:[(（](Alt\+Shift\+.|Esc)[)）])?$/.exec(label).slice(1);
+
+  const idOf = (btn) => btn.id.replace('ytx-btn-', '');
+  const buttonsIn = (host) => [...host.querySelectorAll(':scope > .ytx-btn')];
+
+  function setTip(btn, label) {
+    const tip = btn.querySelector('.ytx-tip');
+    if (btn.getAttribute('aria-label') === label && tip.firstChild) return; // refresh chạy mỗi giây
+    btn.setAttribute('aria-label', label);
+    const [text, key] = UI.splitKey(label);
+    tip.replaceChildren(text, ...(key ? [h('span', { class: 'ytx-key', text: key })] : []));
+  }
+
+  /** Kéo ngang để đổi chỗ các nút của tiện ích; bấm không kéo thì vẫn là bấm. */
+  function startDrag(e) {
+    if (e.button !== 0 || dragging) return;
+    const btn = e.currentTarget;
+    const startX = e.clientX;
+    const move = (ev) => {
+      if (!(ev.buttons & 1)) return end();
+      if (!dragging && Math.abs(ev.clientX - startX) < 6) return;
+      dragging = true;
+      btn.classList.add('ytx-dragging');
+      const host = btn.parentElement;
+      if (!host) return;
+      const others = buttonsIn(host).filter((b) => b !== btn && b.offsetWidth);
+      if (!others.length) return;
+      const next = others.find((b) => {
+        const r = b.getBoundingClientRect();
+        return ev.clientX < r.left + r.width / 2;
+      });
+      const before = next || others[others.length - 1].nextSibling;
+      if (btn.nextSibling !== before) host.insertBefore(btn, before);
+    };
+    const end = () => {
+      window.removeEventListener('pointermove', move, true);
+      window.removeEventListener('pointerup', end, true);
+      window.removeEventListener('pointercancel', end, true);
+      if (!dragging) return;
+      dragging = false;
+      btn.classList.remove('ytx-dragging');
+      // Nhả chuột sau khi kéo sinh ra một cú bấm: nuốt nó để không bật/tắt chức năng.
+      const swallow = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
+      window.addEventListener('click', swallow, true);
+      setTimeout(() => window.removeEventListener('click', swallow, true));
+      if (btn.parentElement) YTX.saveSettings({ buttonOrder: buttonsIn(btn.parentElement).map(idOf) });
+    };
+    window.addEventListener('pointermove', move, true);
+    window.addEventListener('pointerup', end, true);
+    window.addEventListener('pointercancel', end, true);
+  }
 
   // Chặn sự kiện để YouTube không hiểu nhầm thành bấm vào video (dừng/phát, toàn màn hình).
   function shield(el) {
@@ -44,9 +100,9 @@
       id,
       class: 'ytp-button ytx-btn',
       type: 'button',
-      'aria-label': label,
-      'data-ytx-tip': label,
-    }, [YTX.icon(icon)]);
+    }, [YTX.icon(icon), h('span', { class: 'ytx-tip', 'aria-hidden': 'true' })]);
+    setTip(btn, label);
+    btn.addEventListener('pointerdown', startDrag);
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -125,6 +181,7 @@
 
   /** Đảm bảo các nút có mặt trên thanh điều khiển (YouTube hay dựng lại thanh này). */
   UI.ensure = () => {
+    if (dragging) return; // đang kéo: đừng xếp lại giữa chừng
     const player = YTX.getPlayer();
     if (!player || !YTX.settings.playerButtons) {
       removeButtons();
@@ -136,13 +193,20 @@
 
     if (!btnTransform) buildButtons();
     const buttons = [btnDownload, btnPip, btnTransform, btnLights, btnCinema, btnVinyl].filter(Boolean); // bản Store: không có btnDownload
-    if (buttons.some((b) => b.parentElement !== host)) {
+    const byId = new Map(buttons.map((b) => [idOf(b), b]));
+    const wanted = UI.order([...byId.keys()], YTX.settings.buttonOrder).map((id) => byId.get(id));
+    const now = buttonsIn(host);
+    if (now.length !== wanted.length || now.some((b, i) => b !== wanted[i])) {
       const anchor =
         host.querySelector(':scope > .ytp-subtitles-button') ||
         host.querySelector(':scope > .ytp-settings-button') ||
-        host.firstElementChild;
-      for (const b of buttons) host.insertBefore(b, anchor);
+        host.querySelector(':scope > :not(.ytx-btn)');
+      for (const b of wanted) host.insertBefore(b, anchor);
     }
+    const off = YTX.settings.buttonsHidden;
+    for (const [id, b] of byId) b.classList.toggle('ytx-off', off.includes(id));
+    if (off.includes('transform')) UI.closePanel();
+    if (off.includes('download')) YTX.download.closePanel();
     if (panel && panel.parentElement !== player) player.append(panel);
     UI.refresh();
   };
@@ -155,8 +219,7 @@
       btnLights.classList.toggle('ytx-active', dark);
       btnLights.classList.toggle('ytx-hidden', !YTX.isWatchPage());
       const label = dark ? I18N.t('yt_btn_lights_on') : I18N.t('yt_btn_lights_off');
-      btnLights.setAttribute('aria-label', label);
-      btnLights.setAttribute('data-ytx-tip', label);
+      setTip(btnLights, label);
       btnLights.setAttribute('aria-pressed', String(dark));
     }
     if (btnCinema) {
@@ -164,8 +227,7 @@
       btnCinema.classList.toggle('ytx-active', on);
       btnCinema.classList.toggle('ytx-hidden', !YTX.isWatchPage());
       const label = on ? I18N.t('yt_btn_cinema_exit') : I18N.t('yt_btn_cinema');
-      btnCinema.setAttribute('aria-label', label);
-      btnCinema.setAttribute('data-ytx-tip', label);
+      setTip(btnCinema, label);
       btnCinema.setAttribute('aria-pressed', String(on));
     }
     if (btnVinyl) {
@@ -173,8 +235,7 @@
       btnVinyl.classList.toggle('ytx-active', on);
       btnVinyl.classList.toggle('ytx-hidden', !YTX.isWatchPage());
       const label = on ? I18N.t('yt_btn_vinyl_exit') : I18N.t('yt_btn_vinyl');
-      btnVinyl.setAttribute('aria-label', label);
-      btnVinyl.setAttribute('data-ytx-tip', label);
+      setTip(btnVinyl, label);
       btnVinyl.setAttribute('aria-pressed', String(on));
     }
     if (btnTransform) btnTransform.classList.toggle('ytx-active', t.active);
@@ -183,8 +244,7 @@
       const open = !!(YTX.floating && YTX.floating.isOpen());
       const label = open ? I18N.t('yt_btn_pip_close') : I18N.t('yt_btn_pip');
       btnPip.classList.toggle('ytx-active', open);
-      btnPip.setAttribute('aria-label', label);
-      btnPip.setAttribute('data-ytx-tip', label);
+      setTip(btnPip, label);
     }
     if (panel) {
       if (t.flipH && t.flipV) panelState.textContent = I18N.t('yt_panel_state_flip_hv', t.angle);

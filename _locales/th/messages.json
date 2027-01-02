@@ -380,6 +380,9 @@
   "popup_set_player_buttons": {
     "message": "แสดงปุ่มบนโปรแกรมเล่น"
   },
+  "popup_set_buttons_hint": {
+    "message": "ลากปุ่มบนโปรแกรมเล่นเพื่อจัดลำดับใหม่"
+  },
   "popup_set_shortcuts": {
     "message": "แป้นพิมพ์ลัด"
   },
@@ -2152,9 +2155,6 @@
   },
   "yt_toast_smooth": {
     "message": "วิดีโอกระตุก: ลดเหลือ $1"
-  },
-  "popup_set_vinyl_auto": {
-    "message": "เปิดกับเพลงและพอดแคสต์"
   },
   "popup_set_language": {
     "message": "ภาษา (Language)"

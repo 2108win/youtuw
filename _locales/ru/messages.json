@@ -380,6 +380,9 @@
   "popup_set_player_buttons": {
     "message": "Показывать кнопки в плеере"
   },
+  "popup_set_buttons_hint": {
+    "message": "Перетаскивайте кнопки в плеере, чтобы менять их порядок."
+  },
   "popup_set_shortcuts": {
     "message": "Быстрые клавиши"
   },
@@ -2152,9 +2155,6 @@
   },
   "yt_toast_smooth": {
     "message": "Видео тормозило: снижено до $1"
-  },
-  "popup_set_vinyl_auto": {
-    "message": "Включать для музыки и подкастов"
   },
   "popup_set_language": {
     "message": "Язык (Language)"

@@ -380,6 +380,9 @@
   "popup_set_player_buttons": {
     "message": "プレーヤーにボタンを表示"
   },
+  "popup_set_buttons_hint": {
+    "message": "プレーヤー上のボタンはドラッグで並べ替えできます。"
+  },
   "popup_set_shortcuts": {
     "message": "キーボード ショートカット"
   },
@@ -2152,9 +2155,6 @@
   },
   "yt_toast_smooth": {
     "message": "カクつきを検出: $1 に下げました"
-  },
-  "popup_set_vinyl_auto": {
-    "message": "音楽とポッドキャストで自動的にオン"
   },
   "popup_set_language": {
     "message": "言語 (Language)"

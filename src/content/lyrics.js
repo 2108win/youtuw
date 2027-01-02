@@ -1,8 +1,8 @@
 /*
  * Lời bài hát đồng bộ cho chế độ Đĩa than. Mỗi nguồn trả { source, synced, lines: [{ t, text, end?, words? }] } hoặc null
  * (end: lúc hát xong câu; words: [[giây, số ký tự đã hát trước đó]] nếu nguồn có mốc từng từ):
- *   1. phụ đề do người đăng làm, đúng tiếng hát   2. LRCLIB (chỉ khi người dùng đã bật)   3. phụ đề tự động
- *   4. bảng "Bản chép lời" của YouTube (khi YouTube không trả tệp phụ đề)
+ *   1. phụ đề do người đăng làm, đúng tiếng hát   2. YouTube Music   3. LRCLIB (chỉ khi người dùng đã bật)
+ *   4. phụ đề tự động   5. bảng "Bản chép lời" của YouTube (khi YouTube không trả tệp phụ đề)
  */
 (() => {
   'use strict';
@@ -14,6 +14,19 @@
 
   const tidy = (s) => String(s || '').replace(/[♪♫🎵🎶]/gu, '').replace(/\[\s*\]/g, '').replace(/\s+/g, ' ').trim();
 
+  // Chú thích âm thanh trong ngoặc tròn hoặc dấu sao. Chỉ bỏ những chữ chắc chắn không phải lời: (ooh), (em ơi) là hát bè, phải giữ.
+  const SOUND = /[(（*]\s*(?:(?:âm )?nhạc(?: dạo| nền| chờ| không lời)?|ca hát|vỗ tay|cười|tiếng (?:nhạc|vỗ tay|cười|reo hò|hò reo)|(?:(?:upbeat|soft|gentle|dramatic|slow|sad|background|intro|outro) )?(?:music|instrumental|applause|cheering|laughter|laughing|clapping)(?: playing)?|música|aplausos|musique|applaudissements|musik|applaus|музыка|аплодисменты|音楽|拍手|音乐|音樂|掌声|掌聲|음악|박수)\s*[)）*]/giu;
+  /** Chỉ giữ chữ hát: bỏ [âm nhạc], [ca hát], dấu >> đổi người nói, nốt nhạc. Dòng không còn chữ nào thành ''. */
+  function clean(s) {
+    const text = String(s || '').normalize('NFC')
+      .replace(/[\u200b-\u200d\u2060\ufeff\ufe0f]/g, '')
+      .replace(/\[[^\]]*\]|【[^】]*】/g, ' ').replace(SOUND, ' ')
+      .replace(/[♩♪♫♬♭♮♯🎵🎶🎼🎤🎧🎙]/gu, ' ')
+      .replace(/(?:>|&gt;|＞|»){2,}|^\s*(?:>|&gt;|»|[-–—]\s)/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+    return /[\p{L}\p{N}]/u.test(text) ? text : '';
+  }
+
   function parseJson3(raw) {
     let data;
     try { data = JSON.parse(raw); } catch (_) { return []; }
@@ -21,10 +34,13 @@
       .filter((e) => e.segs && !e.aAppend)
       .map((e) => {
         const t = (e.tStartMs || 0) / 1000;
-        const line = { t, text: tidy(e.segs.map((s) => s.utf8 || '').join('')) };
+        const line = { t, text: clean(e.segs.map((s) => s.utf8 || '').join('')) };
         if (e.segs.some((s) => s.tOffsetMs)) {
           // Phụ đề tự động: có mốc từng từ, còn dDurationMs là lúc dòng biến mất chứ không phải lúc hát xong.
-          line.words = e.segs.map((s, i) => [t + (s.tOffsetMs || 0) / 1000, tidy(e.segs.slice(0, i).map((x) => x.utf8 || '').join('')).length]);
+          const before = (i) => clean(e.segs.slice(0, i).map((x) => x.utf8 || '').join('').replace(/\[[^\]]*$/, '')).length;
+          line.words = e.segs.map((s, i) => [t + (s.tOffsetMs || 0) / 1000, Math.min(line.text.length, before(i))]);
+          while (line.words[1]?.[1] === 0) line.words.shift(); // đầu dòng là chú thích đã bỏ: câu bắt đầu từ chữ hát đầu tiên
+          line.t = line.words[0][0];
         } else if (e.dDurationMs) line.end = t + e.dDurationMs / 1000;
         return line;
       })
@@ -36,7 +52,7 @@
     const offset = Number((/^\[offset:\s*([+-]?\d+)\s*\]/im.exec(raw || '') || [])[1] || 0) / 1000;
     for (const row of String(raw || '').split(/\r?\n/)) {
       const tags = [...row.matchAll(/\[(\d+):(\d+(?:[.:]\d+)?)\]/g)];
-      const text = tidy(row.replace(/\[[^\]]*\]|<\d+:[\d.:]+>/g, ''));
+      const text = clean(row.replace(/<\d+:[\d.:]+>/g, ''));
       if (!text) continue;
       for (const m of tags) lines.push({ t: Math.max(0, +m[1] * 60 + Number(m[2].replace(':', '.')) - offset), text });
     }
@@ -109,7 +125,7 @@
     for (const row of String(raw || '').split(/\r?\n/)) {
       const [, indent, key, value] = /^(- | {2}- | {2}| {4})(text|start_ms|end_ms): ?(.*)$/.exec(row) || [];
       if (!key) { if (/^\S/.test(row) && !row.startsWith('-')) line = null; continue; }
-      if (indent === '- ' && key === 'text') { line = { t: NaN, text: tidy(unquote(value)), words: [], sung: '' }; lines.push(line); word = null; }
+      if (indent === '- ' && key === 'text') { const raw = unquote(value); line = { t: NaN, text: clean(raw), words: [], sung: '', same: clean(raw) === raw.normalize('NFC').trim() }; lines.push(line); word = null; }
       else if (!line) continue;
       else if (indent === '  - ' && key === 'text') word = unquote(value);
       else if (indent === '    ' && key === 'start_ms' && word != null) {
@@ -118,7 +134,7 @@
       } else if (indent === '  ' && key === 'start_ms') line.t = value / 1000;
       else if (indent === '  ' && key === 'end_ms') line.end = value / 1000;
     }
-    return lines.filter((l) => l.text && Number.isFinite(l.t)).map(({ sung, words, ...l }) => (words.length ? { ...l, words } : l));
+    return lines.filter((l) => l.text && Number.isFinite(l.t)).map(({ sung, words, same, ...l }) => (words.length && same ? { ...l, words } : l)); // đã bỏ bớt chữ thì mốc từng từ không còn khớp
   }
 
   /**
@@ -177,7 +193,7 @@
     if (timed) return result(timed.lines, true);
     // Khác bản thu thì mốc thời gian sai nhưng chữ vẫn đúng: hiện lời không chạy.
     const text = near.find((x) => x.plain) || found.filter((x) => x.artist && x.plain).sort((a, b) => a.marked - b.marked)[0];
-    return text ? result(text.plain.split(/\r?\n/).map((s) => ({ t: 0, text: tidy(s) })), false) : null;
+    return text ? result(text.plain.split(/\r?\n/).map((s) => ({ t: 0, text: clean(s) })).filter((l, i, all) => l.text || all[i - 1]?.text), false) : null;
   }
 
   async function fromLrclib(info, duration, vietnamese, heard) {
@@ -189,11 +205,25 @@
       url.searchParams.set('q', q);
       const res = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(12000) });
       if (!res.ok) { if (best) return best; throw new Error(`LRCLIB ${res.status}`); } // 429: hỏi quá nhanh
-      all = all.concat(await res.json());
+      // Dưới 60 ký tự là bản gửi đùa hoặc gửi thiếu, không phải lời cả bài.
+      all = all.concat((await res.json()).filter((x) => (x.plainLyrics || x.syncedLyrics || x.lyricsfile || '').length > 60));
       best = pickLrc(all, { ...info, duration, vietnamese, heard });
       if (best?.synced) return best;
     }
     return best;
+  }
+
+  /** Lời trên YouTube Music. Mốc giờ tính theo bản chỉ có nhạc: MV thì phải khớp với phụ đề tự động, không khớp được thì chỉ hiện chữ. */
+  async function fromMusic(id, bridge, heard = []) {
+    const got = await bridge('lyrics', { id });
+    const all = (got?.lines || []).map((l) => ({ ...l, text: clean(l.text) }));
+    if (!all.some((l) => l.text)) return null;
+    const result = (lines, synced) => ({ source: 'music', by: got.by, synced, lines });
+    const timed = all.filter((l) => l.text && Number.isFinite(l.t));
+    if (timed.length && got.song) return result(timed, true);
+    const { shift, share } = align(timed, heard);
+    if (share >= 0.15) return result(Math.abs(shift) > 0.7 ? shiftLines(timed, shift) : timed, true);
+    return result(all.filter((l, i) => l.text || all[i - 1]?.text).map(({ text }) => ({ t: 0, text })), false);
   }
 
   async function fromCaptions(id, track, bridge) {
@@ -225,7 +255,7 @@
       const lines = segs.map((el) => {
         const time = el.querySelector('.ytwTranscriptSegmentViewModelTimestamp, .segment-timestamp');
         const body = el.querySelector('.ytAttributedStringHost, .segment-text');
-        return { t: seconds(time?.textContent || ''), text: tidy(body?.textContent) };
+        return { t: seconds(time?.textContent || ''), text: clean(body?.textContent) };
       }).filter((l) => l.text && Number.isFinite(l.t));
       return lines.length ? { source: 'transcript', synced: true, lines } : null;
     } finally {
@@ -238,7 +268,9 @@
     }
   }
 
-  /** Lấy lời theo thứ tự ưu tiên, hoặc chỉ từ nguồn người dùng chọn. from: '' tự động, 'lrclib', hoặc id của một phụ đề. */
+  /**
+   * Lấy lời theo thứ tự ưu tiên, hoặc chỉ từ nguồn người dùng chọn. from: '' tự động, 'music', 'lrclib', hoặc id của một phụ đề.
+   */
   async function load({ id, info, duration, bridge, lrclib, from }) {
     const attempt = (fn) => fn().catch(() => null); // một nguồn lỗi thì thử nguồn kế
     const base = (t) => t.lang.split('-')[0];
@@ -252,17 +284,20 @@
     const search = async (heard) => fromLrclib(info, duration, lang === 'vi', heard?.lines);
 
     if (from === 'lrclib') return search(await hear());
+    if (from === 'music') return fromMusic(id, bridge, (await hear())?.lines);
     if (from) return fromCaptions(id, info.tracks.find((t) => t.id === from), bridge);
     if (own) {
       const res = await attempt(() => fromCaptions(id, own, bridge));
       if (res) return res;
     }
     const heard = await hear();
+    const music = info.kind !== 'podcast' ? await attempt(() => fromMusic(id, bridge, heard?.lines)) : null;
+    if (music?.synced) return music;
     const found = lrclib && info.kind !== 'podcast' ? await attempt(() => search(heard)) : null;
     if (found?.synced) return found;
-    return heard || (info.tracks.length && await attempt(() => fromTranscript(id))) || found
+    return heard || (info.tracks.length && await attempt(() => fromTranscript(id))) || music || found
       || (manual[0] && manual[0] !== own ? attempt(() => fromCaptions(id, manual[0], bridge)) : null); // cùng lắm mới dùng bản dịch
   }
 
-  YTX.lyrics = { load, progress, parseJson3, parseLrc, parseLyricsfile, searchQueries, align, pickLrc, pickSong };
+  YTX.lyrics = { load, progress, parseJson3, parseLrc, parseLyricsfile, searchQueries, align, pickLrc, pickSong, seconds, clean };
 })();

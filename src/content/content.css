@@ -229,6 +229,15 @@ html.ytx-cinema ytd-watch-flexy[theater] #player-full-bleed-container {
   min-height: 0 !important;
 }
 
+/* Đang tắt đèn: phần có chuyển cảnh riêng (trình phát, ảnh đề xuất) sẽ nổi lên trên màn che, nên bỏ hết và cho cả trang hoà dần vào nhau. */
+html.ytx-lights-off ytd-watch-flexy :is(#player-container, #full-bleed-container, #player-full-bleed-container, #below, #secondary) { view-transition-name: none !important; }
+html.ytx-lights-off::view-transition-old(root) { animation: none !important; opacity: 1 !important; mix-blend-mode: normal !important; } /* cảnh cũ làm nền, kẻo lộ nền trắng */
+html.ytx-lights-off::view-transition-new(root) { animation: ytx-vt-in 0.25s ease both !important; mix-blend-mode: normal !important; }
+@keyframes ytx-vt-in { from { opacity: 0; } }
+
+/* Tải lời thường xong trong nửa giây: lâu hơn mới hiện dòng chờ, khỏi nháy chữ. */
+.ytx-v-wait { animation: ytx-vt-in 0.3s 0.5s ease both; }
+
 /* ---------- Nút trên thanh điều khiển ---------- */
 .ytp-button.ytx-btn {
   display: inline-flex !important;
@@ -236,6 +245,7 @@ html.ytx-cinema ytd-watch-flexy[theater] #player-full-bleed-container {
   justify-content: center;
   position: relative;
   vertical-align: top;
+  overflow: visible !important; /* .ytp-button cắt phần tràn, mất chú thích */
 }
 
 .ytp-button.ytx-btn svg {
@@ -247,6 +257,7 @@ html.ytx-cinema ytd-watch-flexy[theater] #player-full-bleed-container {
 }
 
 .ytp-button.ytx-btn.ytx-hidden,
+.ytp-button.ytx-btn.ytx-off,
 #movie_player.ytp-xsmall-width-mode .ytp-button.ytx-btn,
 #movie_player.ytp-player-minimized .ytp-button.ytx-btn {
   display: none !important; /* trình phát quá hẹp / thu nhỏ: dùng popup hoặc phím tắt */
@@ -261,31 +272,43 @@ html.ytx-cinema ytd-watch-flexy[theater] #player-full-bleed-container {
   fill: rgba(255, 213, 74, 0.35);
 }
 
-/* Chú thích khi rê chuột */
-.ytp-button.ytx-btn::after {
-  content: attr(data-ytx-tip);
+/* Chú thích khi rê chuột: theo số đo tooltip của YouTube */
+.ytx-tip {
   position: absolute;
-  bottom: calc(100% + 10px);
+  bottom: calc(100% + 22px);
   left: 50%;
-  transform: translate(-50%, 4px);
+  transform: translateX(-50%);
   padding: 5px 9px;
-  border-radius: 6px;
-  background: rgba(28, 28, 28, 0.92);
-  color: #fff;
-  font: 500 12px/1.3 Roboto, Arial, sans-serif;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  color: #eee;
+  font: 500 12.98px/15px "YouTube Noto", Roboto, Arial, Helvetica, sans-serif;
+  text-shadow: 0 0 2px #000;
   white-space: nowrap;
-  opacity: 0;
   pointer-events: none;
-  transition: opacity 0.12s, transform 0.12s;
+  visibility: hidden;
 }
 
-.ytp-button.ytx-btn:hover::after {
-  opacity: 1;
-  transform: translate(-50%, 0);
+.ytx-key {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 2px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  color: #fff;
 }
 
-.ytp-button.ytx-btn[aria-expanded="true"]::after {
-  opacity: 0;
+.ytp-button.ytx-btn:is(:hover, :focus-visible) .ytx-tip {
+  visibility: visible;
+}
+
+.ytp-button.ytx-btn:is([aria-expanded="true"], .ytx-dragging) .ytx-tip {
+  visibility: hidden;
+}
+
+.ytp-button.ytx-btn.ytx-dragging {
+  cursor: grabbing;
+  opacity: 0.6;
 }
 
 /* ---------- Bảng chọn xoay / lật ---------- */
@@ -664,6 +687,7 @@ html.ytx-grab-transcript ytd-engagement-panel-section-list-renderer { visibility
   grid-template-areas: "art panel" "info panel";
   column-gap: 5cqw;
   padding: 0 7cqw 0 6cqw;
+  perspective: 1400px; /* chiều sâu khi bìa và đĩa nghiêng theo chuột */
 }
 .ytx-v-art { --u: min(0.37cqw, 0.72cqh); grid-area: art; place-self: center start; margin-top: 56px; }
 .ytx-v-info { grid-area: info; padding-bottom: 20px; }
@@ -678,7 +702,7 @@ html.ytx-grab-transcript ytd-engagement-panel-section-list-renderer { visibility
 [data-tab="now"] .ytx-v-info { padding-bottom: 0; }
 
 /* ---- Bìa, đĩa, cần kim ---- */
-.ytx-v-art { position: relative; width: calc(102 * var(--u)); height: calc(60 * var(--u)); perspective: calc(240 * var(--u)); }
+.ytx-v-art { position: relative; width: calc(102 * var(--u)); height: calc(60 * var(--u)); perspective: calc(240 * var(--u)); transition: rotate 0.45s cubic-bezier(0.2, 0.7, 0.3, 1); }
 .ytx-v-glow {
   position: absolute;
   inset: calc(-4 * var(--u));
@@ -686,7 +710,7 @@ html.ytx-grab-transcript ytd-engagement-panel-section-list-renderer { visibility
   height: calc(100% + 8 * var(--u));
   border-radius: 40%;
   object-fit: cover;
-  opacity: 0.45;
+  opacity: 0.6;
   filter: blur(calc(9 * var(--u))) saturate(1.7);
 }
 .ytx-v-sleeve {
@@ -720,9 +744,10 @@ html.ytx-grab-transcript ytd-engagement-panel-section-list-renderer { visibility
   left: calc(31.5 * var(--u));
   width: calc(60 * var(--u));
   height: 100%;
-  animation: ytx-v-tuck 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
-[data-tab="now"] .ytx-v-slide { z-index: 3; animation: ytx-v-draw 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+[data-tab="now"] .ytx-v-slide { z-index: 3; }
+.ytx-v-moving .ytx-v-slide { animation: ytx-v-tuck 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+.ytx-v-moving[data-tab="now"] .ytx-v-slide { animation: ytx-v-draw 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
 /* Rút đĩa ra khỏi bìa rồi đặt lên trên, và ngược lại. */
 @keyframes ytx-v-draw {
   0% { z-index: 1; transform: none; }
@@ -1027,8 +1052,8 @@ html.ytx-grab-transcript ytd-engagement-panel-section-list-renderer { visibility
   scrollbar-width: none;
   pointer-events: auto;
   mask-image: linear-gradient(transparent, #000 70px calc(100% - 70px), transparent);
-  animation: ytx-v-rise 0.5s cubic-bezier(0.3, 1, 0.3, 1);
 }
+.ytx-v-moving .ytx-v-panel { animation: ytx-v-rise 0.5s cubic-bezier(0.3, 1, 0.3, 1); }
 @keyframes ytx-v-rise { from { opacity: 0; translate: 0 18px; } }
 .ytx-v-line {
   position: relative;

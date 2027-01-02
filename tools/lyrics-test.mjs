@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 
 globalThis.YTX = {};
 await import('../src/content/lyrics.js');
-const { progress, parseJson3, parseLrc, parseLyricsfile, searchQueries, align, pickLrc, pickSong, load } = globalThis.YTX.lyrics;
+const { progress, parseJson3, parseLrc, parseLyricsfile, searchQueries, align, pickLrc, pickSong, load, clean } = globalThis.YTX.lyrics;
 
 assert.deepEqual(parseLrc('[ar:X]\n[00:12.50]Một\n[00:05.00][01:05.00]Điệp khúc\n[00:20.00]'), [
   { t: 5, text: 'Điệp khúc' }, { t: 12.5, text: 'Một' }, { t: 65, text: 'Điệp khúc' }]);
@@ -16,6 +16,14 @@ assert.deepEqual(parseJson3(JSON.stringify({ events: [
   { tStartMs: 18640, segs: [{ utf8: '♪ We are\n' }, { utf8: 'here ♪' }] }] })),
 [{ t: 18.64, text: 'We are here' }]);
 assert.deepEqual(parseJson3(''), []); // YouTube trả tệp rỗng
+
+// Chỉ giữ chữ hát.
+for (const [raw, want] of [['[âm nhạc]', ''], ['[Âm nhạc] >> [ca hát]', ''], ['>> Em ơi', 'Em ơi'], ['&gt;&gt; Em ơi >> anh đây', 'Em ơi anh đây'], ['♪ Hello ♬', 'Hello'],
+  ['🎵🎶', ''], ['(nhạc dạo)', ''], ['(Upbeat Music)', ''], ['*applause*', ''], ['- Anh à', 'Anh à'], ['...', ''], ['em [ __ ] anh', 'em anh'],
+  ['Yêu em (yêu em)', 'Yêu em (yêu em)'], ['(ooh)', '(ooh)'], ['(play my music)', '(play my music)'], ['nhạc lên đi', 'nhạc lên đi'], ['la-la', 'la-la'], ['(I love this music box)', '(I love this music box)']]) assert.equal(clean(raw), want, raw);
+// Chú thích đứng đầu: câu bắt đầu, và tô chữ, từ chữ hát đầu tiên.
+assert.deepEqual(parseJson3(JSON.stringify({ events: [{ tStartMs: 1000, segs: [{ utf8: '[âm nhạc]' }, { utf8: ' em', tOffsetMs: 3000 }, { utf8: ' ơi', tOffsetMs: 4000 }] },
+  { tStartMs: 9000, segs: [{ utf8: '[vỗ' }, { utf8: ' tay]', tOffsetMs: 500 }] }] })), [{ t: 4, text: 'em ơi', words: [[4, 0], [5, 2]] }]);
 
 assert.deepEqual(searchQueries('Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)', 'Rick Astley'),
   ['Rick Astley Never Gonna Give You Up', 'Never Gonna Give You Up']);
@@ -89,4 +97,28 @@ assert.equal(match('Nơi này có em', 'Sơn Tùng M-TP'), undefined);
 assert.equal(match('Nơi này có anh', 'Sơn Tùng M-TP', 3600), undefined); // tuyển tập
 assert.equal(match('Hãy Trao Cho Anh (feat. Snoop Dogg)', 'Sơn Tùng M-TP', 263, [one('a', 'Hãy Trao Cho Anh (feat. Snoop Dogg)', 'Sơn Tùng M-TP & Snoop Dogg')]), 'a');
 assert.equal(pickSong(null, 200), null);
+// Tắt LRCLIB thì không được gửi gì tới đó; bật thì bỏ bản gửi đùa vài chữ.
+let sent = 0;
+globalThis.fetch = async () => { sent += 1; return { ok: true, json: async () => [made(213, '[00:01.00]*Rickrolling*'), made(190, lrc + lrc)] }; };
+const plainVideo = { id: 'x', duration: 213, bridge: async () => '', lrclib: true, from: '', info: { title: song.title, author: song.author, tracks: [], kind: 'music' } };
+assert.equal(await load({ ...plainVideo, lrclib: false }), null);
+assert.equal(sent, 0);
+assert.notEqual((await load(plainVideo))?.lines?.[0].text, '*Rickrolling*');
+assert.ok(sent > 0);
+
+// Lời YouTube Music: bản nhạc thì tin mốc giờ; MV thì dời theo phụ đề tự động, không có gì để khớp thì chỉ hiện chữ.
+const sungLines = ['một hai ba bốn', 'năm sáu bảy tám', 'chín mười hôm nay', 'em ở nơi đâu', 'anh vẫn chờ em'];
+const fromApp = (isSong) => ({ song: isSong, by: 'LyricFind', lines: [{ t: 0, end: 10, text: '♪' }, ...sungLines.map((text, i) => ({ t: 10 + i * 5, end: 14 + i * 5, text }))] });
+const asr = JSON.stringify({ events: sungLines.map((utf8, i) => ({ tStartMs: 30000 + i * 5000, segs: [{ utf8 }] })) });
+const ask = (isSong, tracks = []) => load({ ...plainVideo, lrclib: false, info: { ...plainVideo.info, title: 'Lạ lùng', tracks },
+  bridge: async (cmd) => (cmd === 'lyrics' ? fromApp(isSong) : asr) });
+sent = 0;
+const own = await ask(true);
+assert.deepEqual([own.source, own.by, own.synced, own.lines.length, own.lines[0].t], ['music', 'LyricFind', true, 5, 10]);
+assert.equal((await ask(false, [{ lang: 'vi', kind: 'asr', id: 'a.vi' }])).lines[0].t, 30);
+assert.equal((await ask(false)).synced, false);
+assert.equal(sent, 0);
+globalThis.fetch = async () => ({ ok: true, json: async () => [] });
+const words = await load({ ...plainVideo, bridge: async (cmd) => (cmd === 'lyrics' ? fromApp(false) : '') });
+assert.deepEqual([words.source, words.synced, words.lines[0].text], ['music', false, 'một hai ba bốn']);
 console.log('OK: lyrics');

@@ -380,6 +380,9 @@
   "popup_set_player_buttons": {
     "message": "Schaltflächen im Player anzeigen"
   },
+  "popup_set_buttons_hint": {
+    "message": "Ziehe die Buttons im Player, um sie neu anzuordnen."
+  },
   "popup_set_shortcuts": {
     "message": "Tastenkürzel aktivieren"
   },
@@ -2152,9 +2155,6 @@
   },
   "yt_toast_smooth": {
     "message": "Video ruckelt: auf $1 gesenkt"
-  },
-  "popup_set_vinyl_auto": {
-    "message": "Bei Musik und Podcasts einschalten"
   },
   "popup_set_language": {
     "message": "Sprache (Language)"

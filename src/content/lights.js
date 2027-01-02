@@ -102,6 +102,13 @@
     }
   };
 
+  /** Hạ trình phát ngay, trừ khi đang tắt đèn. */
+  S.release = () => {
+    if (L.dark) return;
+    document.documentElement.classList.remove('ytx-lift');
+    unliftAncestors();
+  };
+
   /** Dò lại lớp cha (YouTube có thể chuyển trình phát sang khung khác). */
   S.refresh = () => {
     if (wantLift()) liftAncestors();
